@@ -1,0 +1,3942 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Car Insurance</title>
+  <style>
+    /* ========================================
+           1. RESET & BASE STYLES
+           ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px; 
+}
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 0 20px;
+      min-height: 68px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .company-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .company-logo {
+      height: 55px;
+    }
+
+    .company-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .company-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #082362;
+    }
+
+    .company-tagline {
+      font-size: 14px;
+      color: #d4a017;
+    }
+
+    .top-bar .info {
+      display: flex;
+      gap: 30px;
+    }
+
+    .top-bar .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: #d4a017;
+    }
+
+    /* Hide info on mobile */
+    @media (max-width: 768px) {
+      .top-bar .info {
+        display: none;
+      }
+    }
+
+    /* Main wrapper to ensure full height coverage */
+    /* .main-wrapper {
+            min-height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        } */
+
+    /* ========================================
+           2. TYPOGRAPHY
+           ======================================== */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 600;
+      color: #003d7a;
+      margin-bottom: 1rem;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #555555;
+    }
+
+    /* ========================================
+           3. LAYOUT COMPONENTS
+           ======================================== */
+    /* Header with fixed positioning for persistent navigation */
+    .header {
+      background-color: #003d7a;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      /* box-shadow: 0 2px 10px rgba(0, 61, 122, 0.3); */
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row-reverse;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* Container for main content sections */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* Section styling with alternating backgrounds */
+    .section {
+      margin-bottom: 4rem;
+      padding: 3rem 0;
+    }
+
+    .section-alt {
+      background-color: #ffffff;
+      padding: 4rem 2rem;
+      margin-left: -2rem;
+      margin-right: -2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+
+    /* NAVBAR */
+    .navbar {
+      background: rgb(6, 6, 100);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+    }
+
+    .nav-logo {
+      color: white;
+      font-weight: 800;
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-menu li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .nav-menu li:hover a {
+      /* color: #bed600; */
+      color: white;
+    }
+
+    /* DROPDOWN */
+    .has-dropdown {
+      position: relative;
+    }
+
+    .has-dropdown .dropdown {
+      position: absolute;
+      background: #05182c;
+      list-style: none;
+      padding: 10px 0;
+      min-width: 170px;
+      top: 32px;
+      left: 0;
+      display: none;
+    }
+
+    .has-dropdown:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown li a {
+      padding: 10px 14px;
+      display: block;
+      color: white;
+    }
+
+    .dropdown li a:hover {
+      background: #bed600;
+      color: #001a33;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: white;
+      transition: 0.3s;
+    }
+/* mobile behavior */
+    /* MOBILE VIEW */
+    @media (max-width: 780px) {
+      .nav-menu {
+        position: absolute;
+        background: rgb(11, 26, 83);
+        top: 45px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        display: none;
+        padding: 20px 0;
+      }
+
+      .nav-menu.show {
+        display: block;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .has-dropdown:hover .dropdown {
+        position: static;
+      }
+
+      .dropdown {
+        display: none !important;
+      }
+
+      .has-dropdown.open .dropdown {
+        display: block !important;
+      }
+    }
+/* desktop: show on hover */
+.has-dropdown {
+  position: relative;
+}
+
+.has-dropdown .dropdown {
+  position: absolute;
+  background: #05182c;
+  list-style: none;
+  padding: 10px 0;
+  min-width: 170px;
+  top: 32px;
+  left: 0;
+  display: none;
+}
+
+.has-dropdown:hover .dropdown {
+  display: block;
+}
+
+
+    /* ========================================
+           5. HERO SECTION
+           ======================================== */
+    /* Hero banner with gradient background */
+    .hero {
+      background: linear-gradient(135deg, #003d7a 0%, #0059b3 100%);
+      color: #ffffff;
+      padding: 8rem 2rem 6rem;
+      text-align: center;
+      margin-top: 0px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #e6f2ff;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Call-to-action button styling */
+    .cta-button {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #003d7a;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ========================================
+           6. CONTENT SECTIONS
+           ======================================== */
+    /* Section headers with bottom border accent */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      padding-bottom: 1rem;
+      font-size: 22px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: #0059b3;
+      border-radius: 2px;
+    }
+
+    .section-intro {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .section-intro p {
+      color: #555555;
+    }
+
+    /* Grid layout for cards and content blocks */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+
+
+/* ===============================
+   Cashless Car Repair Section
+================================*/
+.cashless-section{
+  background: #f4f8ff; /* Light clean background */
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.cashless-box{
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  max-width: 1100px;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+/* Image Box */
+.cashless-icon{
+  flex: 1;
+}
+
+.cashless-icon img{
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+}
+
+/* Text Area */
+.cashless-text{
+  flex: 1;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Tag */
+.cashless-text .tag{
+  display: inline-block;
+  background: #0d6efd;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+/* Heading */
+.cashless-text h2{
+  font-size: 34px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.cashless-text h2 span{
+  color: #083170;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+.cashless-text p{
+  margin: 14px 0;
+  color: #4c4c4c;
+  font-size: 16px;
+}
+
+/* Subheading */
+.cashless-text h4{
+  font-size: 22px;
+  margin: 25px 0 15px;
+  color: #1b365d;
+  font-weight: 600;
+}
+
+/* List */
+.cashless-text ul{
+  list-style: none;
+  padding: 0;
+}
+
+.cashless-text ul li{
+  margin: 10px 0;
+  padding-left: 28px;
+  position: relative;
+  font-weight: 500;
+}
+
+.cashless-text ul li::before{
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  color: #063272;
+  font-weight: 700;
+}
+
+/* Note */
+.cashless-text .note{
+  font-size: 14px;
+  color: #cc0000;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* -------------------------------
+   Responsive Design
+--------------------------------*/
+@media (max-width: 900px){
+  .cashless-box{
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .cashless-icon{
+    width: 100%;
+  }
+
+  .cashless-text{
+    width: 100%;
+  }
+
+  .cashless-text h2{
+    font-size: 28px;
+  }
+}
+
+
+
+    /* ========================================
+           7. CARDS & COMPONENTS
+           ======================================== */
+    /* Reusable card component with hover effects */
+    .card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      height: auto;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid #0059b3;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      color: #003d7a;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      color: #666666;
+      line-height: 1.7;
+    }
+
+    /* Icon styling for cards */
+    .card-icon {
+      font-size: 100px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* Steps component for process explanation */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      background-color: #003d7a;
+      color: #ffffff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* Insurance plans table styling */
+    .plans-table {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+
+    /* 📱 Mobile Responsive Plans Table */
+
+
+
+    .plan-header {
+      background-color: #dadee2;
+      color: #ffffff;
+      padding: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .plan-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      border-bottom: 1px solid #e0e0e0;
+      transition: background-color 0.2s ease;
+    }
+
+    .plan-row:hover {
+      background-color: #f0f7ff;
+    }
+
+    .plan-cell {
+      padding: 1.2rem;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .plan-cell:last-child {
+      border-right: none;
+    }
+
+    .plan-label {
+      font-weight: 600;
+      color: #003d7a;
+    }
+
+    /* Benefits list styling */
+    .benefits-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .benefits-list li {
+      padding: 0.8rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: #555555;
+    }
+
+    .benefits-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #0059b3;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+
+/* ==================================================
+   CAR INSURANCE COVERAGE SECTION
+==================================================*/
+.coverage-section{
+  background: #f1f7ff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.coverage-container{
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  line-height: 1.7;
+}
+
+/* ---------------------------
+   HEADINGS
+----------------------------*/
+.coverage-container h2{
+  font-size: 32px;
+  color: #003d7a;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.coverage-container h3{
+  margin-top: 32px;
+  font-size: 22px;
+  color: #0059b3;
+  font-weight: 600;
+}
+
+/* ---------------------------
+   PARAGRAPHS
+----------------------------*/
+.coverage-container p{
+  color: #444;
+  margin: 14px 0;
+  font-size: 16px;
+  letter-spacing: 0.1px;
+}
+
+/* ---------------------------
+   CHECKLIST (CENTER ALIGNED)
+----------------------------*/
+.coverage-container ul{
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  text-align: center;
+}
+
+.coverage-container ul li{
+  display:flex;
+  /* flex-direction: column; */
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-weight: 500;
+  color: #003d7a;
+  font-size: 16px;
+}
+
+.coverage-container ul li::before{
+  content: "✔";
+  color: #007bff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+
+
+/* ===============================================
+   CAR INSURANCE SCENARIO SECTION
+================================================*/
+.health-scenario-section{
+  background: #f0f6ff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.health-container{
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  line-height: 1.7;
+}
+
+/* ------------ Headings ---------- */
+.health-container h2{
+  font-size: 32px;
+  font-weight: 700;
+  color: #003d7a;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.health-container h3{
+  font-size: 22px;
+  font-weight: 600;
+  color: #0059b3;
+  margin: 25px 0 10px;
+}
+
+/* ------------ Paragraphs ---------- */
+.health-container p{
+  font-size: 16px;
+  color: #444;
+  margin: 14px 0;
+  letter-spacing: 0.2px;
+}
+
+/* ===============================================
+   FACTS LIST (Ticks, neat spacing)
+================================================*/
+.health-facts{
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+}
+
+.health-facts li{
+  display: flex;
+  align-items: center;
+  gap: 6px; /* 👈 Close spacing between tick and text */
+  font-size: 16px;
+  margin: 8px 0;
+  font-weight: 500;
+  color: #003d7a;
+}
+
+.health-facts li::before{
+  content: "✔";
+  color: #0084ff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ===============================================
+   📱 Responsive (Mobile)
+================================================*/
+@media (max-width: 768px){
+  .health-container{
+    padding: 25px;
+  }
+
+  .health-container h2{
+    font-size: 26px;
+  }
+
+  .health-container h3{
+    font-size: 20px;
+  }
+
+  .health-facts li{
+    font-size: 15px;
+  }
+}
+
+
+/* ---------------------------
+   DISCLAIMER
+----------------------------*/
+.coverage-container .disclaimer{
+  font-size: 14px;
+  color: #d10000;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* ==================================================
+   TABLE STYLING
+==================================================*/
+.coverage-table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  font-size: 15px;
+}
+
+.coverage-table th{
+  background: #0059b3;
+  color: #fff;
+  padding: 14px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.coverage-table td{
+  padding: 14px;
+  border-bottom: 1px solid #e4e8f2;
+  color: #333;
+}
+
+.coverage-table tr:hover td{
+  background: #eef6ff;
+  transition: 0.3s;
+}
+
+/* ==================================================
+   📱 RESPONSIVE TABLE (Mobile View)
+==================================================*/
+@media (max-width: 768px){
+
+  .coverage-table thead{
+    display: none;
+  }
+
+  .coverage-table,
+  .coverage-table tbody,
+  .coverage-table tr,
+  .coverage-table td{
+    display: block;
+    width: 100%;
+  }
+
+  .coverage-table tr{
+    margin-bottom: 16px;
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #d6e7ff;
+    border-radius: 10px;
+  }
+
+  .coverage-table td{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #c5d6f0;
+    padding: 10px;
+  }
+
+  .coverage-table td:last-child{
+    border-bottom: none;
+  }
+
+  .coverage-table td::before{
+    content: attr(data-label);
+    font-weight: 600;
+    color: #0059b3;
+    margin-right: 8px;
+  }
+}
+
+/* =====================================
+   CAR INSURANCE CHECKLIST SECTION
+=====================================*/
+.hi-checklist{
+  background: #eef6ff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.hi-container{
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.hi-container h2{
+  font-size: 34px;
+  font-weight: 700;
+  color: #003d7a;
+  margin-bottom: 10px;
+}
+
+.sub-text{
+  font-size: 17px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* ---------- Cards Grid ---------- */
+.hi-cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  margin-left:25px;
+  justify-content: center;
+}
+
+/* ---------- Card Box ---------- */
+.hi-card{
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: .3s ease;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+}
+
+.hi-card:hover{
+  transform: translateY(-8px);
+  border-bottom: 3px solid #007bff;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.12);
+}
+
+/* ---------- ICON Size 300px ---------- */
+.card-icon{
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+/* ---------- Card Content ---------- */
+.hi-card h3{
+  font-size: 20px;
+  font-weight: 600;
+  color: #0059b3;
+  margin-bottom: 8px;
+}
+
+.hi-card p{
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Hide Extra Initially ---------- */
+.hi-card.extra{
+  display: none;
+}
+
+/* ---------- SHOW Extra on click ---------- */
+.hi-cards.show-all .extra{
+  display: block;
+}
+
+/* ---------- Button ---------- */
+.toggle-btn{
+  margin-top: 35px;
+  padding: 12px 30px;
+  background: #0059b3;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.toggle-btn:hover{
+  background: #004a99;
+}
+
+/* ---------- Responsive for Mobile ---------- */
+@media (max-width: 600px){
+  .card-icon{
+    width: 300px; /* smaller for phones so layout doesn’t break */
+    height: 200px;
+  }
+  .hi-card{
+    padding: 20px;
+  }
+}
+
+
+/* 🚗 Coverage Section */
+.coverage-section {
+  padding: 60px 8%;
+  background: #f7fbff;
+  font-family: Arial, sans-serif;
+}
+
+.coverage-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 12px;
+}
+
+.coverage-section .intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 🧱 Grid Layout */
+.coverage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* 📌 Card Style */
+.coverage-item {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #051d4c; /* Car theme accent */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: 0.3s ease;
+}
+
+/* Hover effect */
+@media (hover: hover) {
+  .coverage-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+  }
+}
+
+/* 🏷 Titles */
+.coverage-item h3 {
+  font-size: 20px;
+  color: #041c69;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* 📄 Description */
+.coverage-item p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+}
+
+  /* 🚗 Factors Section */
+.factors-section {
+  padding: 60px 10%;
+  background-color: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+.factors-section h2 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #0a2d5e;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.factors-section .intro {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* 📌 Grid */
+.factors-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0;
+}
+
+/* 📌 Cards */
+.factors-list li {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.factors-list li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+}
+
+/* 📌 Titles */
+.factors-list h3 {
+  font-size: 28px;
+  color: #033b8fc7;
+  margin-bottom: 10px;
+}
+
+/* 📌 Paragraph */
+.factors-list p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+/* 🚗 Car Insurance Compare Section */
+.compare-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.compare-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 15px;
+}
+
+/* Subtitle */
+.compare-section .intro {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  max-width: 850px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* List Grid */
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Cards */
+.compare-list li {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-left: 5px solid #102557; /* Orange to represent car/road theme */
+  transition: 0.3s ease;
+}
+
+/* ============================================
+   SECTION BASE
+============================================ */
+.exclusion-section{
+  background: #f8fbff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.exclusion-container{
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.exclusion-container h2{
+  font-size: 32px;
+  font-weight: 700;
+  color: #003d7a;
+  margin-bottom: 12px;
+}
+
+.exclusion-container .intro{
+  font-size: 16px;
+  color: #444;
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+/* ============================================
+   LIST STYLE (Without Cards)
+============================================ */
+.exclusion-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.exclusion-list li{
+  font-size: 17px;
+  padding: 14px 0;
+  color: #003d7a;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #dbe9ff;
+  line-height: 1.6;
+}
+
+.exclusion-list li:last-child{
+  border-bottom: none;
+}
+
+.exclusion-list li span{
+  font-size: 26px;
+  line-height: 1;
+  color: #d60000; /* Highlight icon color */
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media(max-width: 600px){
+  .exclusion-container h2{
+    font-size: 26px;
+  }
+  .exclusion-list li{
+    font-size: 15.5px;
+  }
+  .exclusion-list li span{
+    font-size: 22px;
+  }
+}
+
+
+
+/* Section Styling */
+.myths-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+.myths-section h2 {
+  text-align: center;
+  font-size: 32px;
+  color: #0a2d5e;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.myths-section .intro {
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+  margin-bottom: 40px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Myth Cards */
+.myth-item {
+  background: #0c0757;
+  /* border-left: 5px solid #e4501c; */
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* Header */
+.myth-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  align-items: center;
+  background: #fff;
+  transition: background 0.3s;
+}
+
+.myth-header h3 {
+  font-size: 20px;
+  color: #0a2d5e;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* + Symbol */
+.symbol {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0a2d5e;
+  transition: 0.3s;
+}
+
+/* Content (Hidden by default) */
+.myth-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #fff;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+/* When Active */
+.myth-item.active .myth-content {
+  max-height: 200px;
+  padding: 15px 20px;
+}
+
+.myth-item.active .symbol {
+  transform: rotate(45deg); /* + becomes x */
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .myths-section{
+    padding: 40px 20px;
+  }
+  .myth-header h3{
+    font-size: 18px;
+  }
+}
+
+    /* ========================================
+           8. FAQ SECTION
+           ======================================== */
+    /* Accordion-style FAQ implementation */
+    .faq-item {
+      background-color: #ffffff;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      border: none;
+      text-align: left;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #003d7a;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .faq-question:hover {
+      background-color: #f0f7ff;
+    }
+
+    .faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-question.active::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.5rem;
+    }
+
+    .faq-answer.active {
+      max-height: 500px;
+      padding: 1.5rem;
+    }
+
+    .faq-answer p {
+      color: #666666;
+      line-height: 1.7;
+    }
+
+
+
+/* 🚗 APPLY SECTION (Car Insurance) */
+.apply-section {
+  padding: 60px 20px;
+  background: #f4f7ff;
+  text-align: center;
+}
+
+.apply-section .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.apply-section .section-subtitle {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* 📌 FLEX CONTAINER */
+.apply-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* 🧾 INFO CARD */
+.info-card {
+  flex: 1;
+  min-width: 300px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.info-card h3 {
+  font-size: 22px;
+  color: #003366;
+  margin-bottom: 15px;
+}
+
+.info-card ul {
+  padding-left: 0;
+  list-style: none;
+  line-height: 32px;
+  font-size: 16px;
+  color: #222;
+}
+
+/* 📄 FORM CARD */
+.form-card {
+  flex: 1;
+  min-width: 300px;
+  background: #0a2d5e;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.form-card h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color:white
+}
+
+/* ✍️ INPUT GROUP */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: black;
+}
+
+/* FLOATING LABEL */
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  color: #a8b4cc;
+  font-size: 14px;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group select:focus + label {
+  top: -10px;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* 🚀 BUTTON */
+.apply-btn {
+  width: 100%;
+  padding: 15px;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.apply-btn:hover {
+  background: #1b9f4b;
+}
+
+/* 📌 FORM NOTE */
+.form-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #dce6ff;
+  text-align: center;
+}
+
+    /*& ================== PARTNERS AUTO SLIDER ================== */
+    .partners-auto-slider {
+      background: #f8f9fa;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .partners-title {
+      font-size: 40px;
+      color: #082362;
+      margin-bottom: 50px;
+      font-weight: 700;
+    }
+
+    .logos-slider {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logos-track {
+      display: flex;
+      gap: 50px;
+      white-space: nowrap;
+      animation: scrollLeft 25s linear infinite;
+    }
+
+    .logos-track img {
+      height: 55px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(0);
+      transition: 0.3s ease;
+    }
+
+    .logos-track img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Infinite Scrolling Animation */
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-220%);
+      }
+    }
+
+    /*& ===================== CONTACT SECTION ===================== */
+    .contact-section {
+      background: #052b52 !important;
+      color: #fff;
+      padding: 70px 20px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-left {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-subtitle {
+      /* color: #feb704; */
+      color: #bed600;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .contact-title {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .contact-subtitle2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .contact-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: white;
+      max-width: 550px;
+      margin-bottom: 25px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      background: #0d3b6b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      /* background: #feb704;
+  color: #06295d; */
+      background: #bed600;
+      color: #34103e;
+    }
+
+    /* RIGHT SIDE */
+    .contact-right {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-box {
+      display: flex;
+      gap: 18px;
+      background: #0d3a66;
+      padding: 20px;
+      border-radius: 10px;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .contact-box:hover {
+      transform: translateX(6px);
+      background: #114a87;
+    }
+
+    .icon-wrapper {
+      background: #fff;
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #003474;
+      font-weight: 700;
+    }
+
+    .contact-box h4 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .contact-box p {
+      margin: 2px 0 0;
+      color: #d5e3ff;
+    }
+
+    .contact-box>div:nth-child(2) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Responsive */
+    @media(max-width:800px) {
+      .contact-container {
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .contact-title {
+        font-size: 28px;
+      }
+    }
+
+
+    /* ========================================
+           10. FOOTER
+           ======================================== */
+    /*^========================== Footer =====================================================*/
+
+    .footer-main {
+      background: #001a4d;
+      /* background: #081a38; */
+      color: #ffffff;
+      padding: 70px 40px 0;
+      font-size: 14px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    /* Shared grid */
+    .footer-row {
+      display: grid;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 40px;
+    }
+
+    /* Top row: About | Legal | Contact */
+    .footer-top {
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 40px;
+    }
+
+    /* Bottom row: Quick Links | Loans | Cards + Insurance */
+    .footer-bottom {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Columns */
+    .footer-col h3 {
+      font-size: 25px;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p {
+      line-height: 1.7;
+      /* color: #dbe4ff; */
+      color: var(--white);
+      margin: 0 0 8px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 9px;
+    }
+
+    .footer-col ul li a {
+      /* color: #dbe4ff; */
+      color: var(--white);
+      font-size: 16px;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer-col ul li a:hover {
+      color: #bed600;
+    }
+
+    /* Cards + Insurance stacked spacing */
+    .stacked-title {
+      margin-top: 20px;
+    }
+
+    /* Copyright / legal line shown under footer columns */
+    .footer-legal {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #ffffff;
+      display: block;
+      padding: 12px 0 8px 0;
+      letter-spacing: 0.5px;
+      margin-top: 48px;
+      box-sizing: border-box;
+      max-width: 100vw;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+      overflow-x: hidden;
+    }
+
+    .footer-legal p {
+      color: white;
+    }
+
+    @media (max-width: 520px) {
+      .footer-legal {
+        font-size: 13px;
+        padding: 10px 0;
+        margin-top: 28px;
+      }
+    }
+
+
+
+    /* Responsive */
+
+    /* Footer responsive: stack columns on smaller screens */
+    @media (max-width: 900px) {
+
+      .footer-top,
+      .footer-bottom {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .footer-main {
+        text-align: center;
+        padding: 12px 10px;
+        font-size: 0.95rem;
+        word-break: break-word;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .footer-col h3 {
+        font-size: 20px;
+      }
+
+      .footer-col p,
+      .footer-col ul li {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+
+      .footer-top,
+      .footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .footer-main {
+        padding: 40px 18px;
+      }
+
+      .footer-col h3 {
+        font-size: 18px;
+      }
+
+      .footer-col p,
+      .footer-col ul li {
+        font-size: 13px;
+      }
+
+      .footer-legal {
+        font-size: 13px;
+        padding: 10px 12px;
+        margin-top: 24px;
+      }
+    }
+
+
+      /* ========================================
+           11. UTILITY CLASSES
+           ======================================== */
+      .text-center {
+        text-align: center;
+      }
+
+      .mt-2 {
+        margin-top: 2rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 2rem;
+      }
+/* 📱 Add spacing in mobile navbar menu items */
+@media (max-width: 780px) {
+  .nav-menu li {
+    padding: 12px 0;            /* vertical space */
+    border-bottom: 1px solid rgba(255,255,255,0.15); /* subtle separation line */
+  }
+
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 8px 20px;          /* inner gap around text */
+    font-size: 17px;            /* easier to tap */
+  }
+}
+
+/* 🚫 Remove top gap under navbar in mobile */
+@media (max-width: 780px) {
+  #how, #hero, .hero, .header-banner, .top-text {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero {
+    padding-top: 20px !important; /* optional small space */
+  }
+
+  /* Remove any unwanted top margin from first section */
+  section:first-of-type {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+
+      /* ========================================
+           12. MEDIA QUERIES - RESPONSIVE DESIGN
+           ======================================== */
+
+      /**
+         * TABLET BREAKPOINT (768px and below)
+         * Adjusts layout for medium-sized screens
+         */
+      @media (max-width: 768px) {
+
+        /* Typography adjustments for tablet */
+        h1 {
+          font-size: 2rem;
+        }
+
+        h2 {
+          font-size: 1.7rem;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        /* Navigation transforms to hamburger menu */
+        .nav {
+          position: fixed;
+          /* top: 70px; */
+          left: -100%;
+          width: 100%;
+          height: calc(100% - 70px);
+          background-color: #003d7a;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding: 2rem;
+          gap: 1.5rem;
+          transition: left 0.3s ease;
+          overflow-y: auto;
+        }
+
+        .nav.active {
+          left: 0;
+        }
+
+        .nav a {
+          font-size: 1.2rem;
+          padding: 1rem;
+          width: 100%;
+          text-align: center;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Show hamburger menu button */
+        .hamburger {
+          display: flex;
+        }
+
+        /* Adjust hero section padding */
+        .hero {
+          padding: 6rem 1.5rem 4rem;
+        }
+
+        /* Stack contact grid on tablet */
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        /* Adjust container padding */
+        .container {
+          padding: 3rem 1.5rem;
+        }
+
+        .section-alt {
+          margin-left: -1.5rem;
+          margin-right: -1.5rem;
+          padding: 3rem 1.5rem;
+        }
+
+        /* Make plan table scrollable on smaller screens */
+        .plans-table {
+          overflow-x: auto;
+        }
+
+
+      /* 📱 Mobile Responsive Plans Table */
+@media (max-width: 768px) {
+  .plans-table {
+    overflow-x: auto;
+    border-radius: 10px;
+  }
+
+  .plan-row {
+    display: block;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .plan-cell {
+    border: none !important;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-cell strong {
+    font-size: 16px;
+    color: #003d7a;
+  }
+
+  /* Header look on mobile */
+  .plan-header .plan-row {
+    display: none;
+  }
+
+  /* Add titles inside each cell for clarity */
+  .plan-row .plan-cell:nth-child(1)::before {
+    content: "Bank / Insurer:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(2)::before {
+    content: "Annual Premium:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(3)::before {
+    content: "IDV Range:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(4)::before {
+    content: "Claim Settlement Ratio:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+}
+
+
+        .plan-row {
+          min-width: 600px;
+        }
+      }
+
+      /**
+         * MOBILE BREAKPOINT (480px and below)
+         * Optimizes layout for small mobile devices
+         */
+      @media (max-width: 480px) {
+
+        /* Further reduce typography sizes */
+        h1 {
+          font-size: 1.7rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        h3 {
+          font-size: 1.2rem;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        /* Adjust header padding */
+        .header {
+          padding: 1rem;
+        }
+
+        .logo {
+          font-size: 1.2rem;
+        }
+
+        /* Reduce hero padding */
+        .hero {
+          padding: 5rem 1rem 3rem;
+        }
+
+        /* Make CTA button full width on mobile */
+        .cta-button {
+          width: 100%;
+          max-width: 300px;
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+
+        /* Reduce container padding */
+        .container {
+          padding: 2rem 1rem;
+        }
+
+        .section-alt {
+          margin-left: -1rem;
+          margin-right: -1rem;
+          padding: 2rem 1rem;
+        }
+
+        /* Single column grid on mobile */
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        /* Reduce card padding */
+        .card {
+          padding: 1.5rem;
+        }
+
+        /* Stack step elements vertically */
+        .step {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        /* Adjust FAQ padding */
+        .faq-question {
+          padding: 1rem;
+          font-size: 1rem;
+        }
+
+        .faq-answer {
+          padding: 0 1rem;
+        }
+
+        .faq-answer.active {
+          padding: 1rem;
+        }
+
+        .submit-button {
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+
+        /* Footer adjustments */
+        .footer {
+          padding: 2rem 1rem 1rem;
+        }
+
+        .footer-links {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        /* Reduce plan table minimum width */
+        .plan-row {
+          min-width: 500px;
+          font-size: 0.9rem;
+        }
+
+        .plan-cell {
+          padding: 0.8rem;
+        }
+      }
+  </style>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+
+  <!-- Main wrapper to ensure full height and width coverage -->
+  <div class="main-wrapper">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img src="./Insurance_images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore</span>
+        </div>
+
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2z" />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation -->
+
+    <nav class="navbar">
+      <div class="nav-container">
+       
+
+        <div class="hamburger" id="menuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="menuList">
+          <li><a href="../index.html">Home</a></li>
+
+          <li class="has-dropdown">
+            <a>Loans ▾</a>
+            <ul class="dropdown">
+              <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+              <li><a href="../BusinessLoan.html">Business Loan</a></li>
+              <li><a href="../SmallLoan.html">Micro / Small Loans</a></li>
+              <li><a href="../HomeLoan.html">Home Loan</a></li>
+              <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+              <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a>Cards ▾</a>
+            <ul class="dropdown">
+              <li><a href="../CreditCard.html">Credit Card</a></li>
+              <li><a href="../DebitCard.html">Debit Card</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a>Insurance ▾</a>
+            <ul class="dropdown">
+              <li><a href="./health_insurance.html">Health Insurance</a></li>
+              <li><a href="./car_insurance.html">Car Insurance</a></li>
+              <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+            </ul>
+          </li>
+          <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+           <li><a href="#plans">Top Plans</a></li>
+           
+           <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#apply">Apply</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- 
+            HERO SECTION
+            Landing area with main value proposition
+        -->
+    <section class="hero" id="hero">
+      <h1 id="heroTitle">Comprehensive Car Insurance from Leading Indian Banks</h1>
+      <p id="heroSubtitle">Protect your vehicle with trusted insurance plans offering extensive coverage, cashless
+        claims, and competitive premiums from India's top banking institutions.</p><a href="#plans"
+        class="cta-button">Explore Insurance Plans</a>
+    </section><!-- 
+            WHAT IS CAR INSURANCE SECTION
+            Comprehensive explanation of car insurance fundamentals
+        -->
+    <section id="what-is" class="container">
+      <h2 class="section-title">What is Car Insurance?</h2>
+      <div class="section-intro">
+        <p>Car insurance is a contractual agreement between a vehicle owner and an insurance company that provides
+          financial protection against physical damage or bodily injury resulting from traffic collisions, theft, and
+          other vehicular incidents. In India, it is governed by the Motor Vehicles Act, 1988, and regulated by the
+          Insurance Regulatory and Development Authority of India (IRDAI).</p>
+      </div>
+      <div class="mt-2">
+        <h3>Key Insurance Terminology</h3>
+        <div class="grid">
+          <div class="card">
+            <h3>Premium</h3>
+            <p>The amount paid to the insurance company to keep your policy active. Calculated annually based on risk
+              factors, vehicle value, location, and coverage selected. Paid upfront for policy activation.</p>
+          </div>
+          <div class="card">
+            <h3>IDV (Insured Declared Value)</h3>
+            <p>The maximum sum insured fixed at policy inception, representing your vehicle's current market value after
+              depreciation. Forms the basis for own-damage premium calculation and claim settlement.</p>
+          </div>
+          <div class="card">
+            <h3>Deductible</h3>
+            <p>The amount you pay from your pocket during claim settlement before insurance coverage applies. Compulsory
+              deductible is insurer-mandated; voluntary deductible is optional and reduces premium by 15-25%.</p>
+          </div>
+          <div class="card">
+            <h3>NCB (No Claim Bonus)</h3>
+            <p>A discount on own-damage premium earned for every claim-free policy year, ranging from 20% to 50%.
+              Portable across insurers and vehicles, encouraging safe driving and claim discipline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 
+            HOW IT WORKS SECTION
+            Step-by-step process explanation
+        -->
+    <section id="how-it-works" class="container">
+      <h2 class="section-title">How Car Insurance Works</h2>
+      <div class="steps"><!-- Step 1: Purchase Policy -->
+        <div class="step">
+          <div class="step-number">
+            1
+          </div>
+          <div class="step-content">
+            <h3>Choose Your Coverage Plan</h3>
+            <p>Select from comprehensive, third-party, or standalone own-damage insurance based on your vehicle type and
+              protection needs. Indian banks offer flexible policy options with varying coverage levels to suit
+              different budgets and requirements.</p>
+          </div>
+        </div><!-- Step 2: Premium Payment -->
+        <div class="step">
+          <div class="step-number">
+            2
+          </div>
+          <div class="step-content">
+            <h3>Pay Premium &amp; Get Instant Coverage</h3>
+            <p>Complete your premium payment through multiple channels including net banking, credit/debit cards, or
+              UPI. Your policy becomes active immediately upon successful payment, and you'll receive digital policy
+              documents via email within minutes.</p>
+          </div>
+        </div><!-- Step 3: File Claims -->
+        <div class="step">
+          <div class="step-number">
+            3
+          </div>
+          <div class="step-content">
+            <h3>File Claims When Needed</h3>
+            <p>In case of accidents, theft, or damage, notify your insurer within 24-48 hours. Submit required documents
+              including FIR (for theft), repair estimates, and photographs. Most banks offer cashless claim settlement
+              at their network garages across India.</p>
+          </div>
+        </div><!-- Step 4: Claim Settlement -->
+        <div class="step">
+          <div class="step-number">
+            4
+          </div>
+          <div class="step-content">
+            <h3>Quick Claim Settlement</h3>
+            <p>After verification, claims are processed within 7-15 working days. For cashless repairs, the bank
+              directly settles bills with the garage. For reimbursement claims, funds are transferred to your bank
+              account after approval.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Cashless Car Repair Section -->
+<section class="cashless-section">
+  <div class="cashless-box">
+
+    <!-- Icon / Image -->
+    <div class="cashless-icon">
+      <img src="./Insurance_images/car cashless garage.jpg" alt="Cashless Car Repair">
+    </div>
+
+    <!-- Text Content -->
+    <div class="cashless-text">
+      <span class="tag">Cashless Benefit</span>
+
+      <h2>Cashless Car Repairs<br>
+        <span>At Network Garages</span>
+      </h2>
+
+      <p>
+        With <strong>Cashless Car Insurance</strong>, you can get your vehicle repaired
+        at authorized network garages without paying repair costs upfront.
+        The insurer settles the bill directly with the garage.
+      </p>
+
+      <p>
+        In case of an accident or damage, simply take your car to a network garage
+        and enjoy a hassle-free, cashless repair experience.
+      </p>
+
+      <h4>How It Works</h4>
+      <ul>
+        <li>Inform the insurer immediately after an accident.</li>
+        <li>Take the vehicle to a nearby <strong>network garage</strong>.</li>
+        <li>Survey and repairs are handled directly by the insurer.</li>
+      </ul>
+
+      <p class="note">
+        *Cashless repairs are available only at network garages.
+        Deductibles and policy terms apply.
+      </p>
+    </div>
+
+  </div>
+</section> 
+    
+    
+    <!-- 
+            BENEFITS SECTION
+            Key advantages of car insurance
+        -->
+    <section id="benefits" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">Key Benefits of Car Insurance</h2>
+        <div class="grid"><!-- Benefit 1: Financial Protection -->
+          <div class="card"><span class="card-icon">🛡️</span>
+            <h3>Financial Protection</h3>
+            <p>Shields you from substantial repair costs due to accidents, natural disasters, theft, or vandalism.
+              Comprehensive coverage includes own-damage and third-party liability, ensuring you're never burdened with
+              unexpected expenses.</p>
+          </div><!-- Benefit 2: Legal Compliance -->
+          <div class="card"><span class="card-icon">⚖️</span>
+            <h3>Legal Compliance</h3>
+            <p>Third-party insurance is mandatory under the Motor Vehicles Act, 1988. Avoid legal penalties, fines up to
+              ₹2,000, and potential imprisonment by maintaining valid insurance coverage at all times.</p>
+          </div><!-- Benefit 3: Cashless Repairs -->
+          <div class="card"><span class="card-icon">🔧</span>
+            <h3>Cashless Repairs</h3>
+            <p>Access to 4,000+ network garages across India for hassle-free, cashless claim settlement. Simply show
+              your policy document, and the insurer handles payment directly with the garage, eliminating out-of-pocket
+              expenses.</p>
+          </div><!-- Benefit 4: Add-on Coverages -->
+          <div class="card"><span class="card-icon">➕</span>
+            <h3>Customizable Add-ons</h3>
+            <p>Enhance your base policy with zero depreciation cover, engine protection, roadside assistance,
+              consumables cover, and return to invoice coverage. Tailor your insurance to match your specific needs and
+              driving patterns.</p>
+          </div><!-- Benefit 5: Personal Accident Cover -->
+          <div class="card"><span class="card-icon">🏥</span>
+            <h3>Personal Accident Cover</h3>
+            <p>Mandatory personal accident coverage of ₹15 lakhs for owner-driver provides financial support in case of
+              accidental death or permanent disability. Extended coverage available for passengers as well.</p>
+          </div><!-- Benefit 6: No Claim Bonus -->
+          <div class="card"><span class="card-icon">🎁</span>
+            <h3>No Claim Bonus (NCB)</h3>
+            <p>Earn up to 50% discount on premium renewal for every claim-free year. NCB accumulates annually: 20% after
+              1st year, 25% after 2nd year, 35% after 3rd year, 45% after 4th year, and 50% after 5th consecutive
+              claim-free year.</p>
+          </div>
+        </div>
+      </div>
+    </section> 
+
+<! -- coverage car insurance -->
+   <section class="coverage-section">
+  <div class="coverage-container">
+
+    <h2>What Is the Ideal Car Insurance Coverage?</h2>
+
+    <p>
+      The ideal car insurance coverage depends on your vehicle’s value, usage,
+      location, and driving habits. A well-chosen car insurance plan protects you
+      from financial losses due to accidents, theft, or natural calamities.
+    </p>
+
+    <p>
+      Experts recommend opting for a <strong>comprehensive car insurance plan</strong>
+      with adequate own-damage cover and a sufficient third-party liability cover
+      to ensure complete protection.
+    </p>
+
+    <h3>How Much Car Insurance Cover Do You Need?</h3>
+
+    <ul>
+      <li>Insured Declared Value (IDV) of the vehicle</li>
+      <li>City of usage and traffic conditions</li>
+      <li>Frequency of vehicle usage</li>
+    </ul>
+
+    <p>
+      For new or high-value vehicles, a higher IDV is recommended, while older
+      vehicles may opt for a lower IDV to reduce premium costs.
+    </p>
+
+    <h3>Recommended Car Insurance Coverage</h3>
+
+    <table class="coverage-table">
+      <thead>
+        <tr>
+          <th>Vehicle Type</th>
+          <th>Metro Cities</th>
+          <th>Tier-2 Cities</th>
+          <th>Tier-3 Cities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hatchback</td>
+          <td>IDV ₹5–7 lakh</td>
+          <td>IDV ₹4–6 lakh</td>
+          <td>IDV ₹3–5 lakh</td>
+        </tr>
+        <tr>
+          <td>Sedan</td>
+          <td>IDV ₹8–12 lakh</td>
+          <td>IDV ₹6–10 lakh</td>
+          <td>IDV ₹5–8 lakh</td>
+        </tr>
+        <tr>
+          <td>SUV</td>
+          <td>IDV ₹15 lakh & above</td>
+          <td>IDV ₹10–15 lakh</td>
+          <td>IDV ₹8–12 lakh</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="disclaimer">
+      *Disclaimer: IDV values are indicative and depend on vehicle age, model,
+      and depreciation.
+    </p>
+
+    <p>
+      You can further enhance protection by adding <strong>zero depreciation</strong>,
+      <strong>engine protection</strong>, and <strong>roadside assistance</strong>
+      add-ons to your car insurance policy.
+    </p>
+
+  </div>
+</section> 
+
+<!--current scenario-->
+  <section class="health-scenario-section">
+  <div class="health-container">
+
+    <h2>Current Car Insurance Scenario in India</h2>
+
+    <p>
+      With a rapidly growing number of vehicles on Indian roads, the risk of road
+      accidents, traffic congestion, and vehicle damage has increased significantly.
+      Factors such as dense traffic, unpredictable road conditions, and weather-related
+      incidents contribute to frequent claims.
+    </p>
+
+    <p>
+      Repair costs for vehicles have also risen due to expensive spare parts and
+      advanced vehicle technology. Car insurance has become essential to protect
+      vehicle owners from unexpected financial losses.
+    </p>
+
+    <h3>Did You Know?</h3>
+
+    <ul class="health-facts">
+      <li>India reports over 4.5 lakh road accidents every year.</li>
+      <li>Vehicle repair costs have increased by more than 30% in recent years.</li>
+      <li>Third-party car insurance is mandatory under Indian law.</li>
+      <li>Comprehensive car insurance covers own damage and third-party liability.</li>
+      <li>Natural disasters cause thousands of vehicle damage claims annually.</li>
+      <li>Metro cities report higher accident rates than smaller towns.</li>
+      <li>Zero depreciation cover reduces out-of-pocket repair expenses.</li>
+      <li>Engine protection is crucial during floods and waterlogging.</li>
+      <li>Cashless repairs are available at network garages.</li>
+      <li>Car insurance helps avoid sudden financial strain after accidents.</li>
+    </ul>
+
+  </div>
+</section>
+    <! -- TOP INSURANCE PLANS SECTION
+            Comparison table of leading bank offerings
+        -->
+    <section id="plans" class="container">
+      <h2 class="section-title">Top Car Insurance Plans from Indian Banks</h2>
+      <p class="text-center mb-2">Compare premium rates and coverage details from India's leading banking institutions
+        and insurance providers. Data sourced from IRDAI reports and insurer disclosures for FY 2023-24. All prices are
+        indicative for a ₹8 lakh vehicle (Maruti Suzuki Swift VXI) with comprehensive coverage in Mumbai.</p>
+      
+      <div class="plans-table">
+         <div class="plan-header">
+           <div class="plan-row"> <div class="plan-cell plan-label"> Bank / Insurer </div> <div class="plan-cell plan-label"> Annual Premium </div> <div class="plan-cell plan-label"> IDV Range </div> <div class="plan-cell plan-label"> Claim Settlement Ratio </div> </div> </div><!-- ICICI Lombard --> <div class="plan-row"> <div class="plan-cell"><strong>ICICI Lombard General Insurance</strong> <br><small>Comprehensive Package Policy</small> <br><small style="color: #0059b3;">Network: 6,500+ garages | 24/7 Support</small> </div> <div class="plan-cell"> ₹11,245 - ₹13,890 <br><small>Base: ₹8,450 + Add-ons</small> </div> <div class="plan-cell"> ₹7,12,000 - ₹7,88,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>97.54%</strong> <br><small>Avg Settlement: 11 days</small> <br><small>Claims FY23-24: 8.2 lakh</small> </div> </div><!-- HDFC ERGO --> <div class="plan-row"> <div class="plan-cell"><strong>HDFC ERGO General Insurance</strong> <br><small>Optima Secure + Smart Drive</small> <br><small style="color: #0059b3;">Network: 5,800+ garages | App-based Claims</small> </div> <div class="plan-cell"> ₹12,180 - ₹14,950 <br><small>Base: ₹9,200 + Zero Dep</small> </div> <div class="plan-cell"> ₹7,15,000 - ₹7,92,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>99.17%</strong> <br><small>Avg Settlement: 9 days</small> <br><small>Claims FY23-24: 6.8 lakh</small> </div> </div><!-- SBI General Insurance --> <div class="plan-row"> <div class="plan-cell"><strong>SBI General Insurance Co. Ltd.</strong> <br><small>Motor Own Damage + TP Cover</small> <br><small style="color: #0059b3;">Network: 4,200+ garages | SBI Branch Support</small> </div> <div class="plan-cell"> ₹10,890 - ₹13,450 <br><small>Base: ₹8,100 + NCB Protection</small> </div> <div class="plan-cell"> ₹7,08,000 - ₹7,85,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>96.28%</strong> <br><small>Avg Settlement: 13 days</small> <br><small>Claims FY23-24: 5.1 lakh</small> </div> </div><!-- Bajaj Allianz --> <div class="plan-row"> <div class="plan-cell"><strong>Bajaj Allianz General Insurance</strong> <br><small>Car Guard + InTouch App</small> <br><small style="color: #0059b3;">Network: 5,200+ garages | Digital Claims</small> </div> <div class="plan-cell"> ₹11,650 - ₹14,200 <br><small>Base: ₹8,750 + Engine Protection</small> </div> <div class="plan-cell"> ₹7,10,000 - ₹7,87,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>98.03%</strong> <br><small>Avg Settlement: 10 days</small> <br><small>Claims FY23-24: 7.5 lakh</small> </div> </div><!-- Kotak Mahindra General Insurance --> <div class="plan-row"> <div class="plan-cell"><strong>Kotak Mahindra General Insurance</strong> <br><small>Kotak Motor Protect Comprehensive</small> <br><small style="color: #0059b3;">Network: 3,800+ garages | Kotak Net Banking</small> </div> <div class="plan-cell"> ₹11,980 - ₹14,590 <br><small>Base: ₹9,050 + Consumables</small> </div> <div class="plan-cell"> ₹7,14,000 - ₹7,90,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>95.76%</strong> <br><small>Avg Settlement: 14 days</small> <br><small>Claims FY23-24: 3.2 lakh</small> </div> </div><!-- Oriental Insurance --> <div class="plan-row"> <div class="plan-cell"><strong>The Oriental Insurance Co. Ltd.</strong> <br><small>Private Car Package Policy</small> <br><small style="color: #0059b3;">Network: 3,500+ garages | PSU Backed</small> </div> <div class="plan-cell"> ₹10,450 - ₹12,780 <br><small>Base: ₹7,850 + PA Cover</small> </div> <div class="plan-cell"> ₹7,05,000 - ₹7,82,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>93.42%</strong> <br><small>Avg Settlement: 16 days</small> <br><small>Claims FY23-24: 4.6 lakh</small> </div> </div><!-- National Insurance Company --> <div class="plan-row"> <div class="plan-cell"><strong>National Insurance Company Ltd.</strong> <br><small>Motor Private Car Comprehensive</small> <br><small style="color: #0059b3;">Network: 4,000+ garages | Government Entity</small> </div> <div class="plan-cell"> ₹10,280 - ₹12,650 <br><small>Base: ₹7,750 + Basic Add-ons</small> </div> <div class="plan-cell"> ₹7,02,000 - ₹7,80,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>92.85%</strong> <br><small>Avg Settlement: 17 days</small> <br><small>Claims FY23-24: 5.8 lakh</small> </div> </div><!-- Reliance General Insurance --> <div class="plan-row"> <div class="plan-cell"><strong>Reliance General Insurance Co. Ltd.</strong> <br><small>Private Car Package + Prime Care</small> <br><small style="color: #0059b3;">Network: 5,500+ garages | Express Claims</small> </div> <div class="plan-cell"> ₹11,420 - ₹13,990 <br><small>Base: ₹8,600 + RTI Cover</small> </div> <div class="plan-cell"> ₹7,11,000 - ₹7,89,000 <br><small>Depreciation: 5% (1 yr old)</small> </div> <div class="plan-cell"><strong>97.22%</strong> <br><small>Avg Settlement: 10 days</small> <br><small>Claims FY23-24: 6.9 lakh</small> </div> </div> </div> 
+      <div class="mt-2"
+        style="background-color: #f0f7ff;padding: 1.5rem; border-radius: 8px; border-left: 4px solid #0059b3;">
+        <h4 style="color: #003d7a; margin-bottom: 0.8rem;">Data Methodology &amp; Sources:</h4>
+        <ul style="margin: 0; padding-left: 1.5rem; color: #555;">
+          <li><strong>Claim Settlement Ratios:</strong> Sourced from IRDAI Annual Report 2023-24, representing the
+            percentage of claims settled against total claims received</li>
+          <li><strong>Premium Calculations:</strong> Based on comprehensive policy for 1-year-old Maruti Suzuki Swift
+            VXI (1197cc), registered in Mumbai (Zone A), with 20% NCB</li>
+          <li><strong>IDV Ranges:</strong> Calculated using IRDAI depreciation schedule (5% for 1-year-old vehicle) from
+            manufacturer's listed price of ₹7.5 lakh ex-showroom</li>
+          <li><strong>Settlement Duration:</strong> Average time from claim intimation to final settlement, data from
+            insurer quarterly disclosures to IRDAI</li>
+          <li><strong>Network Garages:</strong> Total authorized cashless service centers across India as per insurer
+            websites (updated November 2024)</li>
+          <li><strong>Add-on Premiums:</strong> Zero Depreciation (₹1,800-₹2,500), Engine Protection (₹800-₹1,200), NCB
+            Protection (₹600-₹900), Consumables (₹500-₹800)</li>
+        </ul>
+      </div>
+      <p class="mt-2" style="text-align: center; color: #666; font-size: 0.95rem;">*Premium rates are indicative and
+        subject to change based on individual risk assessment, vehicle condition, driving history, location, and
+        selected add-ons. Always compare quotes directly from insurers for accurate pricing. Third-party premium
+        component (₹2,094 for vehicles not exceeding 1000cc, ₹3,416 for 1000cc-1500cc) is fixed by IRDAI and constant
+        across all insurers.</p>
+    </section>
+      
+    <!-- 
+            IMPORTANCE SECTION
+            Why car insurance matters
+        -->
+    <section id="importance" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">Why Car Insurance is Critical</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Rising Repair Costs</h3>
+            <p>Modern vehicles incorporate advanced technology and expensive parts. A minor accident can cost
+              ₹50,000-₹1,50,000 in repairs. Comprehensive insurance covers these costs, protecting your savings from
+              unexpected depletion.</p>
+          </div>
+          <div class="card">
+            <h3>Third-Party Liability</h3>
+            <p>If your vehicle causes injury or property damage to others, you're legally liable. Third-party claims can
+              run into lakhs or even crores. Insurance provides unlimited third-party liability coverage, protecting
+              your assets from legal claims.</p>
+          </div>
+          <div class="card">
+            <h3>Natural Disasters</h3>
+            <p>India experiences floods, cyclones, earthquakes, and landslides regularly. Own-damage coverage includes
+              natural calamities, ensuring your vehicle is repaired or replaced even after severe weather events without
+              financial burden.</p>
+          </div>
+          <div class="card">
+            <h3>Theft Protection</h3>
+            <p>Vehicle theft rates remain significant in urban areas. Comprehensive insurance covers complete vehicle
+              loss due to theft, reimbursing you with the IDV amount so you can purchase a replacement vehicle without
+              financial loss.</p>
+          </div>
+        </div>
+        <div class="mt-2">
+          <h3>Statistical Insights (India - 2023-24)</h3>
+          <ul class="benefits-list">
+            <li>Over 4.6 lakh road accidents reported annually, resulting in 1.6 lakh deaths</li>
+            <li>Average claim amount for comprehensive policies: ₹35,000 - ₹45,000</li>
+            <li>Third-party claims averaging ₹2.8 lakhs per incident</li>
+            <li>Approximately 38,000 vehicles stolen annually across major cities</li>
+            <li>68% of insured vehicles carry only mandatory third-party coverage</li>
+            <li>Average claim settlement time reduced to 12-15 days with digital processes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!--check list -->
+      <section class="hi-checklist" id="checklist">
+  <div class="hi-container">
+
+    <h2>Car Insurance Buying Checklist</h2>
+    <p class="sub-text">
+      Check these essential features before choosing the right car insurance policy.
+    </p>
+
+    <div class="hi-cards">
+
+      <div class="hi-card">
+        <img src="./Insurance_images/car checklist1.webp" alt="IDV" class="card-icon">
+        <h3>Insured Declared Value (IDV)</h3>
+        <p>
+          Choose the right IDV for your vehicle to ensure adequate compensation
+          in case of theft or total loss.
+        </p>
+      </div>
+
+      <div class="hi-card">
+        <img src="./Insurance_images/car checklist2.webp" alt="Cashless Garages" class="card-icon">
+        <h3>Cashless Garage Network</h3>
+        <p>
+          A wide network of cashless garages allows hassle-free repairs without
+          paying repair bills upfront.
+        </p>
+      </div>
+
+      <div class="hi-card">
+        <img src="./Insurance_images/car checklist3.webp" alt="Zero Depreciation" class="card-icon">
+        <h3>Zero Depreciation Cover</h3>
+        <p>
+          Zero depreciation add-on ensures full claim payout without deducting
+          depreciation on car parts.
+        </p>
+      </div>
+
+      <div class="hi-card">
+        <img src="./Insurance_images/car checklist4.webp" alt="Claims" class="card-icon">
+        <h3>Claim Settlement Process</h3>
+        <p>
+          Choose insurers known for fast and transparent claim settlement
+          to avoid delays during emergencies.
+        </p>
+      </div>
+
+      <!-- Hidden cards -->
+      <div class="hi-card extra">
+        <img src="./Insurance_images/car checklist5.webp" alt="Engine Protection" class="card-icon">
+        <h3>Engine Protection</h3>
+        <p>
+          This add-on protects against engine damage caused by waterlogging
+          or oil leakage.
+        </p>
+      </div>
+
+      <div class="hi-card extra">
+        <img src="./Insurance_images/car checklist6.webp" alt="Roadside Assistance" class="card-icon">
+        <h3>Roadside Assistance</h3>
+        <p>
+          Get support for breakdowns, towing, flat tyres, and emergencies
+          anywhere in India.
+        </p>
+      </div>
+
+      <div class="hi-card extra">
+        <img src="./Insurance_images/car checklist7.webp" alt="No Claim Bonus" class="card-icon">
+        <h3>No Claim Bonus (NCB)</h3>
+        <p>
+          Enjoy premium discounts for every claim-free year, reducing
+          your insurance costc over time.
+        </p>
+      </div>
+
+      <div class="hi-card extra">
+        <img src="./Insurance_images/car checklist8.webp" alt="Third Party Cover" class="card-icon">
+        <h3>Third-Party Liability Cover</h3>
+        <p>
+          Mandatory by law, this cover protects you against legal liabilities
+          arising from third-party injury or damage.
+        </p>
+      </div>
+
+    </div>
+
+    <button class="toggle-btn" onclick="toggleChecklist()">Show More</button>
+
+  </div>
+</section>
+
+    <!-- 
+            ELIGIBILITY SECTION
+            Requirements for obtaining insurance
+        -->
+    <section id="eligibility" class="container">
+      <h2 class="section-title">Eligibility Criteria for Car Insurance</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Vehicle Requirements</h3>
+          <ul class="benefits-list">
+            <li>Valid Registration Certificate (RC) from RTO</li>
+            <li>Vehicle should have valid PUC (Pollution Under Control) certificate</li>
+            <li>Fitness certificate for vehicles older than 15 years</li>
+            <li>No major modifications without RTO approval</li>
+            <li>Commercial vehicles require commercial policy</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Owner Requirements</h3>
+          <ul class="benefits-list">
+            <li>Minimum age: 18 years to purchase insurance</li>
+            <li>Valid driving license for the vehicle category</li>
+            <li>PAN card for premium above ₹50,000 (as per IT rules)</li>
+            <li>Aadhaar card for identification and address proof</li>
+            <li>Previous policy details for renewals</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>New Car Insurance</h3>
+          <ul class="benefits-list">
+            <li>Must be purchased within 14 days of vehicle delivery</li>
+            <li>Comprehensive coverage is strongly recommended</li>
+            <li>Dealer may offer insurance, but comparison shopping saves money</li>
+            <li>Long-term policies (2-3 years) offer convenience and savings</li>
+            <li>IDV is set at invoice value for brand new cars</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Renewal Eligibility</h3>
+          <ul class="benefits-list">
+            <li>Can renew anytime within policy expiry date</li>
+            <li>15-day grace period for renewals (but no coverage during this time)</li>
+            <li>Lapsed policies require vehicle inspection before renewal</li>
+            <li>NCB preserved if renewed within 90 days of expiry</li>
+            <li>Change insurer during renewal without losing NCB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-2">
+        <h3>Documents Required for Purchase</h3>
+        <div class="grid">
+          <div class="card">
+            <h3>For New Vehicles</h3>
+            <ul class="benefits-list">
+              <li>Vehicle invoice copy from dealer</li>
+              <li>Temporary registration number</li>
+              <li>Valid driving license of owner</li>
+              <li>PAN card copy</li>
+              <li>Address proof (Aadhaar/Passport/Utility bill)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>For Renewals</h3>
+            <ul class="benefits-list">
+              <li>Expiring/expired policy copy</li>
+              <li>Vehicle Registration Certificate (RC)</li>
+              <li>Valid driving license</li>
+              <li>NCB certificate (if changing insurer)</li>
+              <li>Claim history from previous insurer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- what covers car insurance -->
+<section class="coverage-section">
+  <h2>What Is Covered in a Car Insurance Plan?</h2>
+  <p class="intro">
+    A comprehensive car insurance policy protects you from financial losses arising from
+    accidents, theft, and unforeseen damages to your vehicle.
+  </p>
+
+  <div class="coverage-list">
+
+    <div class="coverage-item">
+      <h3>Own Damage Cover</h3>
+      <p>Covers repair costs for damages to your car caused by accidents or collisions.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Third-Party Liability</h3>
+      <p>Covers legal liabilities arising from injury, death, or property damage to a third party.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Theft of Vehicle</h3>
+      <p>Provides compensation if your vehicle is stolen or suffers total loss.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Natural Calamities</h3>
+      <p>Covers damages due to floods, earthquakes, storms, cyclones, and landslides.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Man-made Disasters</h3>
+      <p>Protection against damages caused by riots, vandalism, fire, or explosions.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Personal Accident Cover</h3>
+      <p>Provides compensation for accidental injury or death of the car owner-driver.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Cashless Repairs</h3>
+      <p>Allows cashless vehicle repairs at authorized network garages.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Engine Protection (Add-on)</h3>
+      <p>Covers engine damage caused by water ingress or oil leakage.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Zero Depreciation Cover</h3>
+      <p>Ensures full claim settlement without depreciation deductions on parts.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Roadside Assistance</h3>
+      <p>Provides help during breakdowns, towing, flat tyres, or battery issues.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="exclusion-section">
+  <div class="exclusion-container">
+
+    <h2>What Is Not Covered in a Car Insurance Plan?</h2>
+    <p class="intro">
+      While car insurance provides financial protection, some situations are excluded as per policy terms.
+    </p>
+
+    <ul class="exclusion-list">
+
+      <li><span>🛞</span> Normal wear & tear of tyres, brakes, and car parts.</li>
+      <li><span>🚫</span> Driving without a valid licence or with an expired licence.</li>
+      <li><span>🍻</span> Accidents caused under the influence of alcohol or drugs.</li>
+      <li><span>⚙️</span> Mechanical or electrical breakdown not caused by accidents.</li>
+      <li><span>⛔</span> Intentional or deliberate damage to the vehicle.</li>
+      <li><span>🚓</span> Use of vehicle for illegal activities or commercial purposes.</li>
+      <li><span>🌍</span> Accidents outside the geographical area mentioned in the policy.</li>
+      <li><span>🔑</span> Key loss or tyre damage unless relevant add-ons are purchased.</li>
+      <li><span>🌧️</span> Engine damage due to water ingress without engine protection add-on.</li>
+
+    </ul>
+
+  </div>
+</section>
+
+    <!-- key factors buying car insurance -->
+<section class="factors-section">
+  <h2>Key Factors to Consider Before Buying a Car Insurance Plan</h2>
+  <p class="intro">
+    Buying car insurance is essential to protect yourself against financial losses
+    arising from accidents, theft, and legal liabilities. Considering the following
+    factors carefully will help you select the right car insurance policy.
+  </p>
+
+  <ul class="factors-list">
+
+    <li>
+      <h3>Type of Coverage</h3>
+      <p>
+        Car insurance policies are available as Third-Party, Standalone Own-Damage,
+        and Comprehensive plans. A comprehensive policy offers the widest protection
+        by covering own damages along with third-party liabilities.
+      </p>
+    </li>
+
+    <li>
+      <h3>Insured Declared Value (IDV)</h3>
+      <p>
+        IDV represents the current market value of your car and determines the claim
+        amount in case of total loss or theft. Choosing the correct IDV ensures
+        adequate compensation without overpaying premiums.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Add-ons</h3>
+      <p>
+        Add-ons such as Zero Depreciation, Engine Protection, Roadside Assistance,
+        and Return to Invoice enhance coverage and reduce out-of-pocket expenses.
+      </p>
+    </li>
+
+    <li>
+      <h3>Claim Settlement Process</h3>
+      <p>
+        Opt for insurers known for quick and hassle-free claim settlement. A smooth
+        claims process is crucial during emergencies and vehicle repairs.
+      </p>
+    </li>
+
+    <li>
+      <h3>Network Garages</h3>
+      <p>
+        A wide network of cashless garages ensures convenient vehicle repairs without
+        paying upfront. Always check garage availability in your city.
+      </p>
+    </li>
+
+    <li>
+      <h3>Deductibles</h3>
+      <p>
+        Deductibles are the amount you pay during a claim. Higher deductibles lower
+        premiums but increase out-of-pocket expenses during claims.
+      </p>
+    </li>
+
+    <li>
+      <h3>Personal Accident Cover</h3>
+      <p>
+        Personal accident cover provides financial support in case of accidental
+        death or disability of the owner-driver.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Exclusions</h3>
+      <p>
+        Carefully review policy exclusions to understand what is not covered,
+        such as driving under the influence or mechanical breakdowns.
+      </p>
+    </li>
+
+    <li>
+      <h3>Premium & Discounts</h3>
+      <p>
+        Compare premiums across insurers and check for discounts such as anti-theft
+        device discounts, voluntary deductibles, and online purchase benefits.
+      </p>
+    </li>
+
+    <li>
+      <h3>Customer Service & Support</h3>
+      <p>
+        Reliable customer support ensures timely assistance during accidents,
+        breakdowns, and claim-related queries.
+      </p>
+    </li>
+
+  </ul>
+</section>
+<!-- why we compare car insurance plans online -->
+<section class="compare-section">
+  <h2>Why Compare Car Insurance Plans Online?</h2>
+  <p class="intro">
+    Comparing car insurance plans online helps you find the right policy that offers
+    maximum protection for your vehicle at an affordable price.
+  </p>
+
+  <ul class="compare-list">
+
+    <li>
+      <h3>Accurate & Transparent Information</h3>
+      <p>
+        Online comparison platforms provide clear and unbiased information about car
+        insurance policies, including coverage types, add-ons, deductibles, and exclusions,
+        helping you make an informed decision without agent influence.
+      </p>
+    </li>
+
+    <li>
+      <h3>Compare Coverage Options Easily</h3>
+      <p>
+        You can compare Third-Party, Own-Damage, and Comprehensive car insurance plans
+        side by side based on coverage benefits, add-ons, and policy features.
+      </p>
+    </li>
+
+    <li>
+      <h3>Affordable Premiums</h3>
+      <p>
+        Comparing car insurance premiums online allows you to choose a cost-effective
+        policy while avoiding unnecessary agent commissions and hidden charges.
+      </p>
+    </li>
+
+    <li>
+      <h3>Check Network Garages</h3>
+      <p>
+        You can verify the list of network garages offered by insurers to ensure access
+        to cashless repairs near your location.
+      </p>
+    </li>
+
+    <li>
+      <h3>Evaluate Add-on Covers</h3>
+      <p>
+        Online platforms help you compare add-ons such as Zero Depreciation, Engine
+        Protection, Roadside Assistance, and Return to Invoice to enhance vehicle protection.
+      </p>
+    </li>
+
+    <li>
+      <h3>Understand Policy Exclusions</h3>
+      <p>
+        Comparing policies online enables you to clearly understand what is not covered,
+        such as mechanical breakdowns or damages caused by negligence.
+      </p>
+    </li>
+
+    <li>
+      <h3>No Claim Bonus Comparison</h3>
+      <p>
+        You can compare No Claim Bonus benefits and discounts across insurers, helping
+        you maximize savings for claim-free years.
+      </p>
+    </li>
+
+    <li>
+      <h3>Quick & Hassle-Free Purchase</h3>
+      <p>
+        Buying car insurance online is fast and convenient, with instant policy issuance,
+        minimal documentation, and easy online renewals.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Customization</h3>
+      <p>
+        Online comparison allows you to customize your policy by selecting suitable
+        coverage limits, deductibles, and add-ons as per your driving habits.
+      </p>
+    </li>
+
+    <li>
+      <h3>Compare Claim Settlement Experience</h3>
+      <p>
+        Customer reviews and insurer ratings provide insights into claim settlement
+        efficiency and service quality before you make a purchase.
+      </p>
+    </li>
+
+    <li>
+      <h3>Paperless Process</h3>
+      <p>
+        Online car insurance offers a completely digital experience with easy document
+        uploads, instant downloads, and secure access to policy documents.
+      </p>
+    </li>
+
+    <li>
+      <h3>Time & Cost Savings</h3>
+      <p>
+        Comparing car insurance plans online saves time, reduces paperwork, and helps
+        you secure better coverage at competitive prices.
+      </p>
+    </li>
+
+  </ul>
+</section>
+<!--- myth section   ---> 
+<section class="myths-section">
+  <h2>Common Myths About Car Insurance</h2>
+  <p class="intro">
+    Many vehicle owners misunderstand car insurance due to common myths.
+    Let’s clear the confusion and understand the actual facts.
+  </p>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Third-Party Insurance Is Enough</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Third-party insurance is the minimum legal requirement in India and covers only legal liabilities
+      towards a third party in case of an accident. It does <strong>not</strong> cover damages to your
+      own vehicle such as accident repairs, fire damage, vandalism, or natural disaster losses.
+      A <strong>comprehensive insurance policy</strong> includes third-party liability and also protects
+      your car against theft, flood, cyclone, collisions, fire, and more, offering complete peace of mind.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Older Cars Don’t Need Insurance</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Even older vehicles are exposed to the risk of accidents, theft, natural disasters, and third-party
+      liabilities. Repairing an old car can still cost a significant amount, especially if major parts are
+      damaged. Additionally, insurance is <strong>legally mandatory</strong> for every vehicle under the
+      Motor Vehicles Act, regardless of its age. Insurance protects both your finances and your legal standing
+      as a vehicle owner.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Car Insurance Covers Mechanical Breakdown</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Standard car insurance policies do <strong>not</strong> cover engine failure, electrical breakdown,
+      or normal wear and tear unless they occur due to an accident. These damages are your responsibility.
+      To protect against high repair costs, especially in premium or modern cars, you can opt for add-ons
+      like <strong>Engine Protection Cover</strong> and <strong>Zero Depreciation Cover</strong> for extended
+      financial security.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Claims Always Increase Premium</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Not all claims lead to a premium increase. Insurance companies consider your driving history,
+      frequency of claims, type of claim, city of use, and IDV (Insured Declared Value) while calculating
+      renewal premiums. Small cosmetic repairs can be paid from your pocket to retain
+      <strong>No Claim Bonus (NCB)</strong> and keep premiums low. Add-ons like <strong>NCB Protection</strong>
+      also help maintain discounts even after a claim.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Zero Depreciation is Not Necessary</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Without Zero Depreciation, the insurer deducts depreciation on replacement of parts, especially bumper,
+      windshield, plastic fittings, fibre panels and rubber components, reducing the payout significantly.
+      A <strong>Zero Depreciation Add-on</strong> ensures the insurer pays the full repair cost without
+      depreciation cuts. This add-on is highly recommended for new cars, expensive cars, and cars used in
+      heavy traffic conditions.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Insurance Can Be Bought Only Through Agents</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Today, buying car insurance online is faster, easier, and more transparent. Online platforms allow
+      you to compare multiple insurers, premiums, claim settlement ratios, and add-on covers before buying.
+      The process is fully digital, with <strong>instant policy issuance</strong> and doorstep claim support,
+      often at a lower premium because you avoid paying agent commissions.
+    </div>
+  </div>
+
+</section>
+
+
+
+    <!-- 
+            FAQ SECTION
+            Frequently Asked Questions with accordion
+        -->
+    <section id="faq" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2><!-- FAQ Item 1 -->
+        <div class="faq-item"><button class="faq-question"> What is the difference between comprehensive and third-party
+            insurance? </button>
+          <div class="faq-answer">
+            <p>Third-party insurance is the mandatory minimum coverage that protects you against legal liabilities
+              arising from damage to third-party property or injury to third-party individuals. It does NOT cover damage
+              to your own vehicle.</p>
+            <p>Comprehensive insurance includes third-party coverage PLUS own-damage coverage for your vehicle due to
+              accidents, theft, fire, natural disasters, and vandalism. It also includes personal accident cover for the
+              owner-driver. While more expensive, comprehensive insurance provides complete protection for your vehicle
+              and peace of mind.</p>
+          </div>
+        </div><!-- FAQ Item 2 -->
+        <div class="faq-item"><button class="faq-question"> How is the premium calculated for car insurance? </button>
+          <div class="faq-answer">
+            <p>Car insurance premium is calculated based on multiple factors regulated by IRDAI:</p>
+            <p><strong>1. IDV (Insured Declared Value):</strong> The current market value of your vehicle. Higher IDV =
+              higher premium.</p>
+            <p><strong>2. Vehicle Details:</strong> Make, model, cubic capacity, fuel type, and manufacturing year
+              significantly impact premium rates.</p>
+            <p><strong>3. Location:</strong> Registration city affects premium due to varying accident rates, theft
+              rates, and repair costs across zones.</p>
+            <p><strong>4. NCB:</strong> Claim-free years earn No Claim Bonus discounts ranging from 20% to 50%.</p>
+            <p><strong>5. Add-ons:</strong> Optional covers like zero depreciation, engine protection, roadside
+              assistance increase premium.</p>
+            <p><strong>6. Deductible:</strong> Choosing voluntary deductible (₹2,500-₹15,000) reduces premium by 15-25%.
+            </p>
+          </div>
+        </div><!-- FAQ Item 3 -->
+        <div class="faq-item"><button class="faq-question"> What is IDV and how does it affect my policy? </button>
+          <div class="faq-answer">
+            <p>IDV (Insured Declared Value) is the maximum amount you'll receive if your vehicle is stolen or damaged
+              beyond repair (total loss). It represents the current market value of your vehicle, calculated as
+              manufacturer's listed selling price minus depreciation based on vehicle age.</p>
+            <p>Higher IDV means higher premium but better coverage. Lower IDV reduces premium but may result in
+              inadequate compensation during claims. You cannot arbitrarily set IDV - insurers follow IRDAI guidelines
+              and provide an IDV range (usually ±10% of calculated value).</p>
+            <p>IDV impacts claim settlement: If repair costs exceed 75% of IDV, it's declared a total loss. Always
+              choose IDV close to your vehicle's actual market value for fair compensation.</p>
+          </div>
+        </div><!-- FAQ Item 4 -->
+        <div class="faq-item"><button class="faq-question"> How do I file a claim and what documents are needed?
+          </button>
+          <div class="faq-answer">
+            <p><strong>Step 1: Immediate Action</strong> - Inform your insurer within 24-48 hours via helpline, mobile
+              app, or email. For theft, file FIR immediately; for accidents with injuries, obtain police panchnama.</p>
+            <p><strong>Step 2: Documentation</strong> - Collect claim form, driving license copy, RC copy, policy copy,
+              repair estimates/bills, photographs of damage, FIR copy (for theft/major accidents), and police report if
+              applicable.</p>
+            <p><strong>Step 3: Inspection</strong> - Insurer's surveyor inspects damage and estimates repair costs. For
+              cashless claims at network garages, this happens before repairs. For reimbursement, after repairs.</p>
+            <p><strong>Step 4: Approval &amp; Settlement</strong> - After document verification, claims are approved
+              within 7-15 days. Cashless: garage receives payment directly. Reimbursement: amount transferred to your
+              account after submitting original bills.</p>
+          </div>
+        </div><!-- FAQ Item 5 -->
+        <div class="faq-item"><button class="faq-question"> What is NCB and how can I maximize it? </button>
+          <div class="faq-answer">
+            <p>No Claim Bonus (NCB) is a discount reward for not filing claims during the policy year. It encourages
+              safe driving and applies only to own-damage premium (not third-party component).</p>
+            <p><strong>NCB Scale:</strong> 1 claim-free year: 20%, 2 years: 25%, 3 years: 35%, 4 years: 45%, 5+ years:
+              50%</p>
+            <p><strong>Maximizing NCB:</strong></p>
+            <p>• Avoid claiming for minor damages (below ₹5,000-₹10,000) - pay out of pocket to preserve NCB</p>
+            <p>• NCB is linked to owner, not vehicle. Transfer NCB when buying a new car</p>
+            <p>• Protect your NCB with NCB Protection add-on (allows 1-2 claims without losing bonus)</p>
+            <p>• Renew policy before expiry - NCB lapses if renewal delayed beyond 90 days</p>
+            <p>• Keep NCB certificate when switching insurers - it's proof of claim-free history</p>
+          </div>
+        </div>
+        
+        
+        <!-- FAQ Item 6 -->
+        <div class="faq-item"><button class="faq-question"> Are there any exclusions I should know about? </button>
+          <div class="faq-answer">
+            <p>Standard car insurance policies exclude certain situations and damages:</p>
+            <p><strong>General Exclusions:</strong></p>
+            <p>• Driving without valid license or under influence of alcohol/drugs</p>
+            <p>• Consequential damages (loss of earnings, depreciation beyond policy terms)</p>
+            <p>• Wear and tear, mechanical/electrical breakdowns</p>
+            <p>• Damage to tires unless vehicle also damaged</p>
+            <p>• Driving outside geographical area (India, Nepal, Bhutan, Pakistan, Bangladesh, Maldives, Sri Lanka)</p>
+            <p><strong>Own Damage Exclusions:</strong></p>
+            <p>• Intentional damage or negligence</p>
+            <p>• War, nuclear risks, terrorism (unless covered under STFI)</p>
+            <p>• Using vehicle for racing or unauthorized commercial purposes</p>
+            <p>• Damage when vehicle is used by unauthorized driver</p>
+            <p>Always read policy wordings carefully. Many exclusions can be covered through add-ons.</p>
+          </div>
+        </div><!-- FAQ Item 7 -->
+        <div class="faq-item"><button class="faq-question"> What add-on covers should I consider? </button>
+          <div class="faq-answer">
+            <p><strong>Zero Depreciation Cover:</strong> Most valuable add-on. Insurer pays full claim without deducting
+              depreciation on parts replaced. Ideal for new cars (up to 5 years old). Increases premium by 15-20% but
+              saves 30-50% on claim settlement.</p>
+            <p><strong>Engine Protection:</strong> Covers engine damage due to water ingression, oil leakage, or
+              hydrostatic lock. Critical for areas prone to flooding. Premium increase: 3-5%.</p>
+            <p><strong>Return to Invoice:</strong> Pays difference between IDV and invoice price in case of total
+              loss/theft. Useful for new cars. Premium increase: 10-15%.</p>
+            <p><strong>Roadside Assistance:</strong> Provides towing, flat tire replacement, emergency fuel, key lockout
+              service. Premium increase: 1-2%. Often bundled free with premium policies.</p>
+            <p><strong>NCB Protection:</strong> Allows 1-2 claims without losing NCB. Premium increase: 3-5%. Worthwhile
+              if you have high NCB (35%+).</p>
+            <p><strong>Consumables Cover:</strong> Covers cost of consumables (engine oil, coolant, nuts, bolts) during
+              repairs. Premium increase: 2-3%.</p>
+          </div>
+        </div><!-- FAQ Item 8 -->
+        <div class="faq-item"><button class="faq-question"> Can I transfer my insurance when selling my car? </button>
+          <div class="faq-answer">
+            <p>Yes, car insurance can be transferred to the new owner when you sell your vehicle. This is actually
+              mandatory - the insurance must be transferred or the buyer must purchase new insurance immediately.</p>
+            <p><strong>Transfer Process:</strong></p>
+            <p>1. Seller and buyer jointly submit transfer request to insurance company</p>
+            <p>2. Required documents: Original RC, insurance policy, new RC in buyer's name (after RTO transfer), NOC
+              from previous insurer, sale agreement, forms from insurer</p>
+            <p>3. Insurance company updates policy records with new owner details</p>
+            <p>4. No additional premium charged for transfer (unless tenure extends)</p>
+            <p><strong>Alternative:</strong> Instead of transferring, the buyer can terminate the existing policy and
+              purchase a new one. The seller receives refund for unused premium period (minus charges). The buyer then
+              gets NCB benefits on their new policy if applicable.</p>
+            <p><strong>Seller's NCB:</strong> When you sell your car, your NCB remains with you (not the policy). You
+              can use it when buying insurance for your next vehicle, even if there's a gap of up to 90 days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="apply-section" id="apply">
+    <h2 class="section-title">Apply for Car Insurance</h2>
+    <p class="section-subtitle">
+      Insure your car instantly with affordable premiums and maximum coverage.
+    </p>
+
+    <div class="apply-container">
+
+      <div class="info-card">
+        <h3>Why Buy Through Us?</h3>
+        <ul>
+          <li>✔ Compare top insurers</li>
+          <li>✔ Instant policy issuance</li>
+          <li>✔ Cashless garage network</li>
+          <li>✔ Best premium deals</li>
+          <li>✔ Free expert guidance</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3>Apply Now</h3>
+
+        <form id="carInsuranceForm">
+
+          <div class="input-group">
+            <input type="text" required>
+            <label>Full Name</label>
+          </div>
+
+          <div class="input-group">
+            <input type="tel" required>
+            <label>Phone Number</label>
+          </div>
+
+          <div class="input-group">
+            <input type="text" required>
+            <label>Car Number</label>
+          </div>
+
+          <div class="input-group">
+            <select required>
+              <option value="">Select Insurance Type</option>
+              <option>Third-Party</option>
+              <option>Comprehensive</option>
+              <option>Own Damage</option>
+            </select>
+          </div>
+
+          <button type="submit" class="apply-btn">
+            Apply Car Insurance
+          </button>
+
+          <p class="form-note">
+            By submitting, you agree to be contacted via call, SMS, WhatsApp & email.
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+<!--auto slider -->
+    <section class="partners-auto-slider">
+      <h3 class="partners-title">Our Trusted Banking Partners</h3>
+      <div class="logos-slider">
+        <div class="logos-track">
+
+          <!-- First loop -->
+          <img src="./Bank Logo/kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/icici.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/axis.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/hdfc.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/aditya-birla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/indusind.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/bajaj-finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/hsbc.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/idfc-first-bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/poonawalla.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/shriram-finance.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-bank.png" alt="Utkarsh Small Finance Bank" />
+          <!-- Duplicate for infinite scroll -->
+          <img src="./Bank Logo/kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/icici.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/axis.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/hdfc.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/aditya-birla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/indusind.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/bajaj-finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/hsbc.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/idfc-first-bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/poonawalla.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-bank.png" alt="Utkarsh Small Finance Bank" />
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-------------- CONTACT SECTION -------------------------------------->
+
+
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-left">
+          <p class="contact-subtitle">— CONTACT US —</p>
+          <h2 class="contact-title">
+            Don’t Bother Yourself with Loan Queries!
+          </h2>
+          <h3 class="contact-subtitle2">
+            Talk to our experts for any assistance.
+          </h3>
+
+          <p class="contact-desc">
+            SUM8 Services provides reliable loan advisory & financial
+            assistance. Reach out to us anytime for queries related to Personal
+            Loans, Business Loans, or Instant Credit solutions.
+          </p>
+
+          <div class="social-icons">
+            <a><i class="fa-brands fa-facebook-f"></i></a>
+            <a><i class="fa-brands fa-twitter"></i></a>
+            <a><i class="fa-brands fa-instagram"></i></a>
+            <a><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-box">
+            <div class="icon-wrapper">📞</div>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+91 9345678900</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>admin@sum8.in</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">🕒</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 10 AM – 7 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+            FOOTER
+            Site footer with copyright and links
+        -->
+    <!--& ================= FOOTER ================= -->
+    <footer class="footer-main">
+      <!-- TOP ROW -->
+      <div class="footer-row footer-top">
+        <div class="footer-col">
+          <h3>About Us</h3>
+          <p>
+            We are a leading NBFC providing quick and hassle-free personal loans
+            with the best interest rates in the market. Our mission is to make
+            finance accessible to everyone.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Fair Practice Code</a></li>
+            <li><a href="#">Grievance Redressal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <p><strong>Email:</strong> admin@sum8.in</p>
+          <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+          <p>
+            46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+            Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+            Hosur Road, Bengaluru, Karnataka – 560068
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="footer-row footer-bottom">
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+          </ul>
+        </div>
+        <!-- Loans -->
+        <div class="footer-col">
+          <h3>Loans</h3>
+          <ul>
+            <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+            <li><a href="../BusinessLoan.html">Business Loan</a></li>
+            <li><a href="../SmallLoan.html">Microfinance / Small Loans</a></li>
+            <li><a href="../HomeLoan.html">Home Loan</a></li>
+            <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+            <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+          </ul>
+        </div>
+
+        <!-- Cards + Insurance (SAME COLUMN) -->
+        <div class="footer-col">
+          <h3>Cards</h3>
+          <ul>
+            <li><a href="../CreditCard.html">Credit Card</a></li>
+            <li><a href="../DebitCard.html">Debit Card</a></li>
+          </ul>
+
+          <h3 class="stacked-title">Insurance</h3>
+          <ul>
+            <li><a href="./health_insurance.html">Health Insurance</a></li>
+            <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+            <li><a href="./car_insurance.html">Car Insurance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // HAMBURGER + MOBILE NAV
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('show');   // matches your CSS
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('show');
+          hamburger.classList.remove('active');
+        });
+      });
+    }
+  document.addEventListener('DOMContentLoaded', () => {
+  // HAMBURGER + MOBILE NAV
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('show');   // matches your CSS
+    });
+
+    navMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+        hamburger.classList.remove('active');
+      });
+    });
+  }
+
+  // MOBILE DROPDOWN (for <li class="has-dropdown">)
+  document.querySelectorAll('.has-dropdown > a').forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (window.innerWidth <= 780) {
+        e.preventDefault(); // avoid navigating on parent link
+        item.parentElement.classList.toggle('open'); // .has-dropdown.open
+      }
+    });
+  });
+});
+ 
+    // SMOOTH SCROLL FOR ANCHOR LINKS (USING .navbar HEIGHT)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;  // allow # as dummy
+
+        e.preventDefault();
+
+        const targetElement = document.querySelector(href);
+        if (!targetElement) return;
+
+        const navbar = document.querySelector('.navbar');
+        const offset = navbar ? navbar.offsetHeight + 10 : 0;
+
+        const targetY = targetElement.getBoundingClientRect().top + window.scrollY - offset;
+
+        window.scrollTo({
+          top: targetY,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // ===== MENU BUTTON (IF YOU USE menuBtn / menuList) =====
+    const menuBtn = document.getElementById("menuBtn");
+    const menuList = document.getElementById("menuList");
+    if (menuBtn && menuList) {
+      menuBtn.onclick = () => menuList.classList.toggle("show");
+    }
+
+    // ===== MOBILE DROPDOWN (.has-dropdown) =====
+    document.querySelectorAll(".has-dropdown > a").forEach(item => {
+      item.addEventListener("click", (e) => {
+        if (window.innerWidth <= 780) {
+          e.preventDefault();
+          item.parentElement.classList.toggle("open");
+        }
+      });
+    });
+  });
+
+    // FAQ ACCORDION
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        question.classList.toggle('active');
+        const answer = question.nextElementSibling;
+        answer.classList.toggle('active');
+
+        faqQuestions.forEach(other => {
+          if (other !== question) {
+            other.classList.remove('active');
+            other.nextElementSibling.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // CANVA CONFIG HANDLING (UNCHANGED, JUST CLEAN)
+    const defaultConfig = {
+      site_title: "Car Insurance India",
+      hero_title: "Comprehensive Car Insurance from Leading Indian Banks",
+      hero_subtitle: "Protect your vehicle with trusted insurance plans offering extensive coverage, cashless claims, and competitive premiums from India's top banking institutions.",
+      contact_email: "info@carinsuranceindia.com",
+      contact_phone: "1800-123-4567 (Toll-Free)"
+    };
+
+    async function onConfigChange(config) {
+      const siteTitle = document.getElementById('siteTitle');
+      if (siteTitle) siteTitle.textContent = config.site_title || defaultConfig.site_title;
+
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+      const contactEmail = document.getElementById('contactEmail');
+      if (contactEmail) contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+
+      const contactPhone = document.getElementById('contactPhone');
+      if (contactPhone) contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_title',   config.site_title   || defaultConfig.site_title],
+        ['hero_title',   config.hero_title   || defaultConfig.hero_title],
+        ['hero_subtitle',config.hero_subtitle|| defaultConfig.hero_subtitle],
+        ['contact_email',config.contact_email|| defaultConfig.contact_email],
+        ['contact_phone',config.contact_phone|| defaultConfig.contact_phone]
+      ]);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // mobile dropdown for .has-dropdown if you still use it
+    /* document.querySelectorAll('.has-dropdown > a').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (window.innerWidth <= 780) {
+          e.preventDefault();
+          item.parentElement.classList.toggle('open');
+        }
+      });
+    }); */
+
+
+document.querySelectorAll(".myth-header").forEach(header => {
+  header.addEventListener("click", () => {
+    const parent = header.parentElement;
+
+    // Close others
+    document.querySelectorAll(".myth-item").forEach(item => {
+      if (item !== parent) item.classList.remove("active");
+    });
+
+    // Toggle current
+    parent.classList.toggle("active");
+  });
+});
+
+//checklist
+
+function toggleChecklist(){
+  const box = document.querySelector('.hi-cards');
+  const btn = document.querySelector('.toggle-btn');
+
+  box.classList.toggle('show-all');
+
+  btn.textContent = box.classList.contains('show-all')
+    ? "Show Less"
+    : "Show More";
+}
+  
+</script>
+
+
+</body>
+</html>

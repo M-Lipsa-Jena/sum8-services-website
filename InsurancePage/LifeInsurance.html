@@ -1,0 +1,4151 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Insurance India - Secure Your Family's Future</title>
+  <style>
+        body {
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a1a;
+            background: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            min-height: 100%;
+            overflow: auto;
+        }
+
+.top-bar {
+  position: relative;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  min-height: 68px;
+  padding: 0 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.top-bar .company-name {
+  font-weight: bold;
+  font-weight: 800;
+  font-size: 26px;
+  color: #000;
+}
+.company-name {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000;
+  gap: 12px; /* space between logo and text */
+}
+.company-logo {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Text container */
+.company-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+/* Main company name */
+.company-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #082362;
+}
+/* Tagline */
+.company-tagline {
+  font-size: 14px;
+  font-weight: 500;
+  color: #d4a017; 
+  margin-top: 2px;
+}
+.top-bar .info {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.top-bar .info .item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+/* Icons - simple inline svg for location and mail */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: #d9a534; 
+}
+
+        /* Navigation */
+.navbar {
+  position: sticky;
+  top: 0;                 /* STICK TO TOP */
+  z-index: 1000;
+  background: #0a2463;
+}
+
+
+
+
+        .navbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c4d600, #a8b800);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .navbar.scrolled::after {
+            animation: progressBar 0.5s forwards;
+        }
+
+        @keyframes progressBar {
+            to {
+                width: var(--scroll-progress, 0%);
+            }
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e2d4d4;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #c4d600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #c4d600;
+        }
+
+        .dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background: #fff;
+  min-width: 220px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  padding: 12px 16px;
+  display: block;
+  color: #0a2463;
+}
+
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c4d600;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #0a2463;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(196, 214, 0, 0.1);
+            color: #c4d600;
+        }
+/* ===============================
+   MOBILE DROPDOWN MENU
+================================ */
+.mobile-dropdown-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-dropdown-toggle::after {
+  content: "▾";
+  float: right;
+  transition: transform 0.3s ease;
+}
+
+.mobile-dropdown.active .mobile-dropdown-toggle::after {
+  transform: rotate(180deg);
+}
+
+.mobile-submenu {
+  display: none;
+  background: #081f52;
+}
+
+.mobile-submenu a {
+  padding-left: 3rem;
+  font-size: 0.95rem;
+}
+
+.mobile-dropdown.active .mobile-submenu {
+  display: block;
+}
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            padding: 4rem 2rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-left {
+            opacity: 0;
+            animation: slideInLeft 1s forwards;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: #c4d600;
+            color: #0a2463;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(196, 214, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .hero-cta:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .hero-cta:hover {
+            background: #d4e610;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(196, 214, 0, 0.5);
+        }
+
+        .hero-right {
+            position: relative;
+            opacity: 0;
+            animation: slideInRight 1s forwards;
+            animation-delay: 0.2s;
+        }
+
+
+        /* ============================
+      HOW LIFE INSURANCE WORKS
+============================ */
+.how-works-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+.how-works-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.how-works-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* Right Side Content */
+.how-works-steps {
+  flex: 1;
+  min-width: 300px;
+}
+
+.how-works-steps h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 20px;
+}
+
+/* Step List Container */
+.how-works-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each Step */
+.how-works-step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border-left: 6px solid #0056b3;
+  box-shadow: 0px 4px 14px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  cursor: default;
+}
+
+/* Hover Effect */
+.how-works-step:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-left-color: #ff9900;
+}
+
+/* Step Number Circle */
+.how-works-step-number {
+  width: 45px;
+  height: 45px;
+  background: #0056b3;
+  color: #fff;
+  font-weight: 600;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Step Text */
+.how-works-step-content h3 {
+  margin: 0 0 5px;
+  color: #0a2d5e;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.how-works-step-content p {
+  margin: 0;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+            overflow: hidden;
+
+        }
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c4d600, transparent);
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        section:hover::before {
+            opacity: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0a2463;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .content-card:nth-child(1) { animation-delay: 0.1s; }
+        .content-card:nth-child(2) { animation-delay: 0.2s; }
+        .content-card:nth-child(3) { animation-delay: 0.3s; }
+        .content-card:nth-child(4) { animation-delay: 0.4s; }
+        .content-card:nth-child(5) { animation-delay: 0.5s; }
+        .content-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(10, 36, 99, 0.15);
+            border-color: #c4d600;
+        }
+
+        .card-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 1rem;
+        }
+
+        .content-card p {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+        /* ===============================
+         LIFE INSURANCE COVERAGE SECTION/*/
+.coverage-section {
+  padding: 60px 8%;
+  background: #f6fafc;
+  font-family: Arial, sans-serif;
+}
+
+.coverage-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 12px;
+}
+
+.coverage-section .intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* 🧱 Grid Layout */
+.coverage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* 📌 Card Style */
+.coverage-item {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #1c4688; /* Deep blue accent for life insurance */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+/* Hover effect */
+@media (hover: hover) {
+  .coverage-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.10);
+  }
+}
+
+/* Titles */
+.coverage-item h3 {
+  font-size: 20px;
+  color: #1c4688;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Descriptions */
+.coverage-item p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* 💙 Light Highlight on Hover */
+.coverage-item:hover {
+  border-left-color: #0a2d5e;
+  background: #f9fcff;
+}
+/* 🌿 Life Insurance Key Factors Section */
+.factors-section {
+  padding: 60px 8%;
+  background: #f9fbfd;
+  font-family: Arial, sans-serif;
+}
+
+.factors-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 12px;
+}
+
+.factors-section .intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* 🧱 List Grid */
+.factors-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 0;
+  margin-top: 20px;
+}
+
+/* 📌 Card Styling */
+.factors-list li {
+  background: #ffffff;
+  padding: 22px 22px;
+  border-radius: 12px;
+  border-left: 5px solid #1c4688; /* Deep Life Insurance Blue */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+/* Hover Interaction */
+@media (hover: hover) {
+  .factors-list li:hover {
+    transform: translateY(-5px);
+    background: #f4f9ff;
+    border-left-color: #0a2d5e;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.10);
+  }
+}
+
+/* Titles */
+.factors-list h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 8px;
+}
+
+/* Paragraphs */
+.factors-list p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .factors-section {
+    padding: 40px 20px;
+  }
+
+  .factors-section h2 {
+    font-size: 26px;
+  }
+
+  .factors-list li {
+    padding: 18px;
+  }
+
+  .factors-list h3 {
+    font-size: 17px;
+  }
+
+  .factors-list p {
+    font-size: 14.5px;
+  }
+}
+
+
+        /* Offer Cards */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .offer-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+            position: relative;
+        }
+
+        .offer-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(196, 214, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .offer-card:hover::after {
+            left: 100%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(10, 36, 99, 0.25);
+            border-color: #c4d600;
+        }
+
+        .offer-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .offer-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #c4d600;
+        }
+
+        .offer-logo {
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0a2463;
+        }
+
+        .offer-header h3 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        .offer-body {
+            padding: 2rem;
+        }
+
+        .offer-details {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-detail {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .offer-detail strong {
+            color: #0a2463;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .offer-features li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #495057;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .offer-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c4d600;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Steps */
+        .steps-container {
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.1s; }
+        .step:nth-child(2) { animation-delay: 0.2s; }
+        .step:nth-child(3) { animation-delay: 0.3s; }
+        .step:nth-child(4) { animation-delay: 0.4s; }
+        .step:nth-child(5) { animation-delay: 0.5s; }
+        .step:nth-child(6) { animation-delay: 0.6s; }
+        .step:nth-child(7) { animation-delay: 0.7s; }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c4d600 0%, #a8b800 100%);
+            color: #0a2463;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(196, 214, 0, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h3 {
+            color: #0a2463;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+
+        /* Do's and Don'ts */
+        .dos-donts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .dos-card, .donts-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .dos-card {
+            border-top: 5px solid #28a745;
+        }
+
+        .donts-card {
+            border-top: 5px solid #dc3545;
+        }
+
+        .dos-card h3 {
+            color: #28a745;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .donts-card h3 {
+            color: #dc3545;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dos-card ul, .donts-card ul {
+            list-style: none;
+        }
+
+        .dos-card li, .donts-card li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #f1f3f5;
+            color: #495057;
+        }
+
+        .dos-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .donts-card li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #dc3545;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Bank Selector */
+        .bank-selector {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .bank-selector select {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: 2px solid #0a2463;
+            border-radius: 50px;
+            background: #ffffff;
+            color: #0a2463;
+            cursor: pointer;
+            min-width: 350px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .bank-selector select:hover {
+            border-color: #c4d600;
+            box-shadow: 0 4px 15px rgba(196, 214, 0, 0.2);
+        }
+
+        .bank-selector select:focus {
+            outline: none;
+            border-color: #c4d600;
+        }
+
+        /* Documents Grid */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .document-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #0a2463;
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        .document-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(10, 36, 99, 0.15);
+            border-left-color: #c4d600;
+        }
+
+        .document-card h4 {
+            color: #0a2463;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .document-card ul {
+            list-style: none;
+        }
+
+        .document-card li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #495057;
+        }
+
+        .document-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #c4d600;
+            font-weight: 700;
+        }
+
+       
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            border-radius: 20px;
+        }
+
+        .final-cta h3 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .final-cta .hero-cta {
+            display: inline-block;
+        }
+
+  /* ===============================
+   LIFE INSURANCE MYTHS SECTION
+   =============================== */
+.myths-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+.myths-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #0a2d5e;
+}
+
+.myths-section .intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* ------------------------------
+   MYTH CARD
+   ------------------------------ */
+.myth-item {
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 18px;
+  padding: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border-left: 5px solid #1a4d96;
+  transition: 0.3s ease;
+}
+
+/* Active highlight */
+.myth-item.active {
+  border-color: #ff9900;
+  background: #fffaf5;
+}
+
+/* ------------------------------
+   HEADER (CLICKABLE)
+   ------------------------------ */
+.myth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  cursor: pointer;
+  background: #fff;
+  transition: background 0.3s;
+}
+
+.myth-header:hover {
+  background: #eef5ff;
+}
+
+.myth-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #0a2d5e;
+}
+
+/* + / - symbol toggle */
+.symbol {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0a2d5e;
+  transition: transform 0.3s ease;
+}
+.myth-item.active .symbol {
+  transform: rotate(45deg); /* '+' turns into 'x' style */
+  color: #ff6600;
+}
+
+/* ------------------------------
+   CONTENT (HIDDEN BY DEFAULT)
+   ------------------------------ */
+.myth-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 20px;
+  color: #444;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+/* When active -> visible */
+.myth-item.active .myth-content {
+  max-height: 300px; /* enough for long text */
+  opacity: 1;
+  padding: 15px 20px 20px;
+}
+
+/* ------------------------------
+   RESPONSIVE (Mobile)
+   ------------------------------ */
+@media (max-width: 768px) {
+  .myths-section {
+    padding: 40px 5%;
+  }
+  .myth-header h3 {
+    font-size: 18px;
+  }
+  .symbol {
+    font-size: 20px;
+  }
+}
+/* Footer */
+        footer {
+            background: #0a2463;
+            color: #ffffff;
+            padding: 3rem 0;
+            text-align: left;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-content p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #c4d600 0%, #a8b800 100%);
+            color: #0a2463;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(196, 214, 0, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(196, 214, 0, 0.6);
+        }
+
+        /* Scroll Animation Class */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .top-bar-left {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-cards {
+                height: 300px;
+            }
+
+            .hero-card {
+                width: 220px;
+                padding: 1.5rem;
+            }
+
+            .hero-card-2 {
+                top: 50px;
+            }
+
+            .hero-card-3 {
+                bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .content-grid,
+            .offer-grid,
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .bank-selector select {
+                min-width: 100%;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 0rem 0;
+            }
+
+            .dos-donts-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-image img {
+    margin-top: 30px;
+  }
+}
+
+
+
+/* ==============================
+   LIFE INSURANCE APPLY SECTION
+   ============================== */
+.apply-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.apply-section .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.apply-section .section-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* ------------ Layout ------------ */
+.apply-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ------------ Info Card ------------ */
+.info-card {
+  flex: 1;
+  min-width: 280px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.info-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #0a2d5e;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-card li {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* ------------ Form Card ------------ */
+.form-card {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.form-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #0a2d5e;
+}
+
+/* ------------ Inputs ------------ */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+  transition: 0.3s;
+}
+
+.input-group label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 14px;
+  color: #777;
+  transition: 0.3s ease;
+  pointer-events: none;
+}
+
+/* Floating label effect */
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -8px;
+  left: 10px;
+  font-size: 12px;
+  background: #fff;
+  padding: 0 4px;
+  color: #0056b3;
+}
+
+.input-group input:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 5px rgba(0,86,179,0.2);
+}
+
+/* ------------ Button ------------ */
+.apply-btn {
+  width: 100%;
+  background: #0a2d5e;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.apply-btn:hover {
+  background: #003d8b;
+}
+
+/* ------------ Responsive ------------ */
+@media (max-width: 768px) {
+  .apply-section {
+    padding: 40px 5%;
+  }
+
+  .apply-section .section-title {
+    font-size: 26px;
+  }
+
+  .info-card, .form-card {
+    text-align: center;
+  }
+}
+
+/*& ================== PARTNERS AUTO SLIDER ================== */
+.partners-auto-slider {
+  background: #f8f9fa;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.partners-title {
+  font-size: 40px;
+  color: #082362;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.logos-slider {
+  width: auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.logos-track {
+  display: flex;
+  gap: 50px;
+  white-space: nowrap;
+  animation: scrollLeft 25s linear infinite;
+}
+
+.logos-track img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(0);
+  transition: 0.3s ease;
+}
+
+.logos-track img:hover {
+  transform: scale(1.1);
+}
+
+/* Infinite Scrolling Animation */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-220%);
+  }
+}
+
+
+/*FAQ SECTION*/
+.faq-section{
+  background:#042361;
+  padding:60px 20px;
+  font-family:Inter,Arial,sans-serif;
+  color:#fff;
+  border-radius: 20px;
+}
+
+.faq-section h1{
+  text-align:center;
+    font-size:36px;
+  margin-bottom:45px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-style: italic;
+}
+
+.faq-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  align-items:start; /* 🔥 THIS FIXES YOUR ISSUE */
+}
+
+.faq-item{
+  background:#0d3a66;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+  overflow:hidden
+}
+
+.faq-question{
+  width:100%;
+  padding:18px 22px;
+  background:none;
+  border:none;
+  font-weight:600;
+  display:flex;
+    font-size: 16px;
+  font-weight: 700;
+  justify-content:space-between;
+  cursor:pointer
+}
+
+.faq-question span{
+  width:26px;
+  height:26px;
+  background:#ffffff;
+  color:#000000;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  padding:0 22px;
+  transition:max-height .3s ease, padding .3s ease;
+  color:#dad5d5
+}
+
+.faq-item.active .faq-answer{
+  max-height:200px;
+  padding:0 22px 18px
+}
+
+@media (max-width: 768px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*& ===================== CONTACT SECTION ===================== */
+.contact-section {
+  background: #052b52;
+  padding: 70px 20px;
+  color: #ffffff;
+  /* font-family:"Poppins", sans-serif; */
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+.contact-left {
+  flex: 1;
+   
+}
+
+.contact-subtitle {
+  /* color: #feb704; */
+  color: #bed600;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.contact-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.contact-subtitle2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #d0e2ff;
+  margin-bottom: 18px;
+}
+
+.contact-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #d9e6ff;
+  max-width: 550px;
+  margin-bottom: 25px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  background: #0d3b6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  /* background: #feb704;
+  color: #06295d; */
+  background: #bed600;
+  color: #34103e;
+}
+
+/* RIGHT SIDE */
+.contact-right {
+  flex: 1;
+   
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-box {
+  display: flex;
+  gap: 18px;
+  background: #0d3a66;
+  padding: 20px;
+  border-radius: 10px;
+  align-items: center;
+  transition: 0.3s;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+.contact-box p {
+  word-break: break-word;
+}
+
+
+.contact-box:hover {
+  transform: translateX(6px);
+  background: #114a87;
+}
+
+.icon-wrapper {
+  background: #fff;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #003474;
+  font-weight: 700;
+}
+
+.contact-box h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.contact-box p {
+  margin: 2px 0 0;
+  color: #d5e3ff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .contact-left,
+  .contact-right {
+    width: 100%;
+  }
+
+  .contact-title {
+    font-size: 28px;
+  }
+}
+
+
+.footer-main {
+  background: #001a4d;
+   /* background: #081a38; */
+  color: #ffffff;
+  padding: 70px 40px 60px;
+  font-size: 14px;
+}
+
+/* Shared grid */
+.footer-row {
+  display: grid;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+/* Top row: About | Legal | Contact */
+.footer-top {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 40px;
+}
+
+/* Bottom row: Quick Links | Loans | Cards + Insurance */
+.footer-bottom {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Columns */
+.footer-col h3 {
+  font-size: 25px;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.footer-col p {
+  line-height: 1.7;
+  /* color: #dbe4ff; */
+  color: var(--white);
+  margin: 0 0 8px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 9px;
+}
+
+.footer-col ul li a {
+  /* color: #dbe4ff; */
+  color: var(--white);
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #bed600;
+}
+
+/* Cards + Insurance stacked spacing */
+.stacked-title {
+  margin-top: 20px;
+}
+
+/* Copyright / legal line shown under footer columns */
+.footer-legal {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #ffffff;
+  background: #001a4d;
+  display: block;
+  padding: 12px 0 8px 0;
+  letter-spacing: 0.5px;
+  margin-top: 48px;
+}
+
+@media (max-width: 520px) {
+  .footer-legal {
+    font-size: 13px;
+    padding: 10px 0;
+    margin-top: 28px;
+  }
+}
+
+
+
+/* Responsive */
+
+/* Footer responsive: stack columns on smaller screens */
+@media (max-width: 900px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .footer-main {
+    padding: 56px 32px;
+  }
+
+  .footer-col h3 {
+    font-size: 20px;
+  }
+
+  .footer-col p,
+  .footer-col ul li {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .footer-main {
+    padding: 40px 18px;
+  }
+
+  .footer-col h3 {
+    font-size: 18px;
+  }
+
+  .footer-col p,
+  .footer-col ul li {
+    font-size: 13px;
+  }
+
+  .footer-legal {
+    font-size: 13px;
+    padding: 10px 12px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .company-name {
+    gap: 8px;
+  }
+
+  .company-title {
+    font-size: 20px;
+  }
+
+  .company-tagline {
+    font-size: 12px;
+  }
+
+.top-bar .info {
+    display: none;
+  }
+
+
+  
+}
+.mobile-menu {
+  position: relative;
+  z-index: 999;
+}
+
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div>
+    
+    <!-- Top Bar -->
+  <!--& ================= TOP BAR ================= -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img
+          src="../Images/SUM8 Logo.png"
+          alt="SUM8 Services Logo"
+          class="company-logo"
+        />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+      </div>
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"
+            />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+        </div>
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+            />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+   
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-content">
+    <!-- Logo -->
+
+
+    <!-- Desktop Navigation -->
+    <ul class="nav-links">
+
+      <li><a href="../index.html">Home</a></li>
+
+      <!-- Loans Dropdown -->
+      <li class="dropdown">
+        <a href="#">Loans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="../BusinessLoan.html">Business Loan</a></li>
+          <li><a href="../SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="../HomeLoan.html">Home Loan</a></li>
+          <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </li>
+
+      <!-- Cards Dropdown -->
+      <li class="dropdown">
+        <a href="#">Cards ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="../CreditCard.html">Credit Card</a></li>
+          <li><a href="../DebitCard.html">Debit Card</a></li>
+        </ul>
+      </li>
+
+      <!-- Insurance Dropdown -->
+      <li class="dropdown">
+        <a href="#">Insurance ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="./health_insurance.html">Health Insurance</a></li>
+          <li><a href="./car_insurance.html">Car Insurance</a></li>
+          <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+        </ul>
+      </li>
+
+      <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+
+<ul class="nav-links">
+
+  <li><a href="#offers">Top Insurers</a></li>
+  <li><a href="#eligibility">Eligibility</a></li>
+  <li><a href="#documents">Documents</a></li>
+  <li><a href="#apply">How to Apply</a></li>
+  <li><a href="#dos-donts-before">Do's & Don'ts</a></li>
+  <li><a href="#frequently-asked-questions">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+    </ul>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+
+<li class="mobile-dropdown">
+  <button class="mobile-dropdown-toggle">Loans</button>
+  <ul class="mobile-submenu">
+    <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+    <li><a href="../BusinessLoan.html">Business Loan</a></li>
+    <li><a href="../SmallLoan.html">Micro / Small Loans</a></li>
+    <li><a href="../HomeLoan.html">Home Loan</a></li>
+    <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+    <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+</ul>
+</li>
+<li class="mobile-dropdown">
+  <button class="mobile-dropdown-toggle">Cards</button>
+  <ul class="mobile-submenu">
+      <li><a href="../CreditCard.html">Credit Card</a></li>
+      <li><a href="../DebitCard.html">Debit Card</a></li>
+  </ul>
+</li>
+<li class="mobile-dropdown">
+  <button class="mobile-dropdown-toggle">Insurance</button>
+  <ul class="mobile-submenu">
+      <li><a href="./health_insurance.html">Health Insurance</a></li>
+      <li><a href="./car_insurance.html">Car Insurance</a></li>
+      <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+</ul>
+</li>
+  <ul class="mobile-dropdown">
+    <li><a href="#what-is">What is Life Insurance</a></li>
+    <li><a href="#offers">Top Insurers</a></li>
+    <li><a href="#eligibility">Eligibility</a></li>
+    <li><a href="#apply">How to Apply</a></li>
+    <li><a href="#dos-donts-before">Do's & Don'ts</a></li>
+    <li><a href="#frequently-asked-questions">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+    </ul>
+</li>
+  </div>
+</nav>
+
+   
+   
+   <!-- Hero Section -->
+   <section class="hero">
+    <div class="hero-content">
+     <div class="hero-left">
+      <h1 class="hero-title" id="heroTitle">Secure Your Family's Future with Life Insurance</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Comprehensive life insurance coverage from India's most trusted insurers. Protect your loved ones with plans starting from just ₹500/month.</p><a href="#offers" class="hero-cta" id="heroCta">Explore Plans</a>
+     </div>
+<div class="hero-image">
+  <img src="./Insurance_images/LIFE.png" alt="Life Insurance Illustration">
+</div>
+
+    </div>
+   </section>
+   
+   
+   
+   
+   <!-- What is Life Insurance -->
+   <section id="what-is">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">What is Life Insurance?</h2>
+      <p class="section-subtitle">A financial safety net that ensures your family's financial security even in your absence</p>
+     </div>
+     <p style="color: #495057; font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 900px; margin: 0 auto;">Life insurance is a contract between you and an insurance company where you pay regular premiums in exchange for a guaranteed sum (death benefit) paid to your beneficiaries upon your demise. It protects your family from financial hardships, covers outstanding debts, ensures children's education, and maintains their standard of living. In India, life insurance also offers tax benefits under Section 80C and 10(10D), making it an essential component of financial planning for every earning individual.</p>
+    </div>
+   </section>
+<!-- How It Works Section: Improved Alignment -->
+<section class="how-works-section" id="how">
+  <div class="how-works-container">
+    <div class="how-works-image">
+      <img src="./Insurance_images/life-insurance-image.png" alt="Life Insurance Process" height="500px">
+    </div>
+    <div class="how-works-steps">
+      <h2>How Does Life Insurance Work?</h2>
+      <div class="how-works-step-list">
+
+        <div class="how-works-step">
+          <div class="how-works-step-number">1</div>
+          <div class="how-works-step-content">
+            <h3>Choose a Plan</h3>
+            <p>Select a life insurance plan that fits your needs and budget.</p>
+          </div>
+        </div>
+        <div class="how-works-step">
+          <div class="how-works-step-number">2</div>
+          <div class="how-works-step-content">
+            <h3>Pay Your Premium</h3>
+            <p>Pay regular premiums (monthly, quarterly, or yearly) to keep your policy active.</p>
+          </div>
+        </div>
+        <div class="how-works-step">
+          <div class="how-works-step-number">3</div>
+          <div class="how-works-step-content">
+            <h3>Stay Protected</h3>
+            <p>Your family is financially protected for the duration of the policy term.</p>
+          </div>
+        </div>
+        <div class="how-works-step">
+          <div class="how-works-step-number">4</div>
+          <div class="how-works-step-content">
+            <h3>Claim Settlement</h3>
+            <p>If something happens to you, your nominee can file a claim and receive the sum assured.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+   <!-- Benefits -->
+   <section id="benefits">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Benefits of Life Insurance</h2>
+      <p class="section-subtitle">Comprehensive financial protection and peace of mind for you and your loved ones</p>
+     </div>
+     <div class="content-grid">
+      <div class="content-card">
+       <div class="card-icon-large">
+        🏠
+       </div>
+       <h3>Family Financial Security</h3>
+       <p>Ensures your family's financial stability by replacing lost income, covering daily expenses, and maintaining their lifestyle even after you're gone.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        🎓
+       </div>
+       <h3>Children's Education</h3>
+       <p>Guarantees uninterrupted education funding for your children, covering school fees, college tuition, and higher education expenses.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        💳
+       </div>
+       <h3>Debt Coverage</h3>
+       <p>Protects your family from inheriting home loans, car loans, credit card debts, and personal loans, preventing financial burden.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        💰
+       </div>
+       <h3>Tax Savings</h3>
+       <p>Premium payments eligible for deduction up to ₹1.5 lakhs under Section 80C. Death benefits completely tax-free under Section 10(10D).</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        📈
+       </div>
+       <h3>Wealth Creation</h3>
+       <p>ULIPs and endowment plans combine life cover with investment opportunities, helping you build long-term wealth while staying protected.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        🎯
+       </div>
+       <h3>Goal Achievement</h3>
+       <p>Structured savings for retirement planning, daughter's marriage, home purchase, or any major life goal through systematic premium payments.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Types of Life Insurance -->
+   <section id="types">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Types of Life Insurance Plans</h2>
+      <p class="section-subtitle">Choose the right plan that matches your financial goals and family needs</p>
+     </div>
+     <div class="content-grid">
+      <div class="content-card">
+       <div class="card-icon-large">
+        ⚡
+       </div>
+       <h3>Term Insurance</h3>
+       <p>Pure life protection at affordable premiums. Provides high coverage (₹50L-₹10Cr) with low cost. No maturity benefit, only death benefit. Ideal for maximum protection with minimal investment.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        💎
+       </div>
+       <h3>Endowment Plans</h3>
+       <p>Combines insurance with guaranteed savings. Pays death benefit during term and maturity benefit if you survive. Assured returns with bonus additions. Perfect for conservative investors.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        📊
+       </div>
+       <h3>ULIPs</h3>
+       <p>Market-linked insurance with dual benefits of protection and wealth creation. Invest in equity, debt, or balanced funds. Tax-efficient with 5-year lock-in. Ideal for long-term growth.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        💸
+       </div>
+       <h3>Money Back Policy</h3>
+       <p>Provides periodic survival benefits at regular intervals while maintaining life cover. Offers liquidity with protection. Maturity benefit paid at end of term.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        ♾️
+       </div>
+       <h3>Whole Life Insurance</h3>
+       <p>Lifetime coverage up to 100 years. Higher premiums but guaranteed death benefit. Builds cash value over time. Excellent for estate planning and legacy creation.</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        🏖️
+       </div>
+       <h3>Retirement Plans</h3>
+       <p>Pension plans designed to build retirement corpus. Regular investments create retirement fund. Life cover during accumulation. Annuity options for steady post-retirement income.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Top Insurers Offers -->
+   <section id="offers">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Life Insurance Plans from Top Insurers</h2>
+      <p class="section-subtitle">Compare and choose from India's most trusted insurance providers</p>
+     </div>
+     <div class="offer-grid"><!-- HDFC Life -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         HD
+        </div>
+        <h3>HDFC Life</h3>
+        <p>Click2Protect Plus</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹50L - ₹10Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-40 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹500/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Life cover with return of premium option</li>
+         <li>Online discount up to 10%</li>
+         <li>Critical illness rider available</li>
+         <li>Monthly income benefit option</li>
+         <li>98.5% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- ICICI Prudential -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         IC
+        </div>
+        <h3>ICICI Prudential</h3>
+        <p>iProtect Smart</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹25L - ₹5Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-30 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹450/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Increasing life cover (10% annual)</li>
+         <li>Lump sum or income payout options</li>
+         <li>Accidental death benefit rider</li>
+         <li>Premium waiver on critical illness</li>
+         <li>97.8% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Max Life (Axis) -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         ML
+        </div>
+        <h3>Max Life Insurance</h3>
+        <p>Smart Secure Plus</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹50L - ₹15Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-35 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹550/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Comprehensive protection plan</li>
+         <li>Return of premium at maturity</li>
+         <li>36 critical illnesses covered</li>
+         <li>Special rates for women</li>
+         <li>99.3% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Kotak Life -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         KL
+        </div>
+        <h3>Kotak Life Insurance</h3>
+        <p>e-Term Plan</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹25L - ₹10Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-40 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹400/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Pure term insurance at lowest cost</li>
+         <li>Life, income, or increasing cover options</li>
+         <li>Accidental disability benefit</li>
+         <li>Premium waiver on disability</li>
+         <li>98.7% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- IndusInd (Pramerica) -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         PM
+        </div>
+        <h3>IndusInd Pramerica</h3>
+        <p>TermPlan Elite</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹50L - ₹8Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>15-35 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹600/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Flexible premium payment options</li>
+         <li>Life stage increase benefit</li>
+         <li>Terminal illness coverage included</li>
+         <li>Online purchase discount</li>
+         <li>97.5% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Canara HSBC -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         CH
+        </div>
+        <h3>Canara HSBC Life</h3>
+        <p>iSelect Term Plan</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹25L - ₹5Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-30 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹475/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Level, increasing, or decreasing cover</li>
+         <li>Worldwide coverage included</li>
+         <li>Critical illness rider (50 conditions)</li>
+         <li>Discount for non-smokers</li>
+         <li>96.8% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Tata AIA -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         TA
+        </div>
+        <h3>Tata AIA Life</h3>
+        <p>Sampoorna Raksha Supreme</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹25L - ₹10Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-40 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹520/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Comprehensive family protection</li>
+         <li>Covers spouse and children</li>
+         <li>50+ critical illnesses covered</li>
+         <li>Accidental death benefit rider</li>
+         <li>98.2% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Aditya Birla (SBI) -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         AB
+        </div>
+        <h3>Aditya Birla Sun Life</h3>
+        <p>DigiShield Plan</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹50L - ₹5Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-30 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹490/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>100% online term insurance</li>
+         <li>Life cover with increasing option</li>
+         <li>Built-in terminal illness coverage</li>
+         <li>Healthy lifestyle discount</li>
+         <li>97.9% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Tata Capital (SBI Life) -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         SB
+        </div>
+        <h3>SBI Life Insurance</h3>
+        <p>eShield Plan</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹50L - ₹10Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-30 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹480/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Level, increasing, or decreasing cover</li>
+         <li>Terminal illness coverage included</li>
+         <li>Critical illness rider (64 conditions)</li>
+         <li>Non-tobacco user discount</li>
+         <li>98.4% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div><!-- Bajaj Allianz -->
+      <div class="offer-card">
+       <div class="offer-header">
+        <div class="offer-logo">
+         BA
+        </div>
+        <h3>Bajaj Allianz Life</h3>
+        <p>eTouch Online Term</p>
+       </div>
+       <div class="offer-body">
+        <div class="offer-details">
+         <div class="offer-detail"><span>Coverage</span> <strong>₹25L - ₹5Cr</strong>
+         </div>
+         <div class="offer-detail"><span>Policy Term</span> <strong>10-35 years</strong>
+         </div>
+         <div class="offer-detail"><span>Premium</span> <strong>From ₹460/month</strong>
+         </div>
+        </div>
+        <ul class="offer-features">
+         <li>Affordable online term insurance</li>
+         <li>Whole life coverage up to 99 years</li>
+         <li>Optional riders for comprehensive protection</li>
+         <li>Simplified underwriting process</li>
+         <li>97.6% claim settlement ratio</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Eligibility -->
+   <section id="eligibility">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Eligibility Criteria</h2>
+      <p class="section-subtitle">Requirements to qualify for life insurance coverage in India</p>
+     </div>
+     <div class="content-grid">
+      <div class="content-card">
+       <div class="card-icon-large">
+        👤
+       </div>
+       <h3>Age Requirements</h3>
+       <p><strong>Entry Age:</strong> 18-65 years<br><strong>Coverage Up To:</strong> 75-99 years<br>
+        Earlier purchase means lower premiums and easier approval</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        💼
+       </div>
+       <h3>Income Criteria</h3>
+       <p><strong>Minimum Income:</strong> ₹2.5 lakhs/year<br><strong>Coverage:</strong> 10-20x annual income<br>
+        Income proof via salary slips, ITR, bank statements</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        🏥
+       </div>
+       <h3>Health Requirements</h3>
+       <p><strong>Medical Tests:</strong> Required for ₹50L+ coverage<br>
+        Pre-existing conditions must be disclosed<br>
+        Tobacco use affects premium rates</p>
+      </div>
+      <div class="content-card">
+       <div class="card-icon-large">
+        🌍
+       </div>
+       <h3>Residency Status</h3>
+       <p><strong>Indian Citizens:</strong> Fully eligible<br><strong>NRIs:</strong> Eligible with documentation<br>
+        Valid Indian address required</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+      <!-- Documents Required -->
+   <section id="documents">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Documents Required</h2>
+      <p class="section-subtitle">Essential documents for life insurance application</p>
+     </div>
+     <div class="bank-selector"><label for="insurerSelect"> <select id="insurerSelect"> <option value="general">General Requirements (All Insurers)</option> <option value="hdfc">HDFC Life Insurance</option> <option value="icici">ICICI Prudential Life</option> <option value="max">Max Life Insurance</option> <option value="kotak">Kotak Life Insurance</option> <option value="pramerica">IndusInd Pramerica</option> <option value="canara">Canara HSBC Life</option> <option value="tata">Tata AIA Life</option> <option value="birla">Aditya Birla Sun Life</option> <option value="sbi">SBI Life Insurance</option> <option value="bajaj">Bajaj Allianz Life</option> </select> </label>
+     </div>
+     <div id="documentsContainer" class="documents-grid"></div>
+    </div>
+   </section>
+   
+
+   <!-- what covers life insurance -->
+<section class="coverage-section">
+  <h2>What Is Covered in a Life Insurance Plan?</h2>
+  <p class="intro">
+    Life insurance provides financial security to your loved ones by offering monetary
+    support in case of unforeseen events.
+  </p>
+
+  <div class="coverage-list">
+
+    <div class="coverage-item">
+      <h3>Death Benefit</h3>
+      <p>Pays the sum assured to the nominee in case of the policyholder’s death.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Natural Death</h3>
+      <p>Coverage for death due to illness or natural causes during the policy term.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Accidental Death</h3>
+      <p>Provides financial support if death occurs due to an accident.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Maturity Benefit</h3>
+      <p>Offers a lump sum payout at the end of the policy term for certain plans.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Critical Illness Cover (Rider)</h3>
+      <p>Lump sum payout on diagnosis of major illnesses like cancer or heart disease.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Accidental Disability Rider</h3>
+      <p>Provides financial support in case of permanent or partial disability.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Waiver of Premium</h3>
+      <p>Future premiums are waived off in case of disability or critical illness.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Income Replacement Benefit</h3>
+      <p>Provides regular income to dependents to manage household expenses.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Tax Benefits</h3>
+      <p>Premiums and payouts may be eligible for tax benefits under applicable laws.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Whole Life Coverage</h3>
+      <p>Provides life cover up to a specified age, usually 99 or 100 years.</p>
+    </div>
+
+  </div>
+</section>
+   
+   
+   <!-- How to Apply -->
+   <section id="apply">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">How to Apply for Life Insurance</h2>
+      <p class="section-subtitle">Simple 7-step process to secure your family's future</p>
+     </div>
+     <div class="steps-container">
+      <div class="step">
+       <div class="step-number">
+        1
+       </div>
+       <div class="step-content">
+        <h3>Calculate Coverage Need</h3>
+        <p>Use Human Life Value method: multiply annual income by working years remaining. Add loans, future goals (education, marriage), subtract savings. Typically 10-15x annual income. For ₹10L income, aim for ₹1-1.5Cr coverage.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        2
+       </div>
+       <div class="step-content">
+        <h3>Compare Plans Online</h3>
+        <p>Visit insurer websites or comparison portals. Compare premiums, claim settlement ratios (choose 95%+ CSR), features, riders, and reviews. Online purchases offer 5-15% discount on premiums.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        3
+       </div>
+       <div class="step-content">
+        <h3>Fill Application Form</h3>
+        <p>Provide accurate personal details: name, DOB, contact, PAN, nominee details. Declare income with proof. Disclose complete medical history and lifestyle habits. Misrepresentation leads to claim rejection.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        4
+       </div>
+       <div class="step-content">
+        <h3>Upload Documents</h3>
+        <p>Submit identity proof (Aadhaar, PAN), address proof, age proof, income proof (salary slips, ITR), and photographs. High-quality scanned copies or clear photos accepted online.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        5
+       </div>
+       <div class="step-content">
+        <h3>Medical Examination</h3>
+        <p>For ₹50L+ coverage or based on age, medical tests required. Insurer arranges check-up at empaneled centers or home. Tests include blood, urine, ECG, height-weight. Results in 3-5 days.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        6
+       </div>
+       <div class="step-content">
+        <h3>Pay First Premium</h3>
+        <p>After approval, pay first premium online via net banking, cards, UPI, or NACH mandate. Coverage starts immediately. Choose monthly, quarterly, half-yearly, or annual payment mode.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        7
+       </div>
+       <div class="step-content">
+        <h3>Receive Policy Document</h3>
+        <p>Policy issued within 15 days via email (e-policy) or physical copy. Verify all details: coverage, premium, term, nominee, riders. 15-day free look period to cancel if unsatisfied.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  <!-- key factors buying life insurance -->
+<section class="factors-section">
+  <h2>Key Factors to Consider Before Buying a Life Insurance Plan</h2>
+  <p class="intro">
+    Life insurance is a crucial financial planning tool that secures your family’s
+    future. Evaluating the following factors will help you select a life insurance
+    policy that aligns with your financial goals.
+  </p>
+
+  <ul class="factors-list">
+
+    <li>
+      <h3>Adequate Life Cover</h3>
+      <p>
+        Choose a life cover that is at least 10–15 times your annual income to
+        ensure your dependents can maintain their lifestyle and meet future expenses.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Term</h3>
+      <p>
+        The policy term should ideally cover your earning years so that your family
+        remains financially protected during critical life stages.
+      </p>
+    </li>
+
+    <li>
+      <h3>Type of Life Insurance</h3>
+      <p>
+        Life insurance plans include term insurance, endowment plans, ULIPs, and
+        whole life policies. Term insurance offers high coverage at affordable premiums.
+      </p>
+    </li>
+
+    <li>
+      <h3>Premium Affordability</h3>
+      <p>
+        Select a policy with premiums that fit comfortably within your budget to
+        ensure uninterrupted coverage throughout the policy term.
+      </p>
+    </li>
+
+    <li>
+      <h3>Claim Settlement Ratio</h3>
+      <p>
+        Insurers with high claim settlement ratios are more reliable and ensure
+        smoother claim payouts to nominees.
+      </p>
+    </li>
+
+    <li>
+      <h3>Riders & Add-ons</h3>
+      <p>
+        Riders such as Critical Illness, Accidental Death, and Waiver of Premium
+        enhance protection and customize the policy as per your needs.
+      </p>
+    </li>
+
+    <li>
+      <h3>Premium Payment Options</h3>
+      <p>
+        Flexible payment options such as monthly, quarterly, or annual premiums
+        make managing policy payments easier.
+      </p>
+    </li>
+
+    <li>
+      <h3>Tax Benefits</h3>
+      <p>
+        Life insurance premiums and payouts may offer tax benefits under Sections
+        80C and 10(10D), subject to prevailing tax laws.
+      </p>
+    </li>
+
+    <li>
+      <h3>Nominee Details</h3>
+      <p>
+        Always ensure nominee details are correctly mentioned and updated to
+        facilitate smooth claim settlement.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Exclusions</h3>
+      <p>
+        Understand policy exclusions such as suicide clauses, misrepresentation,
+        and non-disclosure to avoid claim rejection.
+      </p>
+    </li>
+
+    <li>
+      <h3>Insurer Reputation</h3>
+      <p>
+        Choose insurers with strong market presence, transparent processes, and
+        positive customer feedback.
+      </p>
+    </li>
+
+  </ul>
+</section>
+   
+   
+   <!-- Do's and Don'ts Before Buying -->
+   <section id="dos-donts-before">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Do's &amp; Don'ts Before Buying</h2>
+      <p class="section-subtitle">Essential guidelines for making the right life insurance decision</p>
+     </div>
+     <div class="dos-donts-grid">
+      <div class="dos-card">
+       <h3>✓ DO's</h3>
+       <ul>
+        <li>Calculate exact coverage using HLV method before purchasing</li>
+        <li>Compare 5-6 insurers for premium rates and features</li>
+        <li>Check claim settlement ratio - choose 95%+ CSR</li>
+        <li>Read policy terms and conditions thoroughly</li>
+        <li>Disclose all medical conditions and habits honestly</li>
+        <li>Buy early when young for lower premiums</li>
+        <li>Consider critical illness and accidental death riders</li>
+        <li>Keep premium affordable for long-term payment</li>
+        <li>Verify insurer's financial strength and ratings</li>
+        <li>Utilize 15-day free look period to review</li>
+       </ul>
+      </div>
+      <div class="donts-card">
+       <h3>✗ DON'Ts</h3>
+       <ul>
+        <li>Don't hide pre-existing conditions or smoking habits</li>
+        <li>Don't buy based solely on agent recommendations</li>
+        <li>Don't choose very long premium payment terms</li>
+        <li>Don't underinsure to save on premiums</li>
+        <li>Don't buy only for tax saving purposes</li>
+        <li>Don't ignore claim settlement ratio and reviews</li>
+        <li>Don't sign blank or incomplete application forms</li>
+        <li>Don't purchase multiple small policies instead of one adequate policy</li>
+        <li>Don't rely only on employer group insurance</li>
+        <li>Don't delay thinking you're too young</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Do's and Don'ts After Buying -->
+   <section id="dos-donts-after">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Do's &amp; Don'ts After Buying</h2>
+      <p class="section-subtitle">Maintain your policy effectively and ensure smooth claim settlement</p>
+     </div>
+     <div class="dos-donts-grid">
+      <div class="dos-card">
+       <h3>✓ DO's</h3>
+       <ul>
+        <li>Keep policy document and receipts safely stored</li>
+        <li>Pay premiums on time - set up auto-debit</li>
+        <li>Update nominee when family circumstances change</li>
+        <li>Review coverage every 3-5 years; increase if income grows</li>
+        <li>Inform insurer immediately about address changes</li>
+        <li>Register on insurer's portal for online management</li>
+        <li>Utilize 30-day grace period if payment delayed</li>
+        <li>Keep beneficiaries informed about policy details</li>
+        <li>Revive lapsed policy within revival period</li>
+        <li>Read annual statements and bonus additions</li>
+       </ul>
+      </div>
+      <div class="donts-card">
+       <h3>✗ DON'Ts</h3>
+       <ul>
+        <li>Don't let policy lapse due to non-payment</li>
+        <li>Don't surrender policy early - lose benefits</li>
+        <li>Don't ignore insurer communication</li>
+        <li>Don't forget to update nominee after life events</li>
+        <li>Don't take loans against policy unnecessarily</li>
+        <li>Don't share policy details with unauthorized persons</li>
+        <li>Don't ignore annual health check-ups</li>
+        <li>Don't change contact details without informing</li>
+        <li>Don't assume employer insurance is sufficient</li>
+        <li>Don't wait until claim time to locate documents</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+<section class="apply-section" id="apply">
+  <h2 class="section-title">Apply for Life Insurance</h2>
+  <p class="section-subtitle">
+    Secure your family’s future with the best life insurance plans.
+  </p>
+
+  <div class="apply-container">
+
+    <div class="info-card">
+      <h3>Why Buy Through Us?</h3>
+      <ul>
+        <li>✔ Expert guidance</li>
+        <li>✔ Compare top insurers</li>
+        <li>✔ Affordable premiums</li>
+        <li>✔ Hassle-free process</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <h3>Apply Now</h3>
+      <form>
+        <div class="input-group">
+          <input type="text" required>
+          <label>Full Name</label>
+        </div>
+
+        <div class="input-group">
+          <input type="tel" required>
+          <label>Phone Number</label>
+        </div>
+
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email Address</label>
+        </div>
+
+        <button class="apply-btn">Apply Life Insurance</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+
+   <section class="myths-section">
+  <h2>Common Myths About Life Insurance</h2>
+  <p class="intro">
+    Many people delay buying life insurance due to misconceptions.
+    Let’s separate myths from facts and understand why life insurance is essential.
+  </p>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>I’m Young, I Don’t Need Life Insurance</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Buying life insurance early is beneficial because premiums are significantly lower when
+      you are young and healthy. Securing a long-term policy at an early age ensures affordable
+      lifelong protection, easier medical approvals, and peace of mind knowing that your family’s
+      financial future is safeguarded from the start.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Life Insurance Is Only for the Earning Member</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Non-earning members such as homemakers also contribute to the household by handling essential
+      responsibilities that would cost money if outsourced. Life insurance helps cover future expenses,
+      childcare, and household management even if a non-earning member is no longer around, providing
+      crucial financial support to the family.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Term Insurance Is a Waste of Money</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Term insurance provides the highest coverage at the lowest premium and acts as a financial
+      safety net for your loved ones. Even though there is no maturity payout, the value lies in
+      the **protection it provides** — ensuring your family remains financially stable when they
+      need support the most, especially during unexpected situations.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Employer-Provided Life Insurance Is Enough</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Group insurance offered by employers usually has limited coverage and ends the moment you
+      change jobs. Relying solely on corporate insurance leaves your family vulnerable during
+      employment transitions. A personal life insurance policy ensures **continuous and adequate**
+      coverage, regardless of your career changes or retirement plans.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Life Insurance Covers Only Death</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Modern life insurance plans offer much more than death benefits. Depending on the plan type,
+      you can receive maturity payouts, monthly income, retirement benefits, loan protection, and
+      medical riders like Critical Illness, Accidental Disability, and Waiver of Premium. These
+      features turn life insurance into a powerful financial planning tool, not just protection.
+    </div>
+  </div>
+
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Claim Settlement Is Complicated</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Today, most insurers follow simplified claim procedures, online support, and dedicated claim
+      assistance teams. As long as personal information, medical history, and nominee details are
+      correctly disclosed at the time of purchase, the claim process is transparent, fast, and smooth,
+      ensuring families receive timely financial support when needed.
+    </div>
+  </div>
+</section>
+   
+   <!-- Claim Process -->
+   <section id="claim">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Life Insurance Claim Process</h2>
+      <p class="section-subtitle">Step-by-step guide for nominees to claim insurance benefits</p>
+     </div>
+     <div class="steps-container">
+      <div class="step">
+       <div class="step-number">
+        1
+       </div>
+       <div class="step-content">
+        <h3>Immediate Notification</h3>
+        <p>Inform insurer within 24-48 hours of death. Call helpline or visit branch. Note claim intimation number. Most insurers provide 24/7 claim assistance with dedicated support.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        2
+       </div>
+       <div class="step-content">
+        <h3>Gather Documents</h3>
+        <p>Collect original policy, death certificate (original), medical records if illness-related, FIR and post-mortem for unnatural death, nominee's ID (Aadhaar, PAN), bank details, cancelled cheque, claimant statement form.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        3
+       </div>
+       <div class="step-content">
+        <h3>Submit Claim Form</h3>
+        <p>Fill claim form with accurate details. Attach all required documents with self-attestation. Submit at branch or upload online. Keep acknowledgement with claim number. Insurer may assign claim manager.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        4
+       </div>
+       <div class="step-content">
+        <h3>Insurer Investigation</h3>
+        <p>Claims within first 2 years may be thoroughly investigated. Document verification, medical record review, sometimes hospital inquiries. Death circumstances verified especially for unnatural death. Process takes 30-90 days typically.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        5
+       </div>
+       <div class="step-content">
+        <h3>Claim Approval</h3>
+        <p>After verification, claim approved. Insurer sends approval letter to nominee. Payment processing initiated immediately. Most genuine claims approved within 30 days if documents complete.</p>
+       </div>
+      </div>
+      <div class="step">
+       <div class="step-number">
+        6
+       </div>
+       <div class="step-content">
+        <h3>Claim Settlement</h3>
+        <p>Sum assured credited to nominee's bank via NEFT/RTGS. Typically credited within 7-10 days of approval. Check account and confirm receipt. Contact insurer if delay beyond promised timeline. Keep documents for tax purposes.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+<!-- FAQ ITEM -->
+<!-- LIFE INSURANCE FAQ -->
+<section id="frequently-asked-questions" class="faq-section">
+  <h1><strong>Frequently Asked Questions</strong></h1>
+
+  <div class="faq-grid">
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is life insurance?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Life insurance is a financial contract where the insurer pays a guaranteed sum
+        to your nominee in case of your death, providing financial security to your family.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        How much life insurance coverage do I need?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Ideally, life insurance coverage should be 10–20 times your annual income,
+        considering loans, family expenses, children’s education, and future goals.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What are the types of life insurance plans?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Common types include Term Insurance, Endowment Plans, ULIPs,
+        Money Back Policies, Whole Life Insurance, and Retirement Plans.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is term life insurance?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Term insurance provides high coverage at low premiums for a fixed period.
+        It pays a death benefit to the nominee but has no maturity benefit.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Is life insurance mandatory in India?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Life insurance is not mandatory by law, but it is highly recommended
+        to protect your family’s financial future.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        At what age should I buy life insurance?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        The best time to buy life insurance is early in life (20s or 30s),
+        as premiums are lower and coverage is easier to obtain.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Is medical examination required for life insurance?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Medical tests may be required depending on age, coverage amount,
+        and health history. Higher coverage usually requires medical screening.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What documents are required to apply for life insurance?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Generally required documents include PAN card, Aadhaar, address proof,
+        income proof, age proof, and recent photographs.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Are life insurance premiums tax deductible?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Yes, premiums qualify for tax deduction under Section 80C,
+        and death benefits are tax-free under Section 10(10D).
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I have multiple life insurance policies?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Yes, you can hold multiple life insurance policies as long as
+        the total coverage is justified by your income.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Who should be my nominee?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Your nominee should be a dependent family member such as spouse,
+        children, or parents who would need financial support.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What happens if I miss a premium payment?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Policies usually have a grace period. Missing payments beyond this
+        may lead to policy lapse unless revived within the allowed time.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I change my nominee later?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Yes, nominees can be changed anytime during the policy term
+        by submitting a nominee change request to the insurer.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is claim settlement ratio?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Claim settlement ratio indicates the percentage of claims
+        settled by an insurer in a year and reflects reliability.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        How long does claim settlement take?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Most insurers settle claims within 7–30 days
+        after receiving all required documents.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav id="navbar" class="w-full transition-all duration-300 bg-white/70 backdrop-blur-lg border-b border-white/30">
+  <div class="max-w-7xl mx-auto px-1 py-1">
+
+    <div class="flex justify-between items-center">
+      <!-- Mobile Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-[#001a4d]">
+      </button>
+    </div>
+  </div>
+</nav>
+</section>
+<section class="partners-auto-slider">
+      <h3 class="partners-title">Our Trusted Banking Partners</h3>     
+<div class="logos-slider">
+  <div class="logos-track">
+
+    <!-- First loop -->
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+    <!-- Duplicate for infinite scroll -->
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+  </div>
+</div>
+</section>
+    </section>
+
+    <!-- &===================== CONTACT SECTION ===================== -->
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <p class="contact-subtitle">— CONTACT US —</p>
+        <h2 class="contact-title">
+          Don’t Bother Yourself with Loan Queries!
+        </h2>
+        <h3 class="contact-subtitle2">
+          Talk to our experts for any assistance.
+        </h3>
+
+        <p class="contact-desc">
+          SUM8 Services provides reliable loan advisory & financial
+          assistance. Reach out to us anytime for queries related to Personal
+          Loans, Business Loans, or Instant Credit solutions.
+        </p>
+
+        <div class="social-icons">
+          <a><i class="fa-brands fa-facebook-f"></i></a>
+          <a><i class="fa-brands fa-twitter"></i></a>
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-box">
+          <div class="icon-wrapper">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+91 9345678900</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>admin@sum8.in</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">🕒</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 10 AM – 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--& ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <!-- TOP ROW -->
+    <div class="footer-row footer-top">
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <p>
+          We are a leading NBFC providing quick and hassle-free personal loans
+          with the best interest rates in the market. Our mission is to make
+          finance accessible to everyone.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Fair Practice Code</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> admin@sum8.in</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+        <p>
+          46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+          Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+          Hosur Road, Bengaluru, Karnataka – 560068
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="footer-row footer-bottom">
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Loans -->
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="../BusinessLoan.html">Business Loan</a></li>
+          <li><a href="../SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="../HomeLoan.html">Home Loan</a></li>
+          <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Cards + Insurance (SAME COLUMN) -->
+      <div class="footer-col">
+        <h3>Cards</h3>
+        <ul>
+          <li><a href="../CreditCard.html">Credit Card</a></li>
+          <li><a href="../DebitCard.html">Debit Card</a></li>
+        </ul>
+
+        <h3 class="stacked-title">Insurance</h3>
+        <ul>
+          <li><a href="../health_insurance.html">Health Insurance</a></li>
+          <li><a href="../life_insurance.html">Life Insurance</a></li>
+          <li><a href="../car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+    </div>
+  </footer>
+    
+</section>
+
+</div>
+</section>
+
+  <script>
+// =================================================
+// FAQ SECTION TOGGLE LOGIC (UNCHANGED)
+// =================================================
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".faq-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      const icon = btn.querySelector("span");
+
+      item.classList.toggle("active");
+      icon.textContent = item.classList.contains("active") ? "−" : "+";
+    });
+  });
+});
+  document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const parent = toggle.closest('.mobile-dropdown');
+      parent.classList.toggle('active');
+    });
+  });
+
+
+        // Default Configuration
+        const defaultConfig = {
+            site_title: "LifeGuard",
+            hero_title: "Secure Your Family's Future with Life Insurance",
+            hero_subtitle: "Comprehensive life insurance coverage from India's most trusted insurers. Protect your loved ones with plans starting from just ₹500/month.",
+            hero_cta: "Explore Plans",
+            footer_text: "© 2024 Life Insurance India. All rights reserved."
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: async (config) => {
+                    const titleParts = (config.site_title || defaultConfig.site_title).split(/(?=[A-Z])/);
+                    const logoHTML = titleParts.length > 1 
+                        ? `${titleParts[0]}<span>${titleParts.slice(1).join('')}</span>`
+                        : config.site_title || defaultConfig.site_title;
+                    document.getElementById('siteTitle').innerHTML = logoHTML;
+                    
+                    document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+                    document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+                    document.getElementById('heroCta').textContent = config.hero_cta || defaultConfig.hero_cta;
+                    document.getElementById('footerText').textContent = config.footer_text || defaultConfig.footer_text;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["site_title", config.site_title || defaultConfig.site_title],
+                    ["hero_title", config.hero_title || defaultConfig.hero_title],
+                    ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                    ["hero_cta", config.hero_cta || defaultConfig.hero_cta],
+                    ["footer_text", config.footer_text || defaultConfig.footer_text]
+                ])
+            });
+        }
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+
+        // Documents Data
+        const documentData = {
+            general: [
+                {
+                    title: "Identity Proof",
+                    items: ["PAN Card (mandatory)", "Aadhaar Card", "Passport", "Voter ID", "Driving License"]
+                },
+                {
+                    title: "Address Proof",
+                    items: ["Aadhaar Card", "Passport", "Utility bills (last 3 months)", "Rent agreement", "Bank statement"]
+                },
+                {
+                    title: "Age Proof",
+                    items: ["Birth Certificate", "School Certificate", "Passport", "PAN Card", "Aadhaar Card"]
+                },
+                {
+                    title: "Income Proof",
+                    items: ["Last 3 months salary slips", "Form 16", "ITR (last 2 years)", "Bank statements (6 months)", "Audited financials (self-employed)"]
+                },
+                {
+                    title: "Additional Documents",
+                    items: ["Passport photos (3-4)", "Cancelled cheque", "Medical reports", "Existing policy documents"]
+                }
+            ],
+            hdfc: [
+                {
+                    title: "HDFC Life - Basic",
+                    items: ["PAN Card", "Aadhaar for KYC", "Recent photos", "Address proof", "Cancelled cheque"]
+                },
+                {
+                    title: "Income Documents",
+                    items: ["Salary slips (3 months)", "ITR (2 years)", "Form 16", "Bank statements (6 months)"]
+                },
+                {
+                    title: "Medical (₹50L+)",
+                    items: ["Medical examination report", "Blood & urine tests", "ECG report", "Medical history"]
+                }
+            ],
+            icici: [
+                {
+                    title: "ICICI Prudential - Mandatory",
+                    items: ["PAN Card", "Aadhaar e-KYC", "2 photos", "Address proof", "Cancelled cheque"]
+                },
+                {
+                    title: "Financial Documents",
+                    items: ["Salary certificate & slips", "ITR (2 years)", "Bank statements", "Business proof (self-employed)"]
+                },
+                {
+                    title: "Health Assessment",
+                    items: ["Tele-medical interview (₹1Cr+)", "Physical examination", "Disease records"]
+                }
+            ],
+            max: [
+                {
+                    title: "Max Life - Primary",
+                    items: ["PAN Card", "Aadhaar e-KYC", "3 photos", "Residence proof", "Bank proof"]
+                },
+                {
+                    title: "Income Verification",
+                    items: ["Salary slips (3 months)", "Form 16 & ITR", "P&L (self-employed)", "Bank statements"]
+                },
+                {
+                    title: "Medical Requirements",
+                    items: ["Medical questionnaire", "Diagnostic tests", "Pathology reports", "Physician statement"]
+                }
+            ],
+            kotak: [
+                {
+                    title: "Kotak Life - Essential",
+                    items: ["PAN Card", "Aadhaar KYC", "3 color photos", "Address proof", "Bank details"]
+                },
+                {
+                    title: "Income Proof",
+                    items: ["Salary slips (3 months)", "ITR (2 years)", "Form 16", "Bank statements", "Business registration"]
+                },
+                {
+                    title: "Medical Documentation",
+                    items: ["Medical examination", "Blood tests", "ECG/X-ray (45+)", "Medical history form"]
+                }
+            ],
+            pramerica: [
+                {
+                    title: "Pramerica - Core",
+                    items: ["PAN Card", "Aadhaar Card", "Recent photos", "Address verification", "Cancelled cheque"]
+                },
+                {
+                    title: "Income Documents",
+                    items: ["Latest salary slips", "ITR acknowledgment", "Form 16", "Financial statements", "Bank statements"]
+                },
+                {
+                    title: "Health Records",
+                    items: ["Health questionnaire", "Medical check-up", "Lab reports", "Treatment history"]
+                }
+            ],
+            canara: [
+                {
+                    title: "Canara HSBC - Required",
+                    items: ["PAN Card", "Aadhaar verification", "Photos", "Proof of residence", "Bank mandate"]
+                },
+                {
+                    title: "Financial Proof",
+                    items: ["Salary documentation", "Tax returns", "Income certificate", "Bank account proof"]
+                },
+                {
+                    title: "Medical Tests",
+                    items: ["Medical examination", "Blood work", "ECG", "Health declaration"]
+                }
+            ],
+            tata: [
+                {
+                    title: "Tata AIA - Basic",
+                    items: ["PAN Card", "Aadhaar Card", "3 color photos", "Current address", "Bank details"]
+                },
+                {
+                    title: "Income Documentation",
+                    items: ["3 months salary slips", "Tax returns (2 years)", "Form 16", "Bank statements", "Business incorporation"]
+                },
+                {
+                    title: "Medical Examination",
+                    items: ["Tele-medical screening", "Physical tests", "Blood examination", "ECG & tests"]
+                }
+            ],
+            birla: [
+                {
+                    title: "Aditya Birla - Documents",
+                    items: ["PAN Card", "Aadhaar e-KYC", "2-3 photos", "Address verification", "Pre-printed cheque"]
+                },
+                {
+                    title: "Income Proof Required",
+                    items: ["Salary slips (3 months)", "ITR (2 years)", "Form 16/certificate", "Bank statements", "Professional license"]
+                },
+                {
+                    title: "Health Assessment",
+                    items: ["Medical examination", "Blood & urine tests", "ECG", "Medical history", "Prescriptions"]
+                }
+            ],
+            sbi: [
+                {
+                    title: "SBI Life - Required",
+                    items: ["PAN Card", "Aadhaar identity", "Recent photos", "Residence proof", "Cancelled cheque"]
+                },
+                {
+                    title: "Income Documents",
+                    items: ["3 months salary slips", "ITR (2 years)", "Form 16/certificate", "Bank statements", "Professional qualification"]
+                },
+                {
+                    title: "Health Documents",
+                    items: ["Medical check-up", "Blood sugar & lipid profile", "ECG (40+)", "TMT (high coverage)"]
+                }
+            ],
+            bajaj: [
+                {
+                    title: "Bajaj Allianz - Core",
+                    items: ["PAN Card", "Aadhaar KYC", "2 passport photos", "Address proof", "Bank mandate"]
+                },
+                {
+                    title: "Financial Proof",
+                    items: ["Salary certificate & slips", "ITR acknowledgment", "Form 16", "Audited statements", "Bank statements"]
+                },
+                {
+                    title: "Medical Records",
+                    items: ["Medical questionnaire", "Health check-up", "Blood & urine analysis", "Previous reports"]
+                }
+            ]
+        };
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".myth-header").forEach(header => {
+    header.addEventListener("click", () => {
+      const parent = header.parentElement;
+
+      // Close others (accordion behavior)
+      document.querySelectorAll(".myth-item").forEach(item => {
+        if (item !== parent) item.classList.remove("active");
+      });
+
+      // Toggle current
+      parent.classList.toggle("active");
+    });
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Populate Documents
+        function populateDocuments(insurer) {
+            const container = document.getElementById('documentsContainer');
+            container.innerHTML = '';
+            
+            const docs = documentData[insurer] || documentData.general;
+            
+            docs.forEach((doc, index) => {
+                const card = document.createElement('div');
+                card.className = 'document-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                const title = document.createElement('h4');
+                title.textContent = doc.title;
+                card.appendChild(title);
+                
+                const list = document.createElement('ul');
+                doc.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+                card.appendChild(list);
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Insurer Selector Change
+        document.getElementById('insurerSelect').addEventListener('change', (e) => {
+            populateDocuments(e.target.value);
+        });
+
+        // Initialize with general documents
+        populateDocuments('general');
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Progress Indicator
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            navbar.style.setProperty('--scroll-progress', `${scrolled}%`);
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Add scroll-animate class to sections and cards
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('scroll-animate');
+            observer.observe(section);
+        });
+
+        document.querySelectorAll('.content-card, .offer-card, .step, .document-card').forEach(card => {
+            card.classList.add('scroll-animate');
+            observer.observe(card);
+        });
+
+        // Parallax Effect for Hero Cards
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroCards = document.querySelectorAll('.hero-card');
+            heroCards.forEach((card, index) => {
+                const speed = 0.5 + (index * 0.1);
+                card.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+            });
+        });
+
+        // Add pulse animation to CTA buttons on scroll
+        const ctaButtons = document.querySelectorAll('.hero-cta');
+        let ctaAnimated = false;
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500 && !ctaAnimated) {
+                ctaButtons.forEach(btn => {
+                    btn.style.animation = 'pulse 1s ease-in-out 2';
+                });
+                ctaAnimated = true;
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add hover effect to step numbers
+        document.querySelectorAll('.step-number').forEach((step, index) => {
+            step.addEventListener('mouseenter', () => {
+                step.style.animation = 'pulse 0.5s ease-in-out';
+            });
+            step.addEventListener('animationend', () => {
+                step.style.animation = '';
+            });
+        });
+
+
+
+
+        // Add ripple effect to offer cards
+        document.querySelectorAll('.offer-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(196, 214, 0, 0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                const rect = card.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                
+                card.style.position = 'relative';
+                card.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 300px;
+                    height: 300px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+
+
+
+
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b5faf7c84323c01',t:'MTc2NzA3ODI5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+
+
+ 
+</body>
+</html>

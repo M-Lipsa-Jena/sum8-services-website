@@ -1,0 +1,4799 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Health Insurance</title>
+  <style>
+    /* ========================================
+           1. RESET & BASE STYLES
+           ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px; 
+}
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 0 20px;
+      min-height: 68px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .company-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .company-logo {
+      height: 55px;
+    }
+
+    .company-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .company-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #082362;
+    }
+
+    .company-tagline {
+      font-size: 14px;
+      color: #d4a017;
+    }
+
+    .top-bar .info {
+      display: flex;
+      gap: 30px;
+    }
+
+    .top-bar .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: #d4a017;
+    }
+
+    /* Hide info on mobile */
+    @media (max-width: 768px) {
+      .top-bar .info {
+        display: none;
+      }
+    }
+
+    /* Main wrapper to ensure full height coverage */
+    /* .main-wrapper {
+            min-height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        } */
+
+    /* ========================================
+           2. TYPOGRAPHY
+           ======================================== */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 600;
+      color: #003d7a;
+      margin-bottom: 1rem;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #555555;
+    }
+
+/* ===============================
+   What is Health Insurance Section
+   =============================== */
+#what-is-health-insurance {
+  background: #f7faff;
+  padding: 3rem 0 2.5rem 0;
+  margin: 0 auto 0 auto;
+}
+#what-is-health-insurance .section-title {
+  color: #003474;
+  font-size: 2.1rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+#what-is-health-insurance .section-subtitle {
+  color: #555;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+#what-is-health-insurance .what-is-health-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px 0 rgba(0, 52, 116, 0.07);
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+}
+#what-is-health-insurance .what-is-health-content p {
+  font-size: 1.08rem;
+  color: #222;
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
+}
+#what-is-health-insurance ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+#what-is-health-insurance ul li {
+  font-size: 1rem;
+  color: #003474;
+  margin-bottom: 0.7em;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 1.2em;
+}
+#what-is-health-insurance ul li:before {
+  
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-size: 1.1em;
+}
+@media (max-width: 700px) {
+  #what-is-health-insurance {
+    padding: 1.5rem 0 1.2rem 0;
+  }
+  #what-is-health-insurance .what-is-health-content {
+    padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+  #what-is-health-insurance .section-title {
+    font-size: 1.3rem;
+  }
+  #what-is-health-insurance .section-subtitle {
+    font-size: 1rem;
+  }
+  #what-is-health-insurance ul li {
+    font-size: 0.98rem;
+    padding-left: 1em;
+  }
+}
+
+    /* ========================================
+           3. LAYOUT COMPONENTS
+           ======================================== */
+    /* Header with fixed positioning for persistent navigation */
+    .header {
+      background-color: #003d7a;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      /* box-shadow: 0 2px 10px rgba(0, 61, 122, 0.3); */
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row-reverse;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* Container for main content sections */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* Section styling with alternating backgrounds */
+    .section {
+      margin-bottom: 4rem;
+      padding: 3rem 0;
+    }
+
+    .section-alt {
+      background-color: #ffffff;
+      padding: 4rem 2rem;
+      margin-left: -2rem;
+      margin-right: -2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+
+    /* NAVBAR */
+    .navbar {
+      background: rgb(6, 6, 100);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+    }
+
+    .nav-logo {
+      color: white;
+      font-weight: 800;
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-menu li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .nav-menu li:hover a {
+      /* color: #bed600; */
+      color: white;
+    }
+
+    /* DROPDOWN */
+    .has-dropdown {
+      position: relative;
+    }
+
+    .has-dropdown .dropdown {
+      position: absolute;
+      background: #05182c;
+      list-style: none;
+      padding: 10px 0;
+      min-width: 170px;
+      top: 32px;
+      left: 0;
+      display: none;
+    }
+
+    .has-dropdown:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown li a {
+      padding: 10px 14px;
+      display: block;
+      color: white;
+    }
+
+    .dropdown li a:hover {
+      background: #bed600;
+      color: #001a33;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: white;
+      transition: 0.3s;
+    }
+/* mobile behavior */
+    /* MOBILE VIEW */
+    @media (max-width: 780px) {
+      .nav-menu {
+        position: absolute;
+        background: rgb(11, 26, 83);
+        top: 45px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        display: none;
+        padding: 20px 0;
+      }
+
+      .nav-menu.show {
+        display: block;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .has-dropdown:hover .dropdown {
+        position: static;
+      }
+
+      .dropdown {
+        display: none !important;
+      }
+
+      .has-dropdown.open .dropdown {
+        display: block !important;
+      }
+    }
+/* desktop: show on hover */
+.has-dropdown {
+  position: relative;
+}
+
+.has-dropdown .dropdown {
+  position: absolute;
+  background: #05182c;
+  list-style: none;
+  padding: 10px 0;
+  min-width: 170px;
+  top: 32px;
+  left: 0;
+  display: none;
+}
+
+.has-dropdown:hover .dropdown {
+  display: block;
+}
+
+
+
+
+    /* ========================================
+           5. HERO SECTION
+           ======================================== */
+    /* Hero banner with gradient background */
+    .hero {
+      background: linear-gradient(135deg, #003d7a 0%, #0059b3 100%);
+      color: #ffffff;
+      padding: 8rem 2rem 6rem;
+      text-align: center;
+      margin-top: 0px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #e6f2ff;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Call-to-action button styling */
+    .cta-button {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #003d7a;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+   
+/* ===============================
+   HOW IT WORKS SECTION
+================================*/
+#how-it-works {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#how-it-works .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+#how-it-works .section-subtitle {
+  font-size: 16px;
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* ===============================
+   Step Card Layout
+================================*/
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.step-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 5px solid #bed600;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+/* Step Number Circle */
+.step-number {
+  width: 55px;
+  height: 55px;
+  background: #bed600;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+}
+
+/* Heading + Paragraph */
+.step-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* ===============================
+   MOBILE VIEW
+================================*/
+@media (max-width: 768px) {
+  #how-it-works {
+    padding: 40px 5%;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================
+   Cashless Treatment Section (Health)
+========================================== */
+.cashless-section{
+  background: #fdfcff; /* soft background */
+  padding: 70px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.cashless-box{
+  background: #ffffff;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 45px;
+  border-radius: 18px;
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.07);
+  width: 100%;
+  border-left: 6px solid #391393; /* Highlight for new launch (purple tone) */
+}
+
+/* Image / Illustration */
+.cashless-icon{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cashless-icon img{
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Text Content */
+.cashless-text{
+  flex: 1;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* Badge / Tag */
+.cashless-text .tag{
+  background: #361682;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(139,92,246,0.3);
+}
+
+/* Headings */
+.cashless-text h2{
+  font-size: 34px;
+  font-weight: 700;
+  color: #2b2b52;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.cashless-text h2 span{
+  color: rgb(67, 15, 116);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+.cashless-text p{
+  margin: 14px 0;
+  font-size: 16px;
+  color: #4b4b4b;
+}
+
+/* List Title */
+.cashless-text h4{
+  margin: 28px 0 15px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2b2b52;
+}
+
+/* Bullet list */
+.cashless-text ul{
+  list-style: none;
+  padding: 0;
+}
+
+.cashless-text ul li{
+  margin: 10px 0;
+  padding-left: 28px;
+  position: relative;
+  font-weight: 500;
+}
+
+.cashless-text ul li::before{
+  content: "✔";
+  font-size: 18px;
+  color: #362067;
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+/* Note */
+.cashless-text .note{
+  font-size: 14px;
+  color: #c00000;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ==========================================
+   Responsive Design
+========================================== */
+@media (max-width: 900px){
+  .cashless-box{
+    flex-direction: column;
+    text-align: center;
+    padding: 35px;
+    border-left: none;
+    border-top: 6px solid #8b5cf6;
+  }
+
+  .cashless-text h2{
+    font-size: 28px;
+  }
+
+  .cashless-icon img{
+    max-width: 260px;
+  }
+}
+
+
+
+/* ====================================
+              BENEFITS SECTION
+==================================== */
+#benefits {
+  text-align: center;
+  padding: 60px 8%;
+  background: #f4f8fb; /* optional for a clean section background */
+}
+
+/* Title */
+#benefits .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+/* Subtitle */
+#benefits .section-subtitle {
+  font-size: 16px;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 30px; /* centers subtitle */
+  line-height: 1.6;
+}
+
+/* ===== GRID ===== */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 3rem auto 0 auto;
+  max-width: 1200px; /* centers and limits grid width */
+}
+
+/* ===== CARD ===== */
+.benefit-card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 61, 130, 0.1);
+  border-left: 4px solid #003d82;
+  transition: all 0.3s ease;
+  text-align: left; /* Title + text left aligned for readability */
+}
+
+.benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 61, 130, 0.18);
+}
+
+/* Icon */
+.benefit-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #003d82;
+}
+
+/* Heading */
+.benefit-card h3 {
+  color: #003d82;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Paragraph */
+.benefit-card p {
+  color: #555;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  #benefits {
+    padding: 40px 5%;
+  }
+
+  .benefit-card {
+    padding: 1.5rem;
+  }
+
+  .benefit-icon {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+}
+/* ===============================
+   Coverage Section Styling
+================================*/
+.coverage-section{
+  background: #f7fbff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.coverage-container{
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  line-height: 1.7;
+}
+
+/* Headings */
+.coverage-container h2{
+  font-size: 32px;
+  color: #003d7a;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.coverage-container h3{
+  margin-top: 28px;
+  font-size: 22px;
+  color: #0059b3;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+.coverage-container p{
+  color: #444;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+/* ===============================
+   ✔ FIXED Tick Mark List
+================================*/
+.coverage-container ul{
+  list-style: none;
+  padding: 0;
+  /* margin: 10px 0 20px; */
+  text-align: center;
+}
+
+.coverage-container ul li{
+  display: flex;      
+  align-items: center;     
+  justify-content: center;   
+  gap: 6px; 
+  margin: 6px 0;
+  font-weight: 500;
+  color: #003d7a;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.coverage-container ul li::before{
+  font-size: 17px;
+  font-weight: 700;
+  margin-right: 6px; 
+  line-height: 1;
+}
+
+/* Disclaimer / Note */
+.coverage-container .disclaimer{
+  font-size: 14px;
+  color: #cc0000;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* ===============================
+   RESPONSIVE TABLE
+================================*/
+.coverage-table{
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  font-size: 15px;
+}
+
+.coverage-table th{
+  background: #0059b3;
+  color: #fff;
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.coverage-table td{
+  padding: 14px 12px;
+  border-bottom: 1px solid #e5eaf2;
+  color: #333;
+  font-weight: 500;
+}
+
+.coverage-table tr:hover td{
+  background: #f0f7ff;
+  transition: 0.3s;
+}
+
+/* -------------------------------
+   📱 Mobile Responsive Table
+--------------------------------*/
+@media (max-width: 768px){
+
+  .coverage-table thead{
+    display: none;
+  }
+
+  .coverage-table, 
+  .coverage-table tbody, 
+  .coverage-table tr, 
+  .coverage-table td{
+    display: block;
+    width: 100%;
+  }
+
+  .coverage-table tr{
+    margin-bottom: 15px;
+    border: 1px solid #d9e6ff;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .coverage-table td{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #ddd;
+    padding: 10px 12px;
+    position: relative;
+  }
+
+  .coverage-table td:last-child{
+    border-bottom: none;
+  }
+
+  .coverage-table td::before{
+    content: attr(data-label);
+    font-weight: 700;
+    color: #0059b3;
+    margin-right: 10px;
+  }
+}
+
+
+/* ============================================================
+   HEALTH SCENARIO SECTION
+============================================================ */
+.health-scenario-section{
+  background: #eef6ff; /* soft healthcare blue */
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.health-container{
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  line-height: 1.7;
+}
+
+/* ------------------------------
+   HEADINGS
+------------------------------ */
+.health-container h2{
+  font-size: 32px;
+  color: #003d7a;
+  font-weight: 700;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.health-container h3{
+  font-size: 22px;
+  font-weight: 600;
+  color: #0059b3;
+  margin: 30px 0 14px;
+}
+
+/* ------------------------------
+   PARAGRAPHS
+------------------------------ */
+.health-container p{
+  font-size: 16px;
+  color: #444;
+  margin: 14px 0;
+  letter-spacing: 0.2px;
+}
+
+/* ============================================================
+   FACT LIST (Tick Points)
+============================================================ */
+.health-facts{
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.health-facts li{
+  display: flex;
+  align-items: center;
+  gap: 6px;               /* spacing between tick & text */
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: black;
+}
+
+.health-facts li::before{
+  content: "✔";
+  color: #0a3a6d;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* ============================================================
+   📱 RESPONSIVE DESIGN
+============================================================ */
+@media (max-width: 768px){
+  .health-container{
+    padding: 28px;
+  }
+  .health-container h2{
+    font-size: 26px;
+  }
+  .health-container h3{
+    font-size: 20px;
+  }
+  .health-facts li{
+    font-size: 15px;
+  }
+}
+
+
+
+
+
+
+/* ============================================
+      HEALTH INSURANCE PLANS SECTION
+============================================ */
+#plans {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+#plans .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+#plans .section-subtitle {
+  font-size: 16px;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* ===== CONTAINER ===== */
+.plans-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+}
+
+/* ===== CARD ===== */
+.plan-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all .35s ease;
+  display: flex;
+  flex-direction: column;
+  border-left: 6px solid #003d82;
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== HEADER ===== */
+.plan-header {
+  background: #003d82;
+  color: #fff;
+  padding: 20px;
+  text-align: left;
+}
+
+.plan-bank {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.plan-name {
+  font-size: 15px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* ===== BODY ===== */
+.plan-body {
+  padding: 20px;
+  text-align: left;
+}
+
+/* PRICE */
+.plan-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 10px;
+}
+
+.plan-price span {
+  font-size: 14px;
+  color: #555;
+}
+
+/* COVERAGE BOX */
+.plan-coverage {
+  background: #eef6ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.coverage-title {
+  font-size: 13px;
+  color: #003d82;
+  font-weight: 600;
+}
+
+.coverage-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  margin-top: 2px;
+}
+
+/* FEATURES LIST */
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  align-items: start;
+}
+
+.plan-features li {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #444;
+  display: flex;
+  align-items: center;
+}
+
+.tick-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bed600;   /* light green background */
+  color: #34103e;        /* dark tick color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-right: 10px;
+}
+
+
+/* BUTTON */
+.plan-button {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  background: #003d82;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.plan-button:hover {
+  background: #002a5c;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  #plans .section-title { font-size: 26px; }
+  .plan-header { text-align: center; }
+  .plan-body { text-align: center; }
+  .plan-features li { justify-content: start; }
+}
+
+
+
+/* =========================================
+   IMPORTANCE SECTION
+========================================= */
+
+#importance {
+  padding: 70px 8%;
+  background: #f7fbff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+#importance .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+#importance .section-subtitle {
+  font-size: 17px;
+  max-width: 680px;
+  margin: 0 auto 50px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* =========================
+   IMPORTANCE CONTENT GRID
+========================= */
+.importance-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Cards Grid */
+.importance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+/* Card Styles */
+.importance-item {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  border-left: 6px solid #003d82;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.importance-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Heading */
+.importance-item h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* Icons */
+.importance-icon {
+  font-size: 24px;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+/* Paragraph */
+.importance-item p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =============================
+   STATISTICS SECTION
+============================= */
+
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* Stat Box */
+.stat-box {
+  width: 210px;
+  background: #ffffff;
+  padding: 25px 18px;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid #003d82;
+  transition: 0.3s ease;
+}
+
+.stat-box:hover {
+  background: #003d82;
+  color: #fff;
+}
+
+/* Figure */
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: #003d82;
+  letter-spacing: 1px;
+}
+
+.stat-box:hover .stat-number {
+  color: #fff;
+}
+
+/* Label */
+.stat-label {
+  font-size: 15px;
+  margin-top: 8px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.stat-box:hover .stat-label {
+  color: #e8f1ff;
+}
+
+/* =============================
+   MOBILE RESPONSIVE
+============================= */
+
+@media (max-width: 600px) {
+  #importance {
+    padding: 50px 5%;
+  }
+
+  #importance .section-title {
+    font-size: 26px;
+  }
+
+  .importance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-box {
+    width: 100%;
+  }
+}
+/* =====================================
+   HEALTH INSURANCE CHECKLIST SECTION
+=====================================*/
+.hi-checklist{
+  background: #f2f7ff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.hi-container{
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.hi-container h2{
+  font-size: 32px;
+  font-weight: 700;
+  color: #003d7a;
+  margin-bottom: 10px;
+}
+
+.hi-container .sub-text{
+  color: #444;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+/* --- Cards Grid --- */
+.hi-cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* --- Card Design --- */
+.hi-card{
+  background: #ffffff;
+  padding: 25px 18px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: .3s;
+  border-bottom: 3px solid transparent;
+}
+
+.hi-card:hover{
+  transform: translateY(-5px);
+  border-bottom: 3px solid #007bff;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+.card-icon{
+  width: 200px;
+  height: 300px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.hi-card h3{
+  font-size: 18px;
+  font-weight: 600;
+  color: #0059b3;
+  margin-bottom: 8px;
+}
+
+.hi-card p{
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* --- Hide Extra Cards Initially --- */
+.hi-card.extra{
+  display: none;
+}
+
+/* --- Show Extra Cards When Active --- */
+.hi-cards.show-all .extra{
+  display: block;
+}
+
+/* --- Button Styling --- */
+.toggle-btn{
+  margin-top: 30px;
+  padding: 12px 24px;
+  background: #0059b3;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-btn:hover{
+  background: #004a99;
+}
+
+/* --- Responsive Fixes --- */
+@media (max-width: 600px){
+  .hi-card{
+    padding: 20px;
+  }
+  .card-icon{
+    width: 150px;
+    height: 300px;
+  }
+}
+
+
+
+/* =========================================
+   ELIGIBILITY SECTION
+========================================= */
+#eligibility {
+  padding: 70px 8%;
+  background: #f7fbff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#eligibility .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+#eligibility .section-subtitle {
+  font-size: 16px;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* =============================
+   CARDS GRID
+============================= */
+.eligibility-container {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.eligibility-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+/* =============================
+   CARD STYLE
+============================= */
+.eligibility-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  border-left: 6px solid #003d82;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease-in-out;
+}
+
+.eligibility-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+}
+
+.eligibility-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =============================
+   LIST + TICK DESIGN
+============================= */
+.eligibility-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eligibility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* Tick Circle */
+.tick-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #bed600;
+  color: #003d82;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* =============================
+   NOTE / WARNING MESSAGE
+============================= */
+.eligibility-note {
+  background: #fff8e6;
+  border-left: 5px solid #ff9800;
+  border-radius: 10px;
+  padding: 20px 25px;
+  max-width: 900px;
+  margin: auto;
+  text-align: left;
+}
+
+.eligibility-note strong {
+  color: #d46a00;
+  font-size: 17px;
+}
+
+.eligibility-note p {
+  color: #333;
+  font-size: 15px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* =============================
+   MOBILE RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  #eligibility {
+    padding: 50px 5%;
+  }
+
+  #eligibility .section-title {
+    font-size: 26px;
+  }
+
+  .eligibility-note {
+    padding: 18px;
+  }
+}
+
+/* Coverage Section */
+.coverage-section {
+  padding: 70px 8%;
+  background: #f7fbff;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.coverage-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 15px;
+}
+
+.coverage-section .intro {
+  font-size: 16px;
+  color: #555;
+  max-width: 750px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* Grid Layout */
+.coverage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* Cards */
+.coverage-item {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  border-left: 6px solid #003d82;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.coverage-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.coverage-item h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 10px;
+}
+
+.coverage-item p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .coverage-section {
+    padding: 50px 6%;
+  }
+  .coverage-section h2 {
+    font-size: 26px;
+  }
+}
+
+
+
+/* ============================================================
+   HEALTH INSURANCE EXCLUSIONS — CLEAN LIST (NO CARDS)
+============================================================ */
+.health-exclusions{
+  background: #f7fbff;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.exclusion-container{
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.exclusion-container h2{
+  font-size: 32px;
+  font-weight: 700;
+  color: #003d7a;
+  margin-bottom: 10px;
+}
+
+.exclusion-container .intro{
+  font-size: 16px;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+/* -----------------------------
+   LIST STYLE WITHOUT CARDS
+----------------------------- */
+.exclusion-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.exclusion-list li{
+  font-size: 17px;
+  color: #003366;
+  padding: 14px 0;
+  line-height: 1.6;
+  border-bottom: 1px solid #d9e8ff;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.exclusion-list li strong{
+  color: #b80000;
+  font-weight: 600;
+}
+
+.exclusion-list li::before{
+  content:  "✔";
+  font-size: 20px;
+  color: rgb(11, 11, 100);
+  margin-right: 6px;
+  line-height: 1;
+}
+
+.exclusion-list li:last-child{
+  border-bottom: none;
+}
+
+/* -----------------------------
+   MOBILE RESPONSIVE
+----------------------------- */
+@media (max-width: 600px){
+  .exclusion-container h2{
+    font-size: 26px;
+  }
+  .exclusion-list li{
+    font-size: 15.5px;
+  }
+  .exclusion-list li::before{
+    font-size: 18px;
+  }
+}
+
+.factors-section {
+  padding: 60px 8%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.factors-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.factors-section .intro {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.factors-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  text-align: left;
+}
+
+.factors-list li {
+  background: #f9fbff;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #003d82;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.factors-list li:hover {
+  transform: translateY(-6px);
+}
+
+.factors-list h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 8px;
+}
+
+.factors-list p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .factors-section {
+    padding: 40px 5%;
+  }
+
+  .factors-section h2 {
+    font-size: 26px;
+  }
+}
+
+.compare-section {
+  padding: 60px 8%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.compare-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.compare-section .intro {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.compare-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  text-align: left;
+}
+
+.compare-list li {
+  background: #f9fbff;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #003d82;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.compare-list li:hover {
+  transform: translateY(-6px);
+}
+
+.compare-list h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 8px;
+}
+
+.compare-list p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+}
+
+@media (max-width: 600px) {
+  .compare-section {
+    padding: 40px 5%;
+  }
+  .compare-section h2 {
+    font-size: 26px;
+  }
+}
+
+
+/* =========================================
+   HEALTH INSURANCE MYTHS SECTION
+========================================= */
+.myths-section {
+  padding: 60px 8%;
+  background: #f4f8fb;
+  font-family: Arial, sans-serif;
+}
+
+.myths-section h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  margin-bottom: 10px;
+}
+
+.myths-section .intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* --- Each Myth Card --- */
+.myth-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  margin-bottom: 15px;
+  border-left: 6px solid #0a2d5e;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.myth-item.active {
+  border-left-color: #00a36c; /* Green accent when open */
+}
+
+/* --- Header (clickable part) --- */
+.myth-header {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.myth-header:hover {
+  background: #eef5ff;
+}
+
+.myth-header h3 {
+  font-size: 20px;
+  margin: 0;
+  color: #002c6d;
+}
+
+/* --- Icon + Toggle (+ symbol) --- */
+.myth-header .symbol {
+  font-size: 26px;
+  font-weight: bold;
+  transition: transform 0.3s, color 0.3s;
+  color: #0a2d5e;
+}
+
+.myth-item.active .symbol {
+  transform: rotate(45deg);
+  color: #00a36c; /* Change color when active */
+}
+
+/* --- Content (hidden by default) --- */
+.myth-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  transition: max-height 0.5s ease, padding 0.3s ease;
+}
+
+/* When open */
+.myth-item.active .myth-content {
+  max-height: 500px;
+  padding: 15px 20px 20px;
+}
+
+/* =========================================
+   Responsive Design
+========================================= */
+@media (max-width: 768px) {
+  .myths-section {
+    padding: 40px 5%;
+  }
+
+  .myth-header h3 {
+    font-size: 18px;
+  }
+
+  .myth-content {
+    font-size: 15px;
+  }
+}
+
+/* ======================================
+      FAQ SECTION - HEALTH INSURANCE
+====================================== */
+
+#faq {
+  padding: 60px 8%;
+  background: #f7fbff;
+  font-family: Arial, sans-serif;
+}
+
+#faq .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0a2d5e;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#faq .section-subtitle {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ===== FAQ CONTAINER ===== */
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border-left: 6px solid #004080;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+/* Active state */
+.faq-item.active {
+  border-left-color: #00a36c; /* green on open */
+}
+
+/* ===== QUESTION HEADER ===== */
+.faq-question {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fff;
+  font-size: 18px;
+  color: #002e63;
+  font-weight: 600;
+  transition: 0.3s;
+  user-select: none;
+}
+
+.faq-question:hover {
+  background: #eef5ff;
+}
+
+.faq-question span:first-child {
+  width: 90%;
+}
+
+/* "+" icon */
+.faq-toggle {
+  font-size: 26px;
+  font-weight: bold;
+  transition: transform 0.3s, color 0.3s;
+  color: #0a2d5e;
+}
+
+/* Rotate when open */
+.faq-item.active .faq-toggle {
+  transform: rotate(45deg);
+  color: #00a36c; 
+}
+
+/* ===== ANSWER CONTENT ===== */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #ffffff;
+  color: #444;
+  line-height: 1.7;
+  font-size: 15px;
+  transition: max-height 0.5s ease, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 1200px; /* large value = long answers fit */
+  padding: 15px 20px 20px;
+}
+
+/* ======================================
+          RESPONSIVE DESIGN
+====================================== */
+@media (max-width: 768px) {
+  #faq {
+    padding: 40px 5%;
+  }
+
+  .faq-question {
+    font-size: 16px;
+  }
+
+  .faq-answer {
+    font-size: 14.5px;
+  }
+}
+
+
+/* ============================================
+      APPLY SECTION - HEALTH INSURANCE
+============================================ */
+
+.apply-section {
+  padding: 70px 8%;
+  background: #eff7ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.apply-section .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #003d82;
+  margin-bottom: 10px;
+}
+
+.apply-section .section-subtitle {
+  font-size: 16px;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* CONTAINER */
+.apply-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* INFO CARD */
+.info-card {
+  flex: 1;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 90, 150, 0.1);
+  border-left: 6px solid #0056a8;
+  text-align: left;
+}
+
+.info-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #003d82;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-card ul li {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+/* FORM CARD */
+.form-card {
+  flex: 1;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 90, 150, 0.1);
+  border-left: 6px solid #00a36c;
+  text-align: left;
+}
+
+.form-card h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #003d82;
+}
+
+/* INPUTS */
+.input-group {
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1.8px solid #bcd2e8;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #0077c8;
+  box-shadow: 0 0 6px rgba(0, 119, 200, 0.25);
+}
+
+.input-group label {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  background: #fff;
+  font-size: 12px;
+  padding: 0 6px;
+  color: #0077c8;
+}
+
+/* BUTTON */
+.apply-btn {
+  width: 100%;
+  background: #0077c8;
+  color: white;
+  padding: 14px;
+  font-size: 17px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.apply-btn:hover {
+  background: #005b96;
+}
+
+/* FORM NOTE */
+.form-note {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #666;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 780px) {
+  .apply-container {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+
+
+
+    /*& ================== PARTNERS AUTO SLIDER ================== */
+    .partners-auto-slider {
+      background: #f8f9fa;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .partners-title {
+      font-size: 40px;
+      color: #082362;
+      margin-bottom: 50px;
+      font-weight: 700;
+    }
+
+    .logos-slider {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logos-track {
+      display: flex;
+      gap: 50px;
+      white-space: nowrap;
+      animation: scrollLeft 25s linear infinite;
+    }
+
+    .logos-track img {
+      height: 55px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(0);
+      transition: 0.3s ease;
+    }
+
+    .logos-track img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Infinite Scrolling Animation */
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-220%);
+      }
+    }
+
+    /*& ===================== CONTACT SECTION ===================== */
+    .contact-section {
+      background: #052b52 !important;
+      color: #fff;
+      padding: 70px 20px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-left {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-subtitle {
+      /* color: #feb704; */
+      color: #bed600;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .contact-title {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .contact-subtitle2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .contact-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: white;
+      max-width: 550px;
+      margin-bottom: 25px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      background: #0d3b6b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      /* background: #feb704;
+  color: #06295d; */
+      background: #bed600;
+      color: #34103e;
+    }
+
+    /* RIGHT SIDE */
+    .contact-right {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-box {
+      display: flex;
+      gap: 18px;
+      background: #0d3a66;
+      padding: 20px;
+      border-radius: 10px;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .contact-box:hover {
+      transform: translateX(6px);
+      background: #114a87;
+    }
+
+    .icon-wrapper {
+      background: #fff;
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #003474;
+      font-weight: 700;
+    }
+
+    .contact-box h4 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .contact-box p {
+      margin: 2px 0 0;
+      color: #d5e3ff;
+    }
+
+    .contact-box>div:nth-child(2) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Responsive */
+    @media(max-width:800px) {
+      .contact-container {
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .contact-title {
+        font-size: 28px;
+      }
+    }
+
+
+    /* ========================================
+           10. FOOTER
+           ======================================== */
+    /*^========================== Footer =====================================================*/
+
+    .footer-main {
+      background: #001a4d;
+      /* background: #081a38; */
+      color: #ffffff;
+      padding: 70px 40px 0;
+      font-size: 14px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    /* Shared grid */
+    .footer-row {
+      display: grid;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 40px;
+    }
+
+    /* Top row: About | Legal | Contact */
+    .footer-top {
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 40px;
+    }
+
+    /* Bottom row: Quick Links | Loans | Cards + Insurance */
+    .footer-bottom {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Columns */
+    .footer-col h3 {
+      font-size: 25px;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p {
+      line-height: 1.7;
+      /* color: #dbe4ff; */
+      color: var(--white);
+      margin: 0 0 8px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 9px;
+    }
+
+    .footer-col ul li a {
+      /* color: #dbe4ff; */
+      color: var(--white);
+      font-size: 16px;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer-col ul li a:hover {
+      color: #bed600;
+    }
+
+    /* Cards + Insurance stacked spacing */
+    .stacked-title {
+      margin-top: 20px;
+    }
+
+    /* Copyright / legal line shown under footer columns */
+    .footer-legal {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #ffffff;
+      display: block;
+      padding: 12px 0 8px 0;
+      letter-spacing: 0.5px;
+      margin-top: 48px;
+      box-sizing: border-box;
+      max-width: 100vw;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+      overflow-x: hidden;
+    }
+
+    .footer-legal p {
+      color: white;
+    }
+
+    @media (max-width: 520px) {
+      .footer-legal {
+        font-size: 13px;
+        padding: 10px 0;
+        margin-top: 28px;
+      }
+    }
+
+
+
+    /* Responsive */
+
+    /* Footer responsive: stack columns on smaller screens */
+    @media (max-width: 900px) {
+
+      .footer-top,
+      .footer-bottom {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .footer-main {
+        text-align: center;
+        padding: 12px 10px;
+        font-size: 0.95rem;
+        word-break: break-word;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .footer-col h3 {
+        font-size: 20px;
+      }
+
+      .footer-col p,
+      .footer-col ul li {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+
+      .footer-top,
+      .footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .footer-main {
+        padding: 40px 18px;
+      }
+
+      .footer-col h3 {
+        font-size: 18px;
+      }
+
+      .footer-col p,
+      .footer-col ul li {
+        font-size: 13px;
+      }
+
+      .footer-legal {
+        font-size: 13px;
+        padding: 10px 12px;
+        margin-top: 24px;
+      }
+    }
+
+
+      /* ========================================
+           11. UTILITY CLASSES
+           ======================================== */
+      .text-center {
+        text-align: center;
+      }
+
+      .mt-2 {
+        margin-top: 2rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 2rem;
+      }
+/* 📱 Add spacing in mobile navbar menu items */
+@media (max-width: 780px) {
+  .nav-menu li {
+    padding: 12px 0;            /* vertical space */
+    border-bottom: 1px solid rgba(255,255,255,0.15); /* subtle separation line */
+  }
+
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 8px 20px;          /* inner gap around text */
+    font-size: 17px;            /* easier to tap */
+  }
+}
+
+/* 🚫 Remove top gap under navbar in mobile */
+@media (max-width: 780px) {
+  #how, #hero, .hero, .header-banner, .top-text {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero {
+    padding-top: 20px !important; /* optional small space */
+  }
+
+  /* Remove any unwanted top margin from first section */
+  section:first-of-type {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+
+      /* ========================================
+           12. MEDIA QUERIES - RESPONSIVE DESIGN
+           ======================================== */
+
+      /**
+         * TABLET BREAKPOINT (768px and below)
+         * Adjusts layout for medium-sized screens
+         */
+      @media (max-width: 768px) {
+
+        /* Typography adjustments for tablet */
+        h1 {
+          font-size: 2rem;
+        }
+
+        h2 {
+          font-size: 1.7rem;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        /* Navigation transforms to hamburger menu */
+        .nav {
+          position: fixed;
+          /* top: 70px; */
+          left: -100%;
+          width: 100%;
+          height: calc(100% - 70px);
+          background-color: #003d7a;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding: 2rem;
+          gap: 1.5rem;
+          transition: left 0.3s ease;
+          overflow-y: auto;
+        }
+
+        .nav.active {
+          left: 0;
+        }
+
+        .nav a {
+          font-size: 1.2rem;
+          padding: 1rem;
+          width: 100%;
+          text-align: center;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Show hamburger menu button */
+        .hamburger {
+          display: flex;
+        }
+
+        /* Adjust hero section padding */
+        .hero {
+          padding: 6rem 1.5rem 4rem;
+        }
+
+        /* Stack contact grid on tablet */
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        /* Adjust container padding */
+        .container {
+          padding: 3rem 1.5rem;
+        }
+
+        .section-alt {
+          margin-left: -1.5rem;
+          margin-right: -1.5rem;
+          padding: 3rem 1.5rem;
+        }
+
+        /* Make plan table scrollable on smaller screens */
+        .plans-table {
+          overflow-x: auto;
+        }
+
+
+      /* 📱 Mobile Responsive Plans Table */
+@media (max-width: 768px) {
+  .plans-table {
+    overflow-x: auto;
+    border-radius: 10px;
+  }
+
+  .plan-row {
+    display: block;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .plan-cell {
+    border: none !important;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-cell strong {
+    font-size: 16px;
+    color: #003d7a;
+  }
+
+  /* Header look on mobile */
+  .plan-header .plan-row {
+    display: none;
+  }
+
+  /* Add titles inside each cell for clarity */
+  .plan-row .plan-cell:nth-child(1)::before {
+    content: "Bank / Insurer:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(2)::before {
+    content: "Annual Premium:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(3)::before {
+    content: "IDV Range:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+  .plan-row .plan-cell:nth-child(4)::before {
+    content: "Claim Settlement Ratio:";
+    font-weight: 700;
+    color: #003d7a;
+  }
+}
+
+
+        .plan-row {
+          min-width: 600px;
+        }
+      }
+
+      /**
+         * MOBILE BREAKPOINT (480px and below)
+         * Optimizes layout for small mobile devices
+         */
+      @media (max-width: 480px) {
+
+        /* Further reduce typography sizes */
+        h1 {
+          font-size: 1.7rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        h3 {
+          font-size: 1.2rem;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        /* Adjust header padding */
+        .header {
+          padding: 1rem;
+        }
+
+        .logo {
+          font-size: 1.2rem;
+        }
+
+        /* Reduce hero padding */
+        .hero {
+          padding: 5rem 1rem 3rem;
+        }
+
+        /* Make CTA button full width on mobile */
+        .cta-button {
+          width: 100%;
+          max-width: 300px;
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+
+        /* Reduce container padding */
+        .container {
+          padding: 2rem 1rem;
+        }
+
+        .section-alt {
+          margin-left: -1rem;
+          margin-right: -1rem;
+          padding: 2rem 1rem;
+        }
+
+        /* Single column grid on mobile */
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        /* Reduce card padding */
+        .card {
+          padding: 1.5rem;
+        }
+
+        /* Stack step elements vertically */
+        .step {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        /* Adjust FAQ padding */
+        .faq-question {
+          padding: 1rem;
+          font-size: 1rem;
+        }
+
+        .faq-answer {
+          padding: 0 1rem;
+        }
+
+        .faq-answer.active {
+          padding: 1rem;
+        }
+
+        .submit-button {
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+
+        /* Footer adjustments */
+        .footer {
+          padding: 2rem 1rem 1rem;
+        }
+
+        .footer-links {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        /* Reduce plan table minimum width */
+        .plan-row {
+          min-width: 500px;
+          font-size: 0.9rem;
+        }
+
+        .plan-cell {
+          padding: 0.8rem;
+        }
+      }
+  </style>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+  </head>
+
+<body>
+
+  <!-- Main wrapper to ensure full height and width coverage -->
+  <div class="main-wrapper">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img src="./Insurance_images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore</span>
+        </div>
+
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2z" />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation -->
+
+    <nav class="navbar">
+      <div class="nav-container">
+       
+
+        <div class="hamburger" id="menuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="menuList">
+          <li><a href="../index.html">Home</a></li>
+
+          <li class="has-dropdown">
+            <a>Loans ▾</a>
+            <ul class="dropdown">
+              <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+              <li><a href="../BusinessLoan.html">Business Loan</a></li>
+              <li><a href="../SmallLoan.html">Micro / Small Loans</a></li>
+              <li><a href="../HomeLoan.html">Home Loan</a></li>
+              <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+              <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a>Cards ▾</a>
+            <ul class="dropdown">
+              <li><a href="../CreditCard.html">Credit Card</a></li>
+              <li><a href="../DebitCard.html">Debit Card</a></li>
+            </ul>
+          </li>
+
+          <li class="has-dropdown">
+            <a>Insurance ▾</a>
+            <ul class="dropdown">
+              <li><a href="./health_insurance.html">Health Insurance</a></li>
+              <li><a href="./car_insurance.html">Car Insurance</a></li>
+              <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+            </ul>
+          </li>
+          <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+           <li><a href="#plans">Top Plans</a></li>
+  
+           <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#apply">Apply</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+
+
+
+  <!-- ====================================
+             HERO SECTION
+             Main banner with call-to-action
+    ==================================== -->
+   <section class="hero" id="home">
+    <div class="hero-content">
+     <h1>Comprehensive Health Insurance from Leading Indian Banks</h1>
+     <p>Secure your family's health with trusted banking partners offering world-class medical coverage</p><a href="#plans" class="cta-button">Explore Top Plans</a>
+    </div>
+   </section>
+   
+   
+   <!-- 
+            WHAT IS CAR INSURANCE SECTION
+            Comprehensive explanation of car insurance fundamentals
+        -->
+<!-- ====================================
+     WHAT IS HEALTH INSURANCE SECTION
+     ==================================== -->
+<section id="what-is-health-insurance">
+  <h2 class="section-title">What is Health Insurance?</h2>
+  <p class="section-subtitle">Understanding the basics of health insurance coverage</p>
+  <div class="what-is-health-content">
+    <p>
+      Health insurance is a contract between you and an insurance provider that covers medical expenses arising from illness, injury, or preventive care. By paying a regular premium, you gain access to a wide range of healthcare services, including hospitalization, surgeries, doctor consultations, diagnostic tests, and more. Health insurance protects your finances by reducing out-of-pocket costs and ensures you receive quality treatment at network hospitals without financial stress.
+    </p>
+    <ul>
+      <li><strong>Financial Protection:</strong> Covers major medical expenses and prevents savings depletion during emergencies.</li>
+      <li><strong>Cashless Treatment:</strong> Enables direct settlement of bills at network hospitals, so you don’t have to pay upfront.</li>
+      <li><strong>Comprehensive Coverage:</strong> Includes pre- and post-hospitalization, daycare procedures, and preventive checkups.</li>
+      <li><strong>Tax Benefits:</strong> Premiums paid are eligible for tax deductions under Section 80D of the Income Tax Act.</li>
+    </ul>
+  </div>
+</section>
+     <!-- ====================================
+             HOW IT WORKS SECTION
+             Step-by-step process explanation
+             ==================================== -->
+   <section id="how-it-works">
+    <h2 class="section-title">How Bank Health Insurance Works</h2>
+    <p class="section-subtitle">A simple, transparent process to secure your health and financial well-being</p>
+    <div class="steps-container"><!-- Step 1: Choose Plan -->
+     <div class="step-card">
+      <div class="step-number">
+       1
+      </div>
+      <h3>Choose Your Plan</h3>
+      <p>Browse through comprehensive health insurance plans offered by trusted Indian banks. Compare coverage amounts, premiums, and benefits to find the perfect fit for your family's needs.</p>
+     </div><!-- Step 2: Documentation -->
+     <div class="step-card">
+      <div class="step-number">
+       2
+      </div>
+      <h3>Submit Documents</h3>
+      <p>Provide necessary documents including identity proof (Aadhaar/PAN), age proof, address verification, and medical history. Banks streamline this process with digital KYC for existing customers.</p>
+     </div><!-- Step 3: Medical Checkup -->
+     <div class="step-card">
+      <div class="step-number">
+       3
+      </div>
+      <h3>Medical Assessment</h3>
+      <p>Undergo a basic medical checkup (usually required for coverage above ₹5 lakhs). Many banks offer home medical test services for your convenience and faster policy issuance.</p>
+     </div><!-- Step 4: Policy Activation -->
+     <div class="step-card">
+      <div class="step-number">
+       4
+      </div>
+      <h3>Policy Activation</h3>
+      <p>Once approved, your policy is activated instantly. Receive your policy document digitally, set up automatic premium payments, and gain access to cashless treatment at thousands of network hospitals.</p>
+     </div><!-- Step 5: Claim Process -->
+     <div class="step-card">
+      <div class="step-number">
+       5
+      </div>
+      <h3>Easy Claims</h3>
+      <p>File claims seamlessly through mobile apps or online portals. Banks offer cashless hospitalization at network hospitals or quick reimbursement for treatments at non-network facilities within 7-15 days.</p>
+     </div>
+     <div class="step-card">
+  <div class="step-number">6</div>
+  <h3>Renewal & Policy Update</h3>
+  <p>Renew your policy annually to maintain coverage. Update your sum insured, add family members, or opt for new benefits during renewal. Banks send reminders and offer easy online renewal options for uninterrupted protection.</p>
+</div>
+    </div>
+   </section>
+   <!-- Cashless Treatment Section -->
+  <section class="cashless-section">
+    <div class="cashless-box">
+
+      <!-- Icon / Image -->
+      <div class="cashless-icon">
+        <img src="./Insurance_images/newplan_hospital.png" alt="Hospital Icon">
+      </div>
+
+      <!-- Text Content -->
+      <div class="cashless-text">
+        <span class="tag">New Launch</span>
+
+        <h2>100% Cashless Treatment<br>
+          <span>At Any Hospital</span>
+        </h2>
+
+        <p>
+          Introducing <strong>Cashless Everywhere</strong> – a facility that allows you
+          to get <strong>100% cashless medical treatment</strong> at any hospital of your choice,
+          not just network hospitals.
+        </p>
+
+        <p>
+          Whether it’s an emergency or a planned procedure, get admitted to the nearest
+          hospital and receive treatment without paying upfront or waiting for claim refunds.
+        </p>
+
+        <h4>How It Works</h4>
+        <ul>
+          <li>Emergency cases: Inform the insurer within <strong>48 hours</strong>.</li>
+          <li>Planned treatments: Notify the insurer <strong>48 hours in advance</strong>.</li>
+        </ul>
+
+        <p class="note">
+          *Standard T&C apply. Facility subject to hospital approval.
+          Not applicable at blacklisted hospitals.
+        </p>
+      </div>
+
+    </div>
+  </section>
+   
+   
+   <!-- ====================================
+             BENEFITS SECTION
+             Key advantages of bank health insurance
+             ==================================== -->
+   <section id="benefits">
+    <h2 class="section-title">Key Benefits of Bank Health Insurance</h2>
+    <p class="section-subtitle">Comprehensive coverage backed by India's most trusted financial institutions</p>
+    <div class="benefits-grid"><!-- Cashless Treatment -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       💳
+      </div>
+      <h3>Cashless Hospitalization</h3>
+      <p>Access 10,000+ network hospitals across India for cashless treatment. No need to arrange funds during medical emergencies - your bank handles direct settlement with hospitals.</p>
+     </div><!-- Tax Benefits -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       💰
+      </div>
+      <h3>Tax Deductions</h3>
+      <p>Save up to ₹25,000 annually under Section 80D (₹50,000 for senior citizens). Additional ₹5,000 deduction for preventive health checkups, reducing your tax burden significantly.</p>
+     </div><!-- Lifetime Renewability -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       ♾️
+      </div>
+      <h3>Lifetime Renewability</h3>
+      <p>Continue your coverage without age restrictions. Bank policies guarantee renewal regardless of your health condition or age, ensuring lifelong protection for you and your family.</p>
+     </div><!-- Pre & Post Hospitalization -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       🏥
+      </div>
+      <h3>Comprehensive Coverage</h3>
+      <p>60 days pre-hospitalization and 180 days post-hospitalization coverage included. Covers diagnostic tests, consultation fees, medications, and follow-up treatments without additional charges.</p>
+     </div><!-- Daycare Procedures -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       ⏱️
+      </div>
+      <h3>Daycare Treatments</h3>
+      <p>Coverage for 150+ daycare procedures requiring less than 24-hour hospitalization, including dialysis, chemotherapy, cataract surgery, and various diagnostic procedures.</p>
+     </div><!-- No Claim Bonus -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       🎁
+      </div>
+      <h3>No Claim Bonus</h3>
+      <p>Earn 10-50% increase in sum insured for every claim-free year. Cumulative bonus can reach up to 100% of base coverage, rewarding healthy lifestyle choices.</p>
+     </div><!-- Family Floater -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       👨‍👩‍👧‍👦
+      </div>
+      <h3>Family Floater Option</h3>
+      <p>Single policy covering entire family (spouse, children, parents). Shared sum insured can be used by any family member, offering flexibility and cost savings of 20-30%.</p>
+     </div><!-- Digital Services -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       📱
+      </div>
+      <h3>Digital Convenience</h3>
+      <p>Manage everything through mobile apps - policy purchase, premium payments, claim filing, hospital locator, health checkup booking, and 24/7 customer support via chatbot.</p>
+     </div><!-- Wellness Programs -->
+     <div class="benefit-card">
+      <div class="benefit-icon">
+       🧘
+      </div>
+      <h3>Wellness Benefits</h3>
+      <p>Free annual health checkups, discounted gym memberships, nutrition counseling, mental health support, and rewards for achieving fitness goals through integrated health platforms.</p>
+     </div>
+    </div>
+   </section>
+    <section class="coverage-section">
+    <div class="coverage-container">
+
+      <h2>What Is the Ideal Health Insurance Coverage?</h2>
+
+      <p>
+        The right health insurance coverage depends on your income, age, city of residence,
+        and medical needs. Ideally, your health cover should protect you from high medical
+        expenses without affecting your savings.
+      </p>
+
+      <p>
+        Experts suggest choosing a health insurance sum insured of at least
+        <strong>50% of your annual income</strong>. Considering rising healthcare costs,
+        a minimum coverage of <strong>₹10 lakh</strong> is recommended.
+      </p>
+
+      <h3>How Much Health Insurance Cover Do You Need?</h3>
+
+      <ul>
+        <li>City of residence (Tier-1, Tier-2, or Tier-3)</li>
+        <li>Age and life stage of the insured</li>
+        <li>Future healthcare costs and medical inflation</li>
+      </ul>
+
+      <p>
+        For instance, individuals living in Tier-3 cities with no pre-existing conditions
+        may find ₹5 lakh coverage sufficient, whereas residents of Tier-1 cities or those
+        with critical illnesses may require ₹10–20 lakh or more.
+      </p>
+
+      <h3>Recommended Health Insurance Coverage</h3>
+
+      <table class="coverage-table">
+        <thead>
+          <tr>
+            <th>Type of Plan</th>
+            <th>Tier-1 City</th>
+            <th>Tier-2 City</th>
+            <th>Tier-3 City</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Individual Health Insurance</td>
+            <td>₹10 lakh & above</td>
+            <td>₹5–10 lakh</td>
+            <td>₹5 lakh</td>
+          </tr>
+          <tr>
+            <td>Family Floater Plan</td>
+            <td>₹30 lakh & above</td>
+            <td>₹20 lakh & above</td>
+            <td>₹10 lakh & above</td>
+          </tr>
+          <tr>
+            <td>Senior Citizen Plan</td>
+            <td>₹20 lakh & above</td>
+            <td>₹15 lakh & above</td>
+            <td>₹10 lakh & above</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="disclaimer">
+        *Disclaimer: The suggested coverage amounts are indicative and may vary based on
+        individual medical needs and age.
+      </p>
+
+      <p>
+        You may also opt for a <strong>₹1 crore health insurance plan</strong> or combine
+        a base policy with a <strong>top-up plan</strong> for enhanced coverage at a lower cost.
+      </p>
+
+    </div>
+  </section>
+<! current health scenario 
+  <section class="health-scenario-section">
+    <div class="health-container">
+
+      <h2>Current Health Scenario in India</h2>
+
+      <p>
+        India is witnessing a sharp rise in lifestyle-related health conditions such as
+        diabetes, hypertension, heart disease, cancer, and mental health disorders.
+        Factors like unhealthy diets, lack of physical activity, high stress levels,
+        environmental pollution, and genetics are major contributors.
+      </p>
+
+      <p>
+        What is more concerning is that these illnesses are now affecting young adults
+        aged 30 and above, whereas earlier they were commonly seen among people in their
+        50s and 60s. Rising medical costs further increase the financial burden on families,
+        making health insurance a necessity.
+      </p>
+
+      <h3>Did You Know?</h3>
+
+      <ul class="health-facts">
+        <li>Non-communicable diseases cause over half of all deaths in India.</li>
+        <li>Nearly 90 million people in India are living with diabetes.</li>
+        <li>About one-third of Indian adults suffer from hypertension.</li>
+        <li>Cancer cases are increasing, with around 100 diagnoses per 1 lakh people.</li>
+        <li>India contributes nearly 20% of global heart disease-related deaths.</li>
+        <li>The country accounts for more than one-fourth of global tuberculosis cases.</li>
+        <li>Close to 15% of adults in India experience mental health issues.</li>
+        <li>Vector-borne diseases like dengue affect lakhs of people every year.</li>
+        <li>Over 70,000 joint replacement surgeries are performed annually in India.</li>
+        <li>Indian families spend billions every year on healthcare expenses.</li>
+      </ul>
+
+    </div>
+  </section>
+   
+   <!-- ====================================
+             TOP INSURANCE PLANS SECTION
+             Featured plans from major Indian banks
+    ==================================== -->
+   <section id="plans">
+    <h2 class="section-title">Top Health Insurance Plans from Indian Banks</h2>
+    <p class="section-subtitle">Compare real-time offerings from India's leading banking institutions</p>
+    <div class="plans-container"><!-- HDFC Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        HDFC Bank
+       </div>
+       <div class="plan-name">
+        Health Suraksha Plus
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹8,499 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹5,00,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Cashless treatment at 8,500+ hospitals</li>
+      <li><span class="tick-circle">&#10003;</span>60 days pre &amp; 180 days post hospitalization</li>
+      <li><span class="tick-circle">&#10003;</span>150+ daycare procedures covered</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: Up to ₹5,000/day</li>
+      <li><span class="tick-circle">&#10003;</span>Ambulance charges: ₹2,000/hospitalization</li>
+      <li><span class="tick-circle">&#10003;</span>No claim bonus: 50% cumulative</li>
+      <li><span class="tick-circle">&#10003;</span>Automatic restoration of sum insured</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div><!-- ICICI Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        ICICI Bank
+       </div>
+       <div class="plan-name">
+        Complete Health Insurance
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹9,999 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹10,00,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Network: 12,000+ hospitals across India</li>
+      <li><span class="tick-circle">&#10003;</span>Coverage for modern treatments </li>
+      <li><span class="tick-circle">&#10003;</span>Organ donor expenses covered</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: Up to ₹8,000/day</li>
+      <li><span class="tick-circle">&#10003;</span>ICU charges: ₹12,000/day</li>
+      <li><span class="tick-circle">&#10003;</span>Maternity coverage: ₹50,000</li>
+      <li><span class="tick-circle">&#10003;</span>Newborn baby cover: ₹50,000</li>
+      <li><span class="tick-circle">&#10003;</span>Personal accident cover: ₹2,00,000</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div><!-- State Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        State Bank of India
+       </div>
+       <div class="plan-name">
+        Arogya Premier Policy
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹7,499 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹3,00,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Special benefits for existing SBI customers</li>
+      <li><span class="tick-circle">&#10003;</span>90 days pre-hospitalization coverage</li>
+      <li><span class="tick-circle">&#10003;</span>Domiciliary hospitalization: ₹10,000</li>
+      <li><span class="tick-circle">&#10003;</span>AYUSH treatment covered</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: ₹4,000/day</li>
+      <li><span class="tick-circle">&#10003;</span>Critical illness cover included</li>
+      <li><span class="tick-circle">&#10003;</span>Discount for online purchase: 10%</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div><!-- Axis Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        Axis Bank
+       </div>
+       <div class="plan-name">
+        Health Advantage Plan
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹11,999 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹15,00,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Unlimited restoration of sum insured</li>
+      <li><span class="tick-circle">&#10003;</span>Mental illness treatment covered</li>
+      <li><span class="tick-circle">&#10003;</span>Bariatric surgery included</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: Single AC room</li>
+      <li><span class="tick-circle">&#10003;</span>International second opinion</li>
+      <li><span class="tick-circle">&#10003;</span>Air ambulance: ₹1,00,000</li>
+      <li><span class="tick-circle">&#10003;</span>Home healthcare: ₹15,000/year</li>
+      <li><span class="tick-circle">&#10003;</span>Wellness app with rewards program</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div><!-- Kotak Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        Kotak Mahindra Bank
+       </div>
+       <div class="plan-name">
+        Health Shield Plus
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹6,799 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹2,50,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Best for young professionals (18-35 years)</li>
+      <li><span class="tick-circle">&#10003;</span>Preventive health checkup: ₹2,000/year</li>
+      <li><span class="tick-circle">&#10003;</span>E-consultation with doctors included</li>
+      <li><span class="tick-circle">&#10003;</span>Pharmacy delivery at doorstep</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: ₹3,500/day</li>
+      <li><span class="tick-circle">&#10003;</span>No waiting period for accidents</li>
+      <li><span class="tick-circle">&#10003;</span>Guaranteed claim settlement in 7 days</li>
+      <li><span class="tick-circle">&#10003;</span>Premium discount for non-smokers: 15%</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div><!-- Yes Bank Plan -->
+     <div class="plan-card">
+      <div class="plan-header">
+       <div class="plan-bank">
+        Yes Bank
+       </div>
+       <div class="plan-name">
+        Secure Health Cover
+       </div>
+      </div>
+      <div class="plan-body">
+       <div class="plan-price">
+        ₹13,499 <span>/year</span>
+       </div>
+       <div class="plan-coverage">
+        <div class="coverage-title">
+         Sum Insured
+        </div>
+        <div class="coverage-amount">
+         ₹20,00,000
+        </div>
+       </div>
+      <ul class="plan-features">
+      <li><span class="tick-circle">&#10003;</span>Super top-up cover for high expenses</li>
+      <li><span class="tick-circle">&#10003;</span>Cancer care cover: ₹10,00,000</li>
+      <li><span class="tick-circle">&#10003;</span>Cardiac care package included</li>
+      <li><span class="tick-circle">&#10003;</span>Room rent: Deluxe AC room</li>
+      <li><span class="tick-circle">&#10003;</span>Organ transplant covered</li>
+      <li><span class="tick-circle">&#10003;</span>Rehabilitation expenses: ₹50,000</li>
+      <li><span class="tick-circle">&#10003;</span>Global coverage (30 days/year)</li>
+      <li><span class="tick-circle">&#10003;</span>Dedicated claims manager</li>
+      </ul><a href="#contact" class="plan-button">Get Quote</a>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+    <!- importance section-->
+   <section id="importance">
+    <h2 class="section-title">Why Health Insurance is Critical for Every Indian Family</h2>
+    <p class="section-subtitle">Understanding the vital role of health insurance in today's world</p>
+    <div class="importance-content">
+     <div class="importance-grid"><!-- Rising Healthcare Costs -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">📈</span> Rising Healthcare Costs</h3>
+       <p>Medical inflation in India stands at 14% annually, significantly higher than general inflation. A single hospitalization can cost ₹2-10 lakhs, potentially wiping out years of savings. Health insurance protects your finances from such catastrophic expenses.</p>
+      </div><!-- Lifestyle Diseases -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">💔</span> Increasing Lifestyle Diseases</h3>
+       <p>Diabetes, hypertension, heart disease, and cancer are affecting younger Indians. 1 in 3 adults has at least one lifestyle disease. Early coverage ensures protection against pre-existing conditions in the future and provides comprehensive treatment options.</p>
+      </div><!-- Financial Security -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">🛡️</span> Family Financial Security</h3>
+       <p>Medical emergencies are the leading cause of household debt in India. 60% of hospitalized Indians borrow money or sell assets for treatment. Health insurance prevents financial distress and protects your family's long-term financial goals.</p>
+      </div><!-- Quality Treatment -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">⭐</span> Access to Quality Care</h3>
+       <p>Insurance ensures access to top hospitals and experienced doctors without financial constraints. Network hospitals provide standardized quality care, advanced treatments, and modern facilities that may otherwise be unaffordable.</p>
+      </div><!-- Preventive Care -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">🔬</span> Focus on Prevention</h3>
+       <p>Regular health checkups included in policies help detect diseases early. Early detection leads to better outcomes and lower treatment costs. Many policies offer wellness programs encouraging healthier lifestyles through rewards and incentives.</p>
+      </div><!-- Peace of Mind -->
+      <div class="importance-item">
+       <h3><span class="importance-icon">😌</span> Mental Peace</h3>
+       <p>Knowing your family is protected provides invaluable peace of mind. Focus on recovery instead of arranging funds during medical crises. Reduce stress and anxiety about future healthcare expenses, improving overall quality of life.</p>
+      </div>
+     </div><!-- Statistical Data -->
+     <div class="stats-container">
+      <div class="stat-box">
+       <div class="stat-number">
+        ₹3.2L
+       </div>
+       <div class="stat-label">
+        Average hospitalization cost in metros
+       </div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-number">
+        14%
+       </div>
+       <div class="stat-label">
+        Annual medical inflation rate
+       </div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-number">
+        63M
+       </div>
+       <div class="stat-label">
+        Indians pushed into poverty due to healthcare costs annually
+       </div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-number">
+        28%
+       </div>
+       <div class="stat-label">
+        Only 28% Indians have health insurance
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+
+   <!-- health insurance buying checklist -->
+
+   <section class="hi-checklist" id="checklist">
+    <div class="hi-container">
+
+      <h2>Health Insurance Buying Checklist</h2>
+      <p class="sub-text">
+        Review these important features carefully to choose the right health insurance plan.
+      </p>
+
+      <div class="hi-cards">
+
+        <div class="hi-card">
+          <img src="./Insurance_images/time_image.png" alt="Co-payment" class="card-icon">
+          <h3>Waiting Period</h3>
+          <p>
+            Prefer policies with shorter waiting periods so you can access coverage
+            for illnesses and treatments at the earliest.
+          </p>
+        </div>
+
+        <div class="hi-card">
+          <img src="./Insurance_images/payment_logo.png" alt="Co-payment" class="card-icon">
+          <h3>Co-payment Clause</h3>
+          <p>
+            Avoid plans with co-payment requirements to ensure the insurer bears the
+            full treatment cost during claims.
+          </p>
+        </div>
+
+        <div class="hi-card">
+          <img src="./Insurance_images/health_checkup_logo.png" alt="Co-payment" class="card-icon">
+          <h3>Preventive Health Benefits</h3>
+          <p>
+            Choose a policy that includes free annual health check-ups to detect
+            health issues early.
+          </p>
+        </div>
+
+        <div class="hi-card">
+          <img src="./Insurance_images/grace_period.png" alt="Co-payment" class="card-icon">
+          <h3>Grace Period</h3>
+          <p>
+            A longer grace period allows policy renewal even after the due date
+            without losing coverage benefits.
+          </p>
+        </div>
+
+        <!-- Hidden cards -->
+        <div class="hi-card extra">
+          <img src="./Insurance_images/restore.jpg" alt="Co-payment" class="card-icon">
+          <h3>Restore Sum Insured</h3>
+          <p>
+            A restore benefit refills your sum insured automatically after it is used,
+            ensuring continued coverage within the same year.
+          </p>
+        </div>
+
+        <div class="hi-card extra">
+          <img src="./Insurance_images/noclaim bonus.webp" alt="Co-payment" class="card-icon">
+          <h3>No Claim Bonus</h3>
+          <p>
+            Look for higher no-claim bonuses that increase your sum insured for every
+            claim-free year without extra premium.
+          </p>
+        </div>
+
+        <div class="hi-card extra">
+          <img src="./Insurance_images/sublimit.jpg" alt="Co-payment" class="card-icon">
+          <h3>No Sub-limits</h3>
+          <p>
+            Policies without room rent or treatment sub-limits help reduce
+            out-of-pocket expenses during hospitalization.
+          </p>
+        </div>
+
+        <div class="hi-card extra">
+          <img src="./Insurance_images/hospital network.png" alt="Co-payment" class="card-icon">
+          <h3>Wide Hospital Network</h3>
+          <p>
+            Insurers with a large hospital network ensure easy access to cashless
+            treatment across India.
+          </p>
+        </div>
+
+      </div>
+
+      <button class="toggle-btn" onclick="toggleChecklist()">Show More</button>
+
+    </div>
+  </section>
+   
+   <!-- ====================================
+             ELIGIBILITY SECTION
+             Who can apply and requirements
+             ==================================== -->
+   <section id="eligibility">
+    <h2 class="section-title">Eligibility Criteria for Bank Health Insurance</h2>
+    <p class="section-subtitle">Understanding who can apply and what documents are needed</p>
+    <div class="eligibility-container">
+     <div class="eligibility-cards"><!-- Age Criteria -->
+      <div class="eligibility-card">
+       <h3>📅 Age Requirements</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> Minimum entry age: 18 years (3 months for newborns)</li>
+        <li><span class="tick-circle">&#10003;</span> Maximum entry age: 65 years (varies by insurer)</li>
+        <li><span class="tick-circle">&#10003;</span> Child coverage: Birth to 25 years (dependent)</li>
+        <li><span class="tick-circle">&#10003;</span> Senior citizen plans: Available up to 80 years</li>
+        <li><span class="tick-circle">&#10003;</span> Lifetime renewal guaranteed after enrollment</li>
+        <li><span class="tick-circle">&#10003;</span> No age bar for policy continuation</li>
+       </ul>
+      </div><!-- Document Requirements -->
+      <div class="eligibility-card">
+       <h3>📄 Required Documents</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> Identity proof: Aadhaar card, PAN card, Passport, or Voter ID</li>
+        <li><span class="tick-circle">&#10003;</span> Address proof: Aadhaar, utility bills, or rental agreement</li>
+        <li><span class="tick-circle">&#10003;</span> Age proof: Birth certificate, school certificate, or Aadhaar</li>
+        <li><span class="tick-circle">&#10003;</span> Passport-size photographs (recent)</li>
+        <li><span class="tick-circle">&#10003;</span> Income proof: For high-value policies (salary slips/ITR)</li>
+        <li><span class="tick-circle">&#10003;</span> Medical reports: If coverage exceeds ₹5 lakhs</li>
+       </ul>
+      </div><!-- Health Conditions -->
+      <div class="eligibility-card">
+       <h3>❤️ Health Conditions</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> Medical examination required for coverage above ₹5 lakhs</li>
+        <li><span class="tick-circle">&#10003;</span> Pre-existing diseases covered after 3-4 year waiting period</li>
+        <li><span class="tick-circle">&#10003;</span> Specific disease waiting: 2 years for common ailments</li>
+        <li><span class="tick-circle">&#10003;</span> No medical tests for policies up to ₹5 lakhs (under 45 years)</li>
+        <li><span class="tick-circle">&#10003;</span> Full disclosure of medical history mandatory</li>
+        <li><span class="tick-circle">&#10003;</span> Higher premiums for chronic conditions</li>
+       </ul>
+      </div><!-- Citizenship -->
+      <div class="eligibility-card">
+       <h3>🇮🇳 Citizenship &amp; Residency</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> Indian citizens residing in India eligible</li>
+        <li><span class="tick-circle">&#10003;</span> Non-Resident Indians (NRIs) can apply with special plans</li>
+        <li><span class="tick-circle">&#10003;</span> Foreign nationals with valid visa eligible (select plans)</li>
+        <li><span class="tick-circle">&#10003;</span> Permanent address in India required</li>
+        <li><span class="tick-circle">&#10003;</span> Valid Indian bank account mandatory for premium payment</li>
+        <li><span class="tick-circle">&#10003;</span> Treatment primarily within India (some plans offer global coverage)</li>
+       </ul>
+      </div><!-- Income & Financial -->
+      <div class="eligibility-card">
+       <h3>💳 Financial Requirements</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> No minimum income requirement for basic plans</li>
+        <li><span class="tick-circle">&#10003;</span> Income proof required for high-value policies (₹20L+)</li>
+        <li><span class="tick-circle">&#10003;</span> Bank account for premium auto-debit</li>
+        <li><span class="tick-circle">&#10003;</span> KYC compliance mandatory (automatic for bank customers)</li>
+        <li><span class="tick-circle">&#10003;</span> Good credit history preferred but not mandatory</li>
+        <li><span class="tick-circle">&#10003;</span> Multiple payment options: Annual, semi-annual, monthly</li>
+       </ul>
+      </div><!-- Exclusions & Restrictions -->
+      <div class="eligibility-card">
+       <h3>⚠️ Standard Exclusions</h3>
+       <ul class="eligibility-list">
+        <li><span class="tick-circle">&#10003;</span> Self-inflicted injuries and suicide attempts</li>
+        <li><span class="tick-circle">&#10003;</span> Substance abuse treatment</li>
+        <li><span class="tick-circle">&#10003;</span> Cosmetic procedures (unless medically necessary)</li>
+        <li><span class="tick-circle">&#10003;</span> War, nuclear risks, and terrorism</li>
+        <li><span class="tick-circle">&#10003;</span> Experimental treatments not approved in India</li>
+        <li><span class="tick-circle">&#10003;</span> Congenital defects (covered in some plans with higher premium)</li>
+       </ul>
+      </div>
+     </div><!-- Important Note -->
+     <div class="eligibility-note"><strong>⚠️ Important Note:</strong>
+      <p>Eligibility criteria may vary between banks and insurance partners. It's recommended to check specific policy terms with your chosen bank. Pre-existing disease declarations are mandatory and non-disclosure can lead to claim rejection. Always provide accurate health information during policy purchase for hassle-free claim settlement.</p>
+     </div>
+    </div>
+   </section>
+
+
+
+
+<!-- What Covers Health Insurance -->
+<section class="coverage-section">
+  <h2>What Is Covered in a Health Insurance Plan?</h2>
+  <p class="intro">
+    A comprehensive health insurance plan offers financial protection during medical emergencies,
+    hospitalization, treatments, and preventive healthcare services.
+  </p>
+
+  <div class="coverage-list">
+
+    <div class="coverage-item">
+      <h3>Hospitalization Expenses</h3>
+      <p>Coverage for room rent, ICU charges, nursing, surgery, and medical staff fees during admitted treatment.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Pre & Post Hospitalization</h3>
+      <p>Covers medical expenses for a certain number of days before and after hospitalization (commonly 30 & 60/180 days).</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Daycare Treatments</h3>
+      <p>Covers procedures that do not require 24-hour hospitalization such as cataract surgery, dialysis, or chemotherapy.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Cashless Treatment</h3>
+      <p>Get treatment at network hospitals without paying upfront; insurer directly settles the bill.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Critical Illness Cover</h3>
+      <p>Provides a lump sum benefit if diagnosed with major ailments like cancer, heart attack, stroke, or organ failure.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Ambulance Charges</h3>
+      <p>Covers emergency road or air ambulance services for hospital transfers.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Maternity & Newborn Care</h3>
+      <p>Coverage for maternity hospitalization, delivery expenses, and newborn baby care (plan-specific).</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>Preventive Health Checkups</h3>
+      <p>Annual health checkups to detect diseases early and maintain a healthy lifestyle.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>AYUSH Treatment</h3>
+      <p>Coverage for alternative treatments like Ayurveda, Yoga, Homeopathy, Unani, Siddha, and Naturopathy.</p>
+    </div>
+
+    <div class="coverage-item">
+      <h3>No Claim Bonus</h3>
+      <p>Sum insured increases every year for claim-free policy years, providing extra coverage without extra premium.</p>
+    </div>
+
+  </div>
+</section>
+<!--  WHAT HEALTH INSURANCE DOES NOT COVER -->
+<section class="exclusion-section health-exclusions">
+  <div class="exclusion-container">
+
+    <h2>What Is Not Covered in a Health Insurance Plan?</h2>
+    <p class="intro">
+      Although health insurance provides broad coverage, certain expenses and situations are generally excluded.
+    </p>
+
+    <ul class="exclusion-list">
+
+      <li><strong>Initial Waiting Period:</strong> Claims made within the first 30 days are not accepted, except in accidental emergencies.</li>
+      <li><strong>Pre-existing Diseases:</strong> Coverage begins only after 2–4 years, depending on policy terms.</li>
+      <li><strong>Critical Illness Waiting Period:</strong> Benefits start after a waiting period of around 90 days.</li>
+      <li><strong>War / Terror Attacks:</strong> Injuries caused by war, civil unrest, or nuclear radiation are excluded.</li>
+      <li><strong>Self-inflicted Injuries:</strong> Any treatment resulting from self-harm or suicide attempts is excluded.</li>
+      <li><strong>Terminal Illnesses:</strong> Certain terminal diseases may not be covered as per policy guidelines.</li>
+      <li><strong>Cosmetic Surgery:</strong> Plastic or elective cosmetic procedures are excluded unless medically essential.</li>
+      <li><strong>Dental Treatments:</strong> Routine dental treatments are not covered unless caused due to an accident.</li>
+      <li><strong>Bed Rest & Rehabilitation:</strong> Costs related solely to rehabilitation or rest are not claimable.</li>
+      <li><strong>Diagnostic Tests:</strong> Diagnostic investigations without subsequent hospitalization are excluded.</li>
+      <li><strong>Adventure Sports:</strong> Injuries from risky or extreme adventure activities are not covered.</li>
+
+    </ul>
+
+  </div>
+</section>
+
+    <!-- Key Factors Before Buying Health Insurance -->
+<section class="factors-section">
+  <h2>Key Factors to Consider Before Buying a Health Insurance Plan</h2>
+  <p class="intro">
+    Health insurance is essential for managing medical expenses and protecting your
+    family from financial stress during health emergencies. Evaluate the following
+    factors before choosing a health insurance policy.
+  </p>
+
+  <ul class="factors-list">
+
+    <li>
+      <h3>Coverage & Sum Insured</h3>
+      <p>
+        Choose a sum insured that matches medical costs in your city. For a family,
+        plans with ₹5–₹20 lakhs coverage are recommended depending on age, lifestyle,
+        and medical history.
+      </p>
+    </li>
+
+    <li>
+      <h3>Hospital Network</h3>
+      <p>
+        Check insurer's network hospitals to ensure cashless treatment availability.
+        Prefer insurers with wide hospital coverage in your city and nearby locations.
+      </p>
+    </li>
+
+    <li>
+      <h3>Room Rent Limit & Sub-Limits</h3>
+      <p>
+        Many plans restrict room rent or ICU charges. Pick plans with ‘no room rent limit’
+        or reasonable caps to avoid additional charges during hospitalization.
+      </p>
+    </li>
+
+    <li>
+      <h3>Pre & Post Hospitalization Cover</h3>
+      <p>
+        Good plans cover at least 30 days pre-hospitalization and 60–180 days
+        post-hospitalization, including diagnostics, medicines, and follow-ups.
+      </p>
+    </li>
+
+    <li>
+      <h3>Waiting Periods</h3>
+      <p>
+        Pre-existing diseases, maternity care, and specific treatments have waiting periods
+        ranging from 1–4 years. Consider the waiting periods before finalizing a policy.
+      </p>
+    </li>
+
+    <li>
+      <h3>No Claim Bonus (NCB)</h3>
+      <p>
+        Insurers reward claim-free years with an increase in sum insured (20%–100%)
+        at no extra cost. This boosts coverage without raising your premium.
+      </p>
+    </li>
+
+    <li>
+      <h3>Sub-Limits & Co-Payments</h3>
+      <p>
+        Some policies require you to share treatment costs. Avoid policies with unnecessary
+        co-payments, disease-wise caps, and treatment sub-limits for better flexibility.
+      </p>
+    </li>
+
+    <li>
+      <h3>Policy Add-ons & Riders</h3>
+      <p>
+        Enhance coverage with add-ons like Critical Illness Cover, OPD Cover, Maternity
+        Cover, Hospital Cash, and Room Rent Waiver for improved protection.
+      </p>
+    </li>
+
+    <li>
+      <h3>Claim Settlement Ratio</h3>
+      <p>
+        Prefer insurers with a claim settlement ratio above 90% for quick and reliable
+        reimbursements. Higher ratios indicate better customer support and trustworthiness.
+      </p>
+    </li>
+
+    <li>
+      <h3>Premium vs Benefits</h3>
+      <p>
+        Don’t select based on low premium alone. Compare coverage, exclusions, room eligibility,
+        and benefits to ensure long-term value for money.
+      </p>
+    </li>
+
+  </ul>
+</section>
+
+<!-- Why We Compare Health Insurance Plans Online -->
+<section class="compare-section">
+  <h2>Why Compare Health Insurance Plans Online?</h2>
+  <p class="intro">
+    Comparing health insurance plans online helps you choose the right policy that provides
+    the best medical coverage at an affordable premium for you and your family.
+  </p>
+
+  <ul class="compare-list">
+
+    <li>
+      <h3>Transparent Information</h3>
+      <p>
+        Online comparison shows clear details about premiums, waiting periods, hospital network,
+        room rent limits, exclusions, and benefits without any hidden terms or agent bias.
+      </p>
+    </li>
+
+    <li>
+      <h3>Compare Coverage Options</h3>
+      <p>
+        Easily compare Individual, Family Floater, Senior Citizen, and Critical Illness plans to
+        choose a policy that matches your medical needs and financial protection requirements.
+      </p>
+    </li>
+
+    <li>
+      <h3>Affordable Premiums</h3>
+      <p>
+        Comparing online helps you find lower premium options, seasonal offers, and discounts
+        while avoiding unnecessary agent commissions and policy bundling costs.
+      </p>
+    </li>
+
+    <li>
+      <h3>Check Network Hospital Availability</h3>
+      <p>
+        Verify if the insurer has cashless hospitals near your home or workplace to ensure
+        convenient treatment during emergencies.
+      </p>
+    </li>
+
+    <li>
+      <h3>Evaluate Room Rent & Sub-Limits</h3>
+      <p>
+        Compare room rent caps, ICU charges, and treatment limits to avoid paying extra charges
+        during hospitalization.
+      </p>
+    </li>
+
+    <li>
+      <h3>Analyze Waiting Periods</h3>
+      <p>
+        Compare waiting periods for pre-existing conditions, maternity benefits, and critical
+        illnesses to select the most beneficial policy for long-term healthcare security.
+      </p>
+    </li>
+
+    <li>
+      <h3>Check Add-on Benefits</h3>
+      <p>
+        Compare important add-ons like OPD cover, Maternity cover, Critical Illness rider, and
+        Hospital Daily Cash to enhance protection as per your lifestyle and family needs.
+      </p>
+    </li>
+
+    <li>
+      <h3>No-Claim Bonus Options</h3>
+      <p>
+        Different insurers offer NCB benefits ranging from 10%–100%. Comparing online helps you
+        maximize your coverage without increasing premiums.
+      </p>
+    </li>
+
+    <li>
+      <h3>Instant & Paperless Process</h3>
+      <p>
+        Buy policies instantly with digital KYC, e-documentation, and online premium payments.
+        Policies are issued immediately with downloadable e-copies.
+      </p>
+    </li>
+
+    <li>
+      <h3>Easy Claim Support & Ratings</h3>
+      <p>
+        Customer reviews, claim settlement ratios, and insurer ratings help evaluate service
+        quality before purchasing.
+      </p>
+    </li>
+
+    <li>
+      <h3>Customizable Plans</h3>
+      <p>
+        Customize coverage by adjusting the sum insured, deductible, add-ons, and co-pay options
+        based on your medical history and healthcare requirements.
+      </p>
+    </li>
+
+    <li>
+      <h3>Save Time & Money</h3>
+      <p>
+        Compare in minutes instead of visiting branches or meeting agents. Find better coverage
+        and premium deals without paperwork and long waiting times.
+      </p>
+    </li>
+
+  </ul>
+</section>
+
+<!--- myth section   ---> 
+<section class="myths-section" id="health-myths">
+  <h2>Common Myths About Health Insurance</h2>
+  <p class="intro">
+    Many people avoid or delay buying health insurance due to misunderstandings.
+    Let’s clear the confusion and understand the truth behind popular myths.
+  </p>
+
+  <!-- Myth 1 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>I am Healthy, I Don't Need Health Insurance</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Health insurance is not just for people who are sick. Buying a policy when you are young
+      and healthy means **lower premiums**, faster approvals, and coverage before any medical
+      condition develops. Waiting until illness can lead to **higher costs or rejection**.
+    </div>
+  </div>
+
+  <!-- Myth 2 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Health Insurance Covers Everything</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Every policy has limits, waiting periods, and exclusions. Treatments like dental, cosmetic
+      surgeries, and pre-existing conditions may not be covered immediately. **Reading policy
+      details** helps avoid claim disputes and ensures the right expectations.
+    </div>
+  </div>
+
+  <!-- Myth 3 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Only Expensive Plans Are Good</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Expensive doesn't always mean better. A good health insurance policy should match your
+      needs — family size, medical history, city, and budget. The right plan offers **value,
+      not just features**, and balances coverage with affordability.
+    </div>
+  </div>
+
+  <!-- Myth 4 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Claims Always Get Rejected</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Claims are rejected mostly due to **non-disclosure of medical history, incorrect documents,
+      or policy misuse**. Transparent disclosure and correct paperwork ensure claim approval.
+      Many insurers today offer **cashless treatment & digital claim tracking**.
+    </div>
+  </div>
+
+  <!-- Myth 5 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Employer Health Insurance Is Enough</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Corporate coverage ends when you leave the job or retire. It also may not offer enough
+      coverage for major treatments. A **personal policy ensures continuous protection** and
+      financial security throughout your life.
+    </div>
+  </div>
+
+  <!-- Myth 6 -->
+  <div class="myth-item">
+    <div class="myth-header">
+      <h3>Health Insurance is Only for Hospitalization</h3>
+      <span class="symbol">+</span>
+    </div>
+    <div class="myth-content">
+      Modern plans cover **OPD, day-care procedures, cashless ambulance, free checkups, wellness
+      benefits, teleconsultations, and even vaccinations**. Health insurance is now a complete
+      health care partner, not just financial support for hospitalization.
+    </div>
+  </div>
+
+</section>
+
+
+
+
+    <!-- 
+            FAQ SECTION
+            Frequently Asked Questions with accordion
+        -->
+    <section id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">Find answers to common queries about bank health insurance</p>
+    <div class="faq-container"><!-- FAQ 1 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>What is the difference between bank health insurance and standalone health insurance?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Bank health insurance policies are underwritten by insurance companies but distributed through banks. The main advantages include: easy processing for existing bank customers with simplified KYC, convenient premium payment through bank accounts, bundled benefits like lower interest rates on health loans, integrated claim settlement, and often competitive premiums due to bulk partnerships. The coverage and terms are similar to standalone policies, but banks add convenience and trust factor to the purchase process.</p>
+      </div>
+     </div><!-- FAQ 2 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>How does cashless hospitalization work?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Cashless hospitalization allows you to receive treatment without paying upfront. Process: 1) Admit yourself to a network hospital, 2) Inform your insurer and hospital about your policy within 48 hours (24 hours for planned procedures), 3) Hospital submits pre-authorization request to insurer with diagnosis and estimated costs, 4) Insurer approves and settles bills directly with hospital, 5) You only pay for non-covered expenses or co-payment if applicable. Keep your health card, ID proof, and policy details handy at all times.</p>
+      </div>
+     </div><!-- FAQ 3 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>What are waiting periods and how do they affect coverage?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Waiting periods are timeframes during which specific conditions aren't covered: 1) Initial waiting period: 30 days for most illnesses (except accidents), 2) Pre-existing disease waiting: 3-4 years for conditions you had before policy purchase, 3) Specific disease waiting: 2 years for hernias, cataracts, joint replacements, etc., 4) Maternity waiting: 2-4 years. Some insurers offer reduced waiting periods for higher premiums. Accidents are covered from day one without any waiting period.</p>
+      </div>
+     </div><!-- FAQ 4 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>Can I port my existing health insurance to a bank policy?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Yes, IRDAI allows health insurance portability. You can transfer your existing policy to a bank's health insurance 45-60 days before renewal. Benefits of porting: 1) Retain waiting period credits for pre-existing diseases, 2) Keep cumulative bonus from previous policy, 3) No fresh medical examinations required, 4) Compare better coverage options. Submit portability request with existing policy details. The new insurer can accept, reject, or modify terms. If accepted, all accrued benefits transfer seamlessly.</p>
+      </div>
+     </div><!-- FAQ 5 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>How are claims settled and what is the typical timeline?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Claim settlement process: Cashless claims: Approved within 2-6 hours for emergencies, 24-48 hours for planned procedures. Bank settles directly with hospital. Reimbursement claims: Submit original bills, discharge summary, prescriptions, diagnostic reports, and claim form within 15-30 days. Bank processes within 7-15 days. Settlement to your bank account directly. Document checklist: Hospital bills, doctor's prescriptions, diagnostic test reports, discharge summary, claim form, policy copy, ID proof, and cancelled cheque. Keep all original documents and make multiple photocopies.</p>
+      </div>
+     </div><!-- FAQ 6 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>What happens if I miss a premium payment?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Missing premium payment affects coverage: 1) Grace period: 15-30 days provided to pay without coverage lapse, 2) If unpaid after grace period: Policy lapses and coverage stops immediately, 3) Revival option: Available within 2-3 years by paying dues with interest, 4) Medical tests may be required for revival, 5) Waiting periods restart if revived. Prevention: Set up auto-debit from your bank account, enable SMS/email alerts 10 days before due date, opt for monthly/quarterly payment for easier cash flow management.</p>
+      </div>
+     </div><!-- FAQ 7 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>Are pre-existing diseases covered in bank health insurance?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Yes, but with waiting periods. Pre-existing conditions (diabetes, hypertension, asthma, etc.) are covered after 3-4 years of continuous policy holding. Some insurers offer 2-year waiting for additional premium. Coverage details: 1) Declare all pre-existing conditions honestly during purchase, 2) Non-disclosure can lead to claim rejection, 3) Some policies cover complications immediately even if base disease has waiting, 4) Senior citizen plans often have reduced waiting periods, 5) Portability retains waiting period credits from previous insurers. Always read policy exclusions carefully.</p>
+      </div>
+     </div><!-- FAQ 8 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>Can I increase my sum insured later?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Yes, several options available: 1) No Claim Bonus: Automatically increases sum insured by 10-50% every claim-free year up to 100%, 2) Voluntary top-up: Request sum insured increase at renewal (medical tests may be required), 3) Super top-up plans: Purchase additional coverage above base policy with lower premiums, 4) Restoration benefit: Some policies automatically restore sum insured if exhausted during policy year. Increasing coverage is advisable as medical costs rise annually. Banks typically allow one voluntary increase per year at renewal without hassle.</p>
+      </div>
+     </div><!-- FAQ 9 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>What is co-payment and how does it work?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Co-payment is the percentage of claim amount you bear yourself. Example: 20% co-payment means you pay 20% of bills, insurer pays 80%. Common scenarios: 1) Senior citizen policies: Often have 10-30% co-payment, 2) Voluntary co-payment: Choose higher co-pay for lower premiums (good for young, healthy individuals), 3) Zone-based co-pay: Higher in metro cities where treatment is expensive. Benefits: Reduces premium by 15-40%, prevents frivolous claims, makes you cost-conscious about treatments. Avoid co-payment if you're older or have health concerns.</p>
+      </div>
+     </div><!-- FAQ 10 -->
+     <div class="faq-item">
+      <div class="faq-question"><span>Do bank health insurance policies cover COVID-19 treatment?</span> <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+       <p>Yes, all health insurance policies now cover COVID-19 treatment as a standard feature mandated by IRDAI. Coverage includes: 1) Hospitalization costs (ICU, ventilator, oxygen), 2) Pre and post-hospitalization expenses, 3) Home treatment if advised by doctor (medical bills, medicines, tests), 4) Quarantine expenses in some policies, 5) COVID-19 testing costs (if leading to hospitalization). There's no waiting period for COVID-19 coverage. Some banks offer specialized COVID-19 add-on covers with daily cash benefits and teleconsultation services.</p>
+      </div>
+     </div>
+    </div>
+</section>
+<!-- ===========================
+     APPLY FOR HEALTH INSURANCE
+=========================== -->
+<section class="apply-section" id="apply">
+  <h2 class="section-title">Apply for Health Insurance</h2>
+  <p class="section-subtitle">
+    Secure your health & finances with affordable premiums and maximum coverage benefits.
+  </p>
+
+  <div class="apply-container">
+
+    <!-- Why Buy -->
+    <div class="info-card">
+      <h3>Why Buy Through Us?</h3>
+      <ul>
+        <li>✔ Compare top health insurers in India</li>
+        <li>✔ Cashless hospitalization at network hospitals</li>
+        <li>✔ Quick online policy issuance</li>
+        <li>✔ Affordable premium plans</li>
+        <li>✔ Free expert guidance & support</li>
+      </ul>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <h3>Apply Now</h3>
+      <form id="healthInsuranceForm">
+
+        <div class="input-group">
+          <input type="text" required>
+          <label>Full Name</label>
+        </div>
+
+        <div class="input-group">
+          <input type="tel" required>
+          <label>Phone Number</label>
+        </div>
+
+        <div class="input-group">
+          <input type="email" required>
+          <label>Email Address</label>
+        </div>
+
+        <div class="input-group">
+          <select required>
+            <option value="">Select Type of Policy</option>
+            <option>Individual Health Insurance</option>
+            <option>Family Floater Plan</option>
+            <option>Senior Citizen Plan</option>
+            <option>Critical Illness Plan</option>
+            <option>Top-Up / Super Top-Up</option>
+          </select>
+        </div>
+
+        <button type="submit" class="apply-btn">Apply Health Insurance</button>
+
+        <p class="form-note">By submitting, you agree to be contacted for assistance.</p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+    <section class="partners-auto-slider">
+      <h3 class="partners-title">Our Trusted Banking Partners</h3>
+      <div class="logos-slider">
+        <div class="logos-track">
+
+          <!-- First loop -->
+          <img src="./Bank Logo/kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/icici.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/axis.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/hdfc.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/aditya-birla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/indusind.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/bajaj-finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/hsbc.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/idfc-first-bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/poonawalla.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/shriram-finance.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-bank.png" alt="Utkarsh Small Finance Bank" />
+          <!-- Duplicate for infinite scroll -->
+          <img src="./Bank Logo/kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/icici.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/axis.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/hdfc.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/aditya-birla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/indusind.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/bajaj-finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/hsbc.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/idfc-first-bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/poonawalla.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-bank.png" alt="Utkarsh Small Finance Bank" />
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-------------- CONTACT SECTION -------------------------------------->
+
+
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-left">
+          <p class="contact-subtitle">— CONTACT US —</p>
+          <h2 class="contact-title">
+            Don’t Bother Yourself with Loan Queries!
+          </h2>
+          <h3 class="contact-subtitle2">
+            Talk to our experts for any assistance.
+          </h3>
+
+          <p class="contact-desc">
+            SUM8 Services provides reliable loan advisory & financial
+            assistance. Reach out to us anytime for queries related to Personal
+            Loans, Business Loans, or Instant Credit solutions.
+          </p>
+
+          <div class="social-icons">
+            <a><i class="fa-brands fa-facebook-f"></i></a>
+            <a><i class="fa-brands fa-twitter"></i></a>
+            <a><i class="fa-brands fa-instagram"></i></a>
+            <a><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-box">
+            <div class="icon-wrapper">📞</div>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+91 9345678900</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>admin@sum8.in</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">🕒</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 10 AM – 7 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+            FOOTER
+            Site footer with copyright and links
+        -->
+    <!--& ================= FOOTER ================= -->
+    <footer class="footer-main">
+      <!-- TOP ROW -->
+      <div class="footer-row footer-top">
+        <div class="footer-col">
+          <h3>About Us</h3>
+          <p>
+            We are a leading NBFC providing quick and hassle-free personal loans
+            with the best interest rates in the market. Our mission is to make
+            finance accessible to everyone.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Fair Practice Code</a></li>
+            <li><a href="#">Grievance Redressal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <p><strong>Email:</strong> admin@sum8.in</p>
+          <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+          <p>
+            46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+            Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+            Hosur Road, Bengaluru, Karnataka – 560068
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="footer-row footer-bottom">
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../EMICalculator.html">EMI Calculator</a></li>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+          </ul>
+        </div>
+        <!-- Loans -->
+        <div class="footer-col">
+          <h3>Loans</h3>
+          <ul>
+            <li><a href="../PersonalLoan.html">Personal Loan</a></li>
+            <li><a href="../BusinessLoan.html">Business Loan</a></li>
+            <li><a href="../SmallLoan.html">Microfinance / Small Loans</a></li>
+            <li><a href="../HomeLoan.html">Home Loan</a></li>
+            <li><a href="../VehicleLoan.html">Vehicle Loan</a></li>
+            <li><a href="../LAPLoan.html">Loan Against Property</a></li>
+          </ul>
+        </div>
+
+        <!-- Cards + Insurance (SAME COLUMN) -->
+        <div class="footer-col">
+          <h3>Cards</h3>
+          <ul>
+            <li><a href="../CreditCard.html">Credit Card</a></li>
+            <li><a href="../DebitCard.html">Debit Card</a></li>
+          </ul>
+
+          <h3 class="stacked-title">Insurance</h3>
+          <ul>
+            <li><a href="./health_insurance.html">Health Insurance</a></li>
+            <li><a href="./LifeInsurance.html">Life Insurance</a></li>
+            <li><a href="./car_insurance.html">Car Insurance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // HAMBURGER + MOBILE NAV
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('show');   // matches your CSS
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('show');
+          hamburger.classList.remove('active');
+        });
+      });
+    }
+  document.addEventListener('DOMContentLoaded', () => {
+  // HAMBURGER + MOBILE NAV
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('show');   // matches your CSS
+    });
+
+    navMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+        hamburger.classList.remove('active');
+      });
+    });
+  }
+
+  // MOBILE DROPDOWN (for <li class="has-dropdown">)
+  document.querySelectorAll('.has-dropdown > a').forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (window.innerWidth <= 780) {
+        e.preventDefault(); // avoid navigating on parent link
+        item.parentElement.classList.toggle('open'); // .has-dropdown.open
+      }
+    });
+  });
+});
+ 
+    // SMOOTH SCROLL FOR ANCHOR LINKS (USING .navbar HEIGHT)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;  // allow # as dummy
+
+        e.preventDefault();
+
+        const targetElement = document.querySelector(href);
+        if (!targetElement) return;
+
+        const navbar = document.querySelector('.navbar');
+        const offset = navbar ? navbar.offsetHeight + 10 : 0;
+
+        const targetY = targetElement.getBoundingClientRect().top + window.scrollY - offset;
+
+        window.scrollTo({
+          top: targetY,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // ===== MENU BUTTON (IF YOU USE menuBtn / menuList) =====
+    const menuBtn = document.getElementById("menuBtn");
+    const menuList = document.getElementById("menuList");
+    if (menuBtn && menuList) {
+      menuBtn.onclick = () => menuList.classList.toggle("show");
+    }
+
+    // ===== MOBILE DROPDOWN (.has-dropdown) =====
+    document.querySelectorAll(".has-dropdown > a").forEach(item => {
+      item.addEventListener("click", (e) => {
+        if (window.innerWidth <= 780) {
+          e.preventDefault();
+          item.parentElement.classList.toggle("open");
+        }
+      });
+    });
+  });
+
+    // FAQ ACCORDION
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        question.classList.toggle('active');
+        const answer = question.nextElementSibling;
+        answer.classList.toggle('active');
+
+        faqQuestions.forEach(other => {
+          if (other !== question) {
+            other.classList.remove('active');
+            other.nextElementSibling.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // CANVA CONFIG HANDLING (UNCHANGED, JUST CLEAN)
+    const defaultConfig = {
+      site_title: "Car Insurance India",
+      hero_title: "Comprehensive Car Insurance from Leading Indian Banks",
+      hero_subtitle: "Protect your vehicle with trusted insurance plans offering extensive coverage, cashless claims, and competitive premiums from India's top banking institutions.",
+      contact_email: "info@carinsuranceindia.com",
+      contact_phone: "1800-123-4567 (Toll-Free)"
+    };
+
+    async function onConfigChange(config) {
+      const siteTitle = document.getElementById('siteTitle');
+      if (siteTitle) siteTitle.textContent = config.site_title || defaultConfig.site_title;
+
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+      const contactEmail = document.getElementById('contactEmail');
+      if (contactEmail) contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+
+      const contactPhone = document.getElementById('contactPhone');
+      if (contactPhone) contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_title',   config.site_title   || defaultConfig.site_title],
+        ['hero_title',   config.hero_title   || defaultConfig.hero_title],
+        ['hero_subtitle',config.hero_subtitle|| defaultConfig.hero_subtitle],
+        ['contact_email',config.contact_email|| defaultConfig.contact_email],
+        ['contact_phone',config.contact_phone|| defaultConfig.contact_phone]
+      ]);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // mobile dropdown for .has-dropdown if you still use it
+    /* document.querySelectorAll('.has-dropdown > a').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (window.innerWidth <= 780) {
+          e.preventDefault();
+          item.parentElement.classList.toggle('open');
+        }
+      });
+    }); */
+
+
+document.querySelectorAll(".myth-header").forEach(header => {
+  header.addEventListener("click", () => {
+    const parent = header.parentElement;
+
+    // close all previous
+    document.querySelectorAll(".myth-item").forEach(item => {
+      if(item !== parent) item.classList.remove("active");
+    });
+
+    // toggle this
+    parent.classList.toggle("active");
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const item = question.parentElement;
+
+    // Close others
+    document.querySelectorAll('.faq-item').forEach(faq => {
+      if (faq !== item) faq.classList.remove('active');
+    });
+
+    // Toggle this
+    item.classList.toggle('active');
+  });
+});
+
+
+
+
+// check list
+function toggleChecklist() {
+  const container = document.querySelector('.hi-cards');
+  const btn = document.querySelector('.toggle-btn');
+
+  container.classList.toggle('show-all');
+
+  if(container.classList.contains('show-all')){
+    btn.textContent = "Show Less";
+  } else {
+    btn.textContent = "Show More";
+  }
+}
+  
+</script>
+
+
+</body>
+</html>

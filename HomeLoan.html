@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Loan | Sum8</title>
+
+  <link rel="stylesheet" href="./HomeLoan.css">
+  <link rel="stylesheet" href="./nav.css">
+  <link rel="stylesheet" href="./calculator.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+  <!--& ================= TOP BAR ================= -->
+  <div class="top-bar">
+    <div class="company-name">
+      <img src="./Images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+      <div class="Comapany-name-tagline">
+        <div class="name">SUM8 Services</div>
+        <div class="tagline">Ashtamaya- The Sum of Trust</div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
+        </svg>
+        <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+      </div>
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        <span>admin@sum8.in</span>
+      </div>
+    </div>
+  </div>
+  <!--& ================= NAVIGATION ================= -->
+  <nav id="mainNav">
+    <div class="menu-toggle" id="mobile-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <ul class="nav-list">
+      <li><a href="./index.html">Home</a></li>
+      <!-- <li><a href="#about-section">About Us</a></li> -->
+
+      <!-- 🔽 Added Loans dropdown menu -->
+      <li class="dropdown">
+        <a href="#">Loans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </li>
+      <!-- Drop down for  Cards-->
+      <li class="dropdown">
+        <a href="#">Cards ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="CreditCard.html">Credit Card</a></li>
+          <li><a href="DebitCard.html">Debit Card</a></li>
+        </ul>
+      </li>
+      <!-- Drop down for  Insurance-->
+      <li class="dropdown">
+        <a href="#">Insurance ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </li>
+      <!-- <li><a href="#ourservice-section">Services</a></li> -->
+      <li><a href="#features">Features</a></li>
+      <li><a href="EMICalculator.html">EMI Calculator</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#FAQ">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <!-- & =========================  Hero section ====================================== -->
+  <section class="home-hero-section">
+    <div class="home-content-wrapper">
+      <h1>Make Your Dream Home a Reality</h1>
+
+      <p class="home-hero-subtext">
+        Affordable home loans with low interest rates, quick approval and
+        flexible EMI options tailored for your family’s future.
+      </p>
+
+      <!-- Highlight Points with Tick Icons -->
+      <ul class="hero-highlights">
+        <li><span class="tick-icon">✔</span> Loan up to ₹5 Crore</li>
+        <li><span class="tick-icon">✔</span> Minimal Documentation</li>
+        <li><span class="tick-icon">✔</span> Quick Approval</li>
+        <li>
+          <span class="tick-icon">✔</span> Interest Rates starting from 8.35%*
+        </li>
+      </ul>
+
+      <button class="home-cta-button">Apply Now</button>
+    </div>
+  </section>
+
+  <!--& ================== TRUSTED PARTNERS SLIDER ================== -->
+  <section class="partners-auto-slider">
+    <h3 class="partners-title">Our Trusted Banking Partners</h3>
+
+    <div class="logos-slider">
+      <div class="logos-track">
+        <img src="./Bank Logo/Kotak.svg" alt="Kotak_Bank_Logo" />
+        <img src="./Bank Logo/ICICI.svg" alt="ICICI_Bank_Logo" />
+        <img src="./Bank Logo/AXIS.svg" alt="Axis_Bank_Logo" />
+        <img src="./Bank Logo/HDFC.svg" alt="HDFC_Bank_Logo" />
+        <img src="./Bank Logo/ABCAPITAL.NS_BIG.png" alt="AdityaBirla_Logo" />
+        <img src="./Bank Logo/Finnable-logo-removebg-preview.png" alt="Finance_Logo" />
+        <img src="./Bank Logo/Induslnd.svg" alt="Induslnd_Logo" />
+        <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj_Logo" />
+        <img src="./Bank Logo/HSBC_BIG.png" alt="HSBC_logo" />
+        <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" alt="IDFC_Bank_Logo" />
+        <img src="./Bank Logo/Incred.svg" alt="Incred_Logo" />
+
+        <img src="./Bank Logo/logo.png" alt="Bank 13" />
+        <img src="./Bank Logo/LT Finance Logo - JPG 3 1.webp" alt="Bank 14" />
+        <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Bank 15" />
+        <img src="./Bank Logo/PPLPHARMA.NS_BIG.svg" alt="Bank 16" />
+        <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Bank 17" />
+        <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Bank 19" />
+
+        <!-- Duplicate again for smooth continuous loop -->
+        <img src="./Bank Logo/LT.svg" alt="L&T" />
+        <img src="./Bank Logo/Kotak.svg" alt="Kotak_Bank_Logo" />
+        <img src="./Bank Logo/ICICI.svg" alt="ICICI_Bank_Logo" />
+        <img src="./Bank Logo/AXIS.svg" alt="Axis_Bank_Logo" />
+        <img src="./Bank Logo/HDFC.svg" alt="HDFC_Bank_Logo" />
+        <img src="./Bank Logo/ABCAPITAL.NS_BIG.png" alt="Bank 6" />
+        <img src="./Bank Logo/Finnable-logo-removebg-preview.png" alt="Bank 7" />
+        <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bank 8" />
+        <img src="./Bank Logo/HSBC_BIG.png" alt="Bank 9" />
+        <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" alt="Bank 10" />
+        <img src="./Bank Logo/Incred.png" alt="Bank 11" />
+
+        <img src="./Bank Logo/logo.png" alt="Bank 13" />
+        <img src="./Bank Logo/LT Finance Logo - JPG 3 1.webp" alt="Bank 14" />
+        <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Bank 15" />
+        <img src="./Bank Logo/PPLPHARMA.NS_BIG.svg" alt="Bank 16" />
+        <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Bank 17" />
+
+        <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Bank 19" />
+        <img src="./Bank Logo/cholamandalam-finance-seeklogo.png" alt="cholamandalam_logo">
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= GET LOAN SECTION ================= -->
+  <section class="get-loan" id="get-loan">
+    <div class="getloan-container">
+      <div class="getloan-content">
+        <div class="loan-tag">
+          <!-- <span class="loan-tag">— APPLY LOAN —</span> -->
+        </div>
+
+        <h1>
+          Get Instant Home Loan up to ₹2 Crore — Quick Approval & Lowest EMIs
+        </h1>
+        <p>
+          Easy process, minimal documentation, and attractive interest rates
+          starting at just 8.35% p.a.
+        </p>
+        <div class="getloan-features">
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>Minimal Documentation</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>Quick Loan Approval</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>EMI as per your convenience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Loan Form -->
+      <div class="getloan-form">
+        <h3>Get Your Loan Now!</h3>
+        <form>
+          <input type="text" placeholder="Full Name" required />
+          <input type="tel" placeholder="Mobile Number" required />
+          <input type="email" placeholder="Email Address" required />
+          <select required>
+            <option>Type of employment</option>
+            <option>Salaried</option>
+            <option>Self-Employed</option>
+            <option>Bussiness owner</option>
+          </select>
+          <select required>
+            <option>Select Amount</option>
+            <option>₹50,000 - ₹1,00,000</option>
+            <option>₹1,00,000 - ₹5,00,000</option>
+            <option>₹5,00,000 - ₹10,00,000</option>
+            <option>₹10,00,000 - ₹20,00,000</option>
+            <option>₹20,00,000 - ₹30,00,000</option>
+            <option>₹30,00,000 - ₹40,00,000</option>
+            <option>₹40,00,000 - ₹50,00,000</option>
+            <option>₹50,00,000 - ₹60,00,000</option>
+            <option>₹60,00,000 - ₹70,00,000</option>
+            <option>₹70,00,000 - ₹80,00,000</option>
+            <option>₹80,00,000 - ₹1 Crore</option>
+            <option>₹1 Crore - ₹2 Crore</option>
+          </select>
+
+          <select required>
+            <option>Select Bank</option>
+            <option>ICICI Bank</option>
+            <option>HDFC Bank</option>
+            <option>IDFC First Bank</option>
+            <option>AXIS Bank</option>
+            <option>INDUSIND BANK</option>
+            <option>BAJAJ FINANCE</option>
+            <option>ADITYA BIRLA CAPITAL</option>
+            <option>L&T FINANCE</option>
+            <option>Kotak Mahindra Bank</option>
+            <option>FULLERTON INDIA</option>
+            <option>TATA CAPITAL</option>
+            <option>Utkarsh Small finance</option>
+            <option>Incread Finance</option>
+            <option>Poonawalla Fincorp</option>
+            <option>HSBC</option>
+            <option>Finable</option>
+            <option>Piramal</option>
+            <option>ShriRam finance</option>
+          </select>
+          <select required>
+            <option>Loan Type</option>
+            <option>Fresh</option>
+            <option>Top UP</option>
+            <option>BT</option>
+          </select>
+
+          <button class="submit-btn">Apply Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Bubble -->
+  <div class="chatbot-bubble chatbot-blink">💬</div>
+
+  <!-- &==================   bank Offer section ======================== -->
+
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <div class="offers-header">
+        <h2 style="margin: 10px">Find Best Home Loan Offers</h2>
+      </div>
+
+      <div class="offers-list">
+        <!--^=============== HDFC Card =========================-->
+
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <!-- <span class="badge">10 Second Disbursal*</span> -->
+              <span class="badge">100% Digital Process*</span>
+              <span class="badge">Quick Disbursal</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">₹1cr +</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">7.9% p.a onwards/span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!--^=============== ICICI Card =========================-->
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/ICICI.svg" alt="ICICI bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <span class="badge">100% Digital Process*</span>
+              <span class="badge">Quick Disbursal</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">Upto ₹2cr</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">7.65% p.a onwards</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">Upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+        <!--^============================ Axis Card =====================-->
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/AXIS.svg" alt="HDFC Bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <span class="badge">Low Processing fee</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">₹2cr+</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">Starting From 8.1%</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">Upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- *======= HIDDEN CARDS (Inside offers-list) ======= -->
+        <div class="extra-offers hidden">
+          <!--^============= IDFC  =========================== -->
+
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" class="offer-logo" alt="IDFC First Bank" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Max Loan Amount</span>
+                <span class="badge">100% Digital Process</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 8.8%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Upto 3%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= Induslnd ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/INDUSINDBK.NS_BIG.png" class="offer-logo" alt="Induslnd Bank" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹1cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">7.5 % p.a onwards/span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">up to 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+          <!--^========================= KOTAK ==============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Kotak.svg" class="offer-logo" alt="Kotak Bank" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">100% Digital Process*</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting From 7.7%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-8 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Upto 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+          <!--^======================= Poonawalla Fincrop  ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" class="offer-logo" alt="Poonawalla Fincorp" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+                <span class="badge">No Hidden Charges</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">8.5% p.a. onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-8 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">upto 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= Incred Finance ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Incred.svg" class="offer-logo" alt="Incred Finance" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Secured Business Loan</span>
+                <span class="badge">Minimum Document</span>
+                <span class="badge">Quick Processing</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2cr</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">8.8% onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-10 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Up to 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+          <!--^======================= Bajaj ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Bajaj Finserv.svg" class="offer-logo" alt="Bajaj Finserv"
+                  style="width: 150px; height: 30px; object-fit: cover" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2Cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">7.3% onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-8 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">upto 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= L&T ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/L&T.jpg" class="offer-logo" alt="L&T Finance" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹1cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 8%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Upto 3%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= Tata Capital ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.png" class="offer-logo" alt="Tata Capital"
+                  style="width: 150px; height: 30px; object-fit: cover" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2Cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 7.7%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Up to 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= Aditya birla ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Adityabirla.png" class="offer-logo" alt="AdityaBirla_Logo"
+                  style="width: 150px; height: 30px; object-fit: cover" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2Cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 8.2%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Up to 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+
+          <!--^======================= Primal ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/PPLPHARMA.NS_BIG.png" class="offer-logo" alt="Piramal_Logo" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹2Cr +</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 8.2%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Up to 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+
+
+        </div>
+        <!-- END extra-offers-->
+      </div>
+
+      <div class="offers-more" style="text-align: center; margin-top: 18px">
+        <button class="show-more">Show More Offers</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- &  <========================  EMI Calculator ===============================> -->
+
+  <section class="calculator" id="EMI-calculator">
+    <div class="calculator-container">
+      <h2 class="section-title">Calculate Your EMI</h2>
+
+      <div class="calculator-grid">
+        <!-- LEFT -->
+        <div>
+          <!-- Loan Amount -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Loan Amount</span>
+              <div class="inline-input">
+                ₹ <input id="loanAmountInput" value="5,00,000" />
+              </div>
+            </div>
+            <input type="range" id="loanAmount" min="100000" max="20000000" step="1" value="500000" />
+            <div class="min-max">
+              <span>₹1,00,000</span><span>₹2,00,00,000</span>
+            </div>
+          </div>
+
+          <!-- Tenure -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span style="display: flex; align-items: center;">
+                Loan Tenure
+                <div class="tenure-toggle">
+                  <span id="toggleYears" class="toggle-option active">Years</span>
+                  <span id="toggleMonths" class="toggle-option">Months</span>
+                </div>
+              </span>
+              <div class="inline-input">
+                <input type="number" id="tenureInput" value="3" /> <span id="tenureUnit"
+                  style="margin-left:4px; font-size:14px; color:#555;">yrs</span>
+              </div>
+            </div>
+            <input type="range" id="tenure" min="1" max="10" step="1" value="3" />
+            <div class="min-max"><span id="minTenure">1 year</span><span id="maxTenure">10 years</span></div>
+          </div>
+
+          <!-- Interest -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Interest Rate</span>
+              <div class="inline-input">
+                <input type="number" step="0.1" id="interestRateInput" value="9.3" />
+                %
+              </div>
+            </div>
+            <input type="range" id="interestRate" min="7" max="30" step="0.1" value="9.3" />
+            <div class="min-max">
+              <span>7% p.a.</span><span>30% p.a.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="emi-visual">
+          <div class="emi-circle">
+            <div class="emi-circle-inner">
+              <p>Monthly EMI</p>
+              <h3>₹ <span id="emiAmount">0</span></h3>
+            </div>
+          </div>
+
+          <div class="emi-summary">
+            <div>
+              <span>Principal</span>
+              <strong>₹ <span id="principalDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Interest</span>
+              <strong>₹ <span id="interestDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Total</span>
+              <strong>₹ <span id="totalDisplay">0</span></strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; font-size: 14px">
+            <span style="color: rgb(20 88 177); font-weight: 600">● Principal</span>
+            &nbsp;&nbsp;
+            <span style="color: #bed600; font-weight: 600">● Interest</span>
+          </div>
+
+          <!-- New Button -->
+          <button id="viewRepaymentScheduleBtn" class="view-schedule-btn">View Repayment Schedule</button>
+        </div>
+      </div>
+
+      <!-- Repayment -->
+      <!-- Repayment Schedule Modal -->
+      <div id="repaymentModal" class="repayment-modal">
+        <div class="repayment-modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="repayment-schedule">
+            <h3>Repayment Schedule</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>EMI</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <======================== Features Section ===============================> -->
+
+  <section class="features" id="features">
+    <div class="features-container">
+      <h2 class="section-title">Why Choose Our Home Loan?</h2>
+      <p class="subtext">
+        Make your dream home a reality with affordable interest rates, long
+        repayment tenures, and a smooth, transparent home loan process.
+      </p>
+
+      <div class="features-grid">
+        <!-- Fast Approval -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z">
+              </path>
+            </svg>
+          </div>
+          <h3>Quick Approval Process</h3>
+          <p>
+            Get faster home loan approvals through a streamlined digital
+            process, reducing wait times and ensuring timely disbursal.
+          </p>
+        </div>
+
+        <!-- Secure -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z">
+              </path>
+            </svg>
+          </div>
+          <h3>Safe & Transparent</h3>
+          <p>
+            Bank-grade security and complete transparency in interest rates,
+            charges, and loan terms.
+          </p>
+        </div>
+
+        <!-- Low Interest -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z">
+              </path>
+            </svg>
+          </div>
+          <h3>Low Interest Rates</h3>
+          <p>
+            Enjoy competitive home loan interest rates designed to keep your
+            EMIs affordable over the long term.
+          </p>
+        </div>
+
+        <!-- Long Tenure -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z">
+              </path>
+            </svg>
+          </div>
+          <h3>Long & Flexible Tenure</h3>
+          <p>
+            Choose repayment tenures of up to 30 years, giving you financial
+            comfort and flexibility.
+          </p>
+        </div>
+
+        <!-- Minimal Docs -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z">
+              </path>
+            </svg>
+          </div>
+          <h3>Minimal Documentation</h3>
+          <p>
+            Simple documentation and a fully digital application process
+            ensure a smooth home loan journey.
+          </p>
+        </div>
+
+        <!-- Secured Loan -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z">
+              </path>
+            </svg>
+          </div>
+          <h3>Property-Based Financing</h3>
+          <p>
+            Home loans are secured against property, helping you access higher
+            loan amounts at lower interest rates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <========================  Eligibility ===============================> -->
+  <section class="eligibility" id="eligibility">
+    <div class="eligibility-container">
+      <h2 class="section-title">
+        Home Loan Eligibility & Documents Required
+      </h2>
+
+      <div class="eligibility-grid">
+        <!-- SALARIED ELIGIBILITY -->
+        <div class="eligibility-card">
+          <h3>For Salaried Individuals</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 21 to 60 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum monthly income:
+              ₹25,000
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum 1 year total work
+              experience
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum 6 months in current
+              job
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 730+ preferred
+            </li>
+          </ul>
+        </div>
+
+        <!-- SELF-EMPLOYED ELIGIBILITY -->
+        <div class="eligibility-card">
+          <h3>For Self-Employed</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 25 to 65 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum annual income:
+              ₹3,00,000
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Business vintage: Minimum 3
+              years
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> ITR for last 2 years required
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 730+ preferred
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Consistent business turnover
+              records
+            </li>
+          </ul>
+        </div>
+
+        <!-- DOCUMENTS REQUIRED -->
+        <div class="eligibility-card">
+          <h3>Documents Required</h3>
+          <ul>
+            <li>
+              <span class="tick-circle">✔</span> Aadhaar Card & PAN Card
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Latest 6 months Bank
+              Statements
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Salary Slips (Salaried) / ITR
+              2 years (Self-employed)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Address Proof (Utility Bill /
+              Rental Agreement)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Property Agreement / Title
+              Deed
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Passport-size Photograph
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Employment Proof / Business
+              Proof
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Additional documents if
+              required by lender
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= HOME LOAN BENEFITS SECTION ================= -->
+  <section class="home-benefits">
+    <div class="benefits-container">
+      <h2 class="benefits-title">Benefits of Home Loan</h2>
+      <p class="benefits-subtext">
+        Enjoy exclusive advantages that make your home-buying journey smoother
+        and more affordable.
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">🏠</span>
+          <h3>Affordable Interest Rates</h3>
+          <p>
+            Get competitive interest rates starting from 8.35%* with flexible
+            repayment options.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">⚡</span>
+          <h3>Quick Loan Approval</h3>
+          <p>
+            Fast processing and approval with minimal documentation required.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📄</span>
+          <h3>Flexible EMI Plans</h3>
+          <p>
+            Choose an EMI plan that suits your budget with tenure up to 30
+            years.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📝</span>
+          <h3>Tax Benefits</h3>
+          <p>
+            Enjoy tax deductions on principal and interest repayments under
+            Sections 80C & 24.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">💼</span>
+          <h3>Balance Transfer</h3>
+          <p>
+            Shift your existing home loan to lower interest rates and reduce
+            EMI burden.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🤝</span>
+          <h3>Co-Applicant Advantage</h3>
+          <p>
+            Add a co-applicant to increase your loan eligibility and maximize
+            benefits.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">💸</span>
+          <h3>Easy Prepayment Options</h3>
+          <p>
+            Reduce loan burden early with hassle-free part prepayment & low
+            foreclosure charges.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📈</span>
+          <h3>High Loan Eligibility</h3>
+          <p>
+            Get loan up to ₹5 crore depending on your income, property value &
+            credit profile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= KEY HIGHLIGHTS – BUSINESS LOAN ================= -->
+
+  <section class="key-highlights-section" id="home-loan-highlights">
+    <div class="kh-container">
+      <h2 class="kh-title">Key Highlights of <span>Home Loan</span></h2>
+
+      <ul class="kh-list">
+        <li>
+          Finance your dream home with loans for
+          <strong>purchase, construction, renovation, or extension</strong> of
+          residential property.
+        </li>
+
+        <li>
+          Get
+          <strong>high loan eligibility</strong> based on your income,
+          repayment capacity, credit score, and property value.
+        </li>
+
+        <li>
+          Home loan amount is assessed through a
+          <strong>combination of income analysis and property evaluation</strong>, ensuring affordable EMIs.
+        </li>
+
+        <li>
+          Enjoy
+          <strong>competitive interest rates</strong> depending on loan
+          amount, applicant profile, property type, and lender policy.
+        </li>
+
+        <li>
+          Benefit from a
+          <strong>long and flexible repayment tenure of up to 30 years</strong>, helping you manage EMIs comfortably.
+        </li>
+
+        <li>
+          The property purchased or constructed serves as
+          <strong>primary collateral</strong>, ensuring lower interest rates
+          and better terms.
+        </li>
+
+        <li>
+          Avail
+          <strong>tax benefits</strong> on principal and interest payments as
+          per applicable Income Tax laws.
+        </li>
+
+        <li>
+          Transparent charges with
+          <strong>processing fees usually capped at up to 3.5%</strong> of the
+          loan amount.
+        </li>
+
+        <li>
+          Prepayment and foreclosure charges range from
+          <strong>0% to 6%</strong>, depending on the lender and loan type.
+        </li>
+
+        <li>
+          Simple application process with
+          <strong>minimal documentation and faster approvals</strong> through
+          leading banks and NBFCs.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!--& ================= FEATURES & BENEFITS – HOME LOAN ================= -->
+
+  <!-- <section class="key-features-section" id="home-loan-features">
+  <div class="kh-container">
+    <h2 class="kh-title">
+      Key Features & <span>Benefits of a Home Loan</span>
+    </h2>
+
+    <ul class="kh-list">
+      <li>
+        Enables you to
+        <strong>own your dream home sooner</strong> without exhausting your
+        savings or delaying other financial goals.
+      </li>
+
+      <li>
+        Offers a
+        <strong>long repayment tenure of up to 30 years</strong>, making EMIs
+        affordable and easier to manage.
+      </li>
+
+      <li>
+        Comes with
+        <strong>lower interest rates</strong> compared to unsecured loans,
+        reducing the overall cost of borrowing.
+      </li>
+
+      <li>
+        Provides
+        <strong>tax benefits</strong> on both principal and interest repayments,
+        helping you save more every year.
+      </li>
+
+      <li>
+        Enjoy
+        <strong>zero or minimal prepayment charges</strong> on most floating-rate
+        home loans, giving you flexibility to repay faster.
+      </li>
+
+      <li>
+        Suitable for
+        <strong>home purchase, construction, renovation, or resale property</strong>,
+        covering a wide range of housing needs.
+      </li>
+
+      <li>
+        Access
+        <strong>high loan amounts</strong> with options for
+        <strong>top-up loans and balance transfer</strong> to better manage
+        finances.
+      </li>
+
+      <li>
+        Choose from
+        <strong>fixed, floating, or hybrid interest rate options</strong> based
+        on your financial preference.
+      </li>
+
+      <li>
+        Special repayment options such as
+        <strong>repayment holiday or interest-only periods</strong> are available
+        with select lenders.
+      </li>
+
+      <li>
+        Available as both
+        <strong>term loan and overdraft facility</strong>, offering greater
+        control over cash flow.
+      </li>
+    </ul>
+  </div>
+</section> -->
+
+  <section class="features-benefits">
+    <div class="container">
+      <h2 class="section-title">
+        Key Features & Benefits of a<span> Home Loan</span>
+        <!-- Unlock Your Dream Home: <span> Key Features & Benefits</span> -->
+      </h2>
+      <p style="margin-bottom: 25px; color: #555">
+        Securing a home loan is more than just borrowing money; it is a
+        strategic financial move toward building your future. Here is why our
+        home loan solutions stand out:
+      </p>
+
+      <ul class="features-list">
+        <li>
+          <strong>Financial Flexibility & Affordability:</strong>
+          We offer
+          <span class="highlight">extended tenures up to 30 years</span> to
+          ensure affordable EMIs. Benefit from competitive interest rates
+          starting at 8.25% p.a., with exclusive interest concessions for
+          women applicants and a choice between Fixed, Floating, or Hybrid
+          interest regimes.
+        </li>
+
+        <li>
+          <strong>High Value, Low Barrier:</strong>
+          Access substantial funding of up to
+          <span class="highlight">₹5 Crores or more</span> for purchases,
+          construction, or renovations. Preserve your liquidity for capital
+          appreciation and enjoy repayment holidays or "interest-only" periods
+          for under-construction properties.
+        </li>
+
+        <li>
+          <strong>Smart Tax Savings:</strong>
+          Maximize your wealth with deductions under the Old Tax Regime. Claim
+          up to <span class="highlight">₹1.5 Lakh on Principal</span> (Section
+          80C) and up to
+          <span class="highlight">₹2 Lakh on Interest</span> (Section 24(b))
+          annually.
+        </li>
+
+        <li>
+          <strong>Borrower-Centric Freedom:</strong>
+          Enjoy <span class="highlight">Zero Prepayment Penalties</span> on
+          floating-rate loans. Our services include seamless Balance
+          Transfers, Top-Up loans for immediate needs, and versatile
+          structures like Overdraft facilities to save on interest.
+        </li>
+      </ul>
+
+      <div class="comparison-container">
+        <h3 style="margin: 30px 0 15px; font-size: 22px">
+          Comparison at a Glance
+        </h3>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Home Loan</th>
+              <th>Personal Loan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Typical Interest Rate</td>
+              <td>~8.25% onwards</td>
+              <td>~10.50% onwards</td>
+            </tr>
+            <tr>
+              <td>Max Tenure</td>
+              <td>Up to 30 Years</td>
+              <td>Up to 5–7 Years</td>
+            </tr>
+            <tr>
+              <td>Tax Benefits</td>
+              <td>Significant (80C, 24b)</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>Purpose</td>
+              <td>Asset Creation</td>
+              <td>Consumption</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- &=======================  Types of Home Loan ==================================== -->
+  <section class="types-business-loan">
+    <div class="container">
+      <h2>Types of <span>Home Loan</span></h2>
+      <p class="subtitle">
+        Explore the different types of home loans available to suit your
+        housing needs:
+      </p>
+
+      <ul class="loan-types-list">
+        <li>
+          <strong>Home Purchase Loan:</strong>
+          Designed for buying ready-to-move-in, under-construction, or resale
+          residential properties such as apartments, villas, or independent
+          houses.
+        </li>
+
+        <li>
+          <strong>Home Construction Loan:</strong>
+          Ideal for individuals who own a residential plot and wish to
+          construct a house based on approved plans and local authority
+          permissions.
+        </li>
+
+        <li>
+          <strong>Plot Purchase Loan:</strong>
+          Helps finance the purchase of residential land or plots, with the
+          option to build a home within a specified time period as per lender
+          guidelines.
+        </li>
+
+        <li>
+          <strong>Home Renovation Loan:</strong>
+          Suitable for renovating, repairing, or upgrading an existing house,
+          including structural improvements and modern enhancements.
+        </li>
+
+        <li>
+          <strong>Home Extension Loan:</strong>
+          Enables existing homeowners to expand their living space by adding
+          extra rooms, floors, or extensions to accommodate growing family
+          needs.
+        </li>
+
+        <li>
+          <strong>Home Loan Balance Transfer:</strong>
+          Allows borrowers to transfer their existing home loan to another
+          lender for better interest rates, lower EMIs, or improved loan
+          terms.
+        </li>
+
+        <li>
+          <strong>Top-Up Home Loan:</strong>
+          An additional loan over your existing home loan that can be used for
+          personal expenses, home improvement, or other financial
+          requirements.
+        </li>
+
+        <li>
+          <strong>Overdraft / Flexi Home Loan:</strong>
+          Offers flexibility to deposit surplus funds and withdraw when
+          required, helping reduce interest burden while maintaining
+          liquidity.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!--& ================= FACTORS TO CONSIDER – HOME LOAN ================= -->
+  <section class="key-highlights-section" id="home-loan-factors">
+    <div class="kh-container">
+      <h2 class="kh-title">
+        Factors to Consider Before Taking a <span>Home Loan</span>
+      </h2>
+
+      <ul class="kh-list">
+        <li>
+          Compare home loan options from multiple banks and NBFCs to find the
+          <strong>best interest rates, features, and repayment terms</strong>.
+        </li>
+
+        <li>
+          Evaluate the
+          <strong>total cost of the loan</strong>, including interest rate,
+          processing fees, and other charges, to ensure overall affordability.
+        </li>
+
+        <li>
+          Check your
+          <strong>home loan eligibility</strong> in advance using an
+          eligibility calculator to avoid rejection and delays.
+        </li>
+
+        <li>
+          Keep all
+          <strong>required documents</strong> ready, such as KYC, income
+          proof, bank statements, and property papers, for a smoother
+          application process.
+        </li>
+
+        <li>
+          Choose an
+          <strong>EMI amount that fits comfortably within your budget</strong>. Ideally, EMIs should not exceed 40–45%
+          of your monthly income.
+        </li>
+
+        <li>
+          Make a
+          <strong>higher down payment</strong> if possible to reduce your loan
+          amount, EMIs, and total interest burden.
+        </li>
+
+        <li>
+          Select the
+          <strong>right loan tenure</strong>. While longer tenures lower EMIs,
+          shorter tenures help reduce the overall interest cost.
+        </li>
+
+        <li>
+          Maintain a
+          <strong>stable financial discipline</strong> and plan your expenses
+          carefully, as home loan EMIs are long-term commitments.
+        </li>
+
+        <li>
+          Ensure you have a
+          <strong>good credit (CIBIL) score</strong> by paying credit card
+          bills and existing loan EMIs on time to improve approval chances.
+        </li>
+
+        <li>
+          Adding a
+          <strong>co-applicant</strong> with stable income can improve loan
+          eligibility, reduce interest rates, and increase approval chances.
+        </li>
+
+        <li>
+          Understand the
+          <strong>prepayment and foreclosure terms</strong> of the lender to
+          stay prepared for future loan closure or early repayment.
+        </li>
+
+        <li>
+          Carefully
+          <strong>read the loan agreement</strong> and terms & conditions
+          before signing to avoid hidden clauses or surprises later.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- &================= FAQ SECTION ================= -->
+  <!-- ============================== HOME LOAN FAQ SECTION ============================== -->
+
+  <section class="faq-section" id="FAQ">
+    <div class="container">
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">01</span>
+            <h3>Why should I choose your home loan services?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            We offer competitive interest rates, fast approvals, minimal
+            documentation, and personalized guidance at every step. Our
+            customer-first approach ensures a smooth and stress-free home loan
+            experience.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">02</span>
+            <h3>How much home loan can I get approved for?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            You can get a home loan covering up to 90% of the property value,
+            depending on your income, credit score, and repayment capacity.
+            Use our EMI calculator to instantly estimate your eligibility.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">03</span>
+            <h3>How fast can my home loan be approved?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            With our streamlined process and strong lender partnerships,
+            approvals can be completed in as little as 24–48 hours after
+            document verification.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">04</span>
+            <h3>Do I need a perfect credit score to get a home loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            While a higher credit score helps secure better interest rates, we
+            also assist applicants with average scores by matching them with
+            suitable lenders and flexible loan options.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">05</span>
+            <h3>Can I get tax benefits on my home loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes. Home loan borrowers can enjoy attractive tax benefits on
+            principal repayment and interest paid under applicable sections of
+            the Income Tax Act, helping you save more every year.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">06</span>
+            <h3>Is part-payment or foreclosure allowed?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Absolutely. Most floating-rate home loans allow part-payment and
+            foreclosure with zero or minimal charges, helping you reduce
+            interest and close your loan faster.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">07</span>
+            <h3>How do I apply for a home loan with you?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Applying is quick and simple. Fill out our online application,
+            upload basic documents, and our loan experts will guide you
+            through approval, verification, and disbursal — all at no extra
+            cost.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">08</span>
+            <h3>Can self-employed individuals apply for a Home Loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes. Self-employed professionals and business owners can apply for
+            home loans by submitting ITRs, financial statements, and bank
+            statements that show stable income and repayment capacity.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= CTA SECTION ================= -->
+  <section class="cta">
+    <div class="cta-container">
+      <h2>Ready to Get Your Home Loan?</h2>
+      <p>
+        Join thousands of satisfied customers who got instant approval and
+        quick disbursal
+      </p>
+      <a href="#apply" class="cta-button">Apply Now - It's Free!</a>
+    </div>
+  </section>
+
+  <!-- &===================== CONTACT SECTION ===================== -->
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <p class="contact-subtitle">— CONTACT US —</p>
+        <h2 class="contact-title">
+          Don’t Bother Yourself with Loan Queries!
+        </h2>
+        <h3 class="contact-subtitle2">
+          Talk to our experts for any assistance.
+        </h3>
+
+        <p class="contact-desc">
+          SUM8 Services provides reliable loan advisory & financial
+          assistance. Reach out to us anytime for queries related to Personal
+          Loans, Business Loans, or Instant Credit solutions.
+        </p>
+
+        <div class="social-icons">
+          <a><i class="fa-brands fa-facebook-f"></i></a>
+          <a><i class="fa-brands fa-twitter"></i></a>
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-box">
+          <div class="icon-wrapper">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+91 9345678900</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>admin@sum8.in</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">🕒</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 10 AM – 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <!-- TOP ROW -->
+    <div class="footer-row footer-top">
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <p>
+          We are a leading NBFC providing quick and hassle-free personal loans
+          with the best interest rates in the market. Our mission is to make
+          finance accessible to everyone.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Fair Practice Code</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> admin@sum8.in</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+        <p>
+          46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+          Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+          Hosur Road, Bengaluru, Karnataka – 560068
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="footer-row footer-bottom">
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Loans -->
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Cards + Insurance (SAME COLUMN) -->
+      <div class="footer-col">
+        <h3>Cards</h3>
+        <ul>
+          <li><a href="CreditCard.html">Credit Card</a></li>
+          <li><a href="DebitCard.html">Debit Card</a></li>
+        </ul>
+
+        <h3 class="stacked-title">Insurance</h3>
+        <ul>
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ^=================== Js File ============================ -->
+  <script src="./HomeLoan.js"></script>
+  <script src="./nav.js"></script>
+  <script src="./calculator.js"></script>
+</body>
+
+</html>

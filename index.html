@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUM8</title>
+
+  <!--^ Google Font -->
+  <link />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./calculator.css" />
+  <link rel="icon" href="./Images/SUM8 Logo.png" type="image/png" />
+</head>
+
+<body>
+  <!--& ================= TOP BAR ================= -->
+  <div class="top-bar">
+    <div class="company-name">
+      <img src="./Images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+
+      <div class="company-text">
+        <span class="company-title">SUM8 Services</span>
+        <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
+        </svg>
+        <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+      </div>
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        <span>admin@sum8.in</span>
+      </div>
+    </div>
+  </div>
+  <!--& ================= NAVIGATION ================= -->
+  <nav id="mainNav">
+    <div class="menu-toggle" id="mobile-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about-section">About Us</a></li>
+
+      <!-- 🔽 Added Loans dropdown menu -->
+      <li class="dropdown">
+        <a href="#">Loans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </li>
+
+      <!-- Drop down for  Cards-->
+      <li class="dropdown">
+        <a href="#">Cards ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="CreditCard.html">Credit card</a></li>
+          <li><a href="DebitCard.html">Debit card</a></li>
+        </ul>
+      </li>
+      <!-- Drop down for  Insurance-->
+      <li class="dropdown">
+        <a href="#">Insurance ▾</a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href="./InsurancePage/health_insurance.html">Health Insurance</a>
+          </li>
+          <li>
+            <a href="./InsurancePage/LifeInsurance.html">Life Insurance</a>
+          </li>
+          <li>
+            <a href="./InsurancePage/car_insurance.html">Car Insurance</a>
+          </li>
+        </ul>
+      </li>
+
+      <li><a href="#ourservice-section">Services</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="EMICalculator.html">EMI Calculator</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!--& ================= Hero SECTION ================= -->
+
+  <section class="hero-new" id="hero">
+    <div class="hero-slider">
+      <!-- SLIDE 1: General/Trust (Content Left) -->
+      <!-- <div class="hero-slide active content-left" style="background-image: url('./Images/businessman.jpg')"> -->
+      <div class="hero-slide active content-left" style="background-image: url('./Images/LoanPosterBusinessman4.png')">
+        <div class="hero-content">
+          <h1>Your Financial Growth, Our Priority</h1>
+          <p>
+            Experience banking that uplifts your life and business with trust,
+            transparency, and tailored solutions.
+          </p>
+          <a href="#ourservice-section" class="apply-btn">Explore Services</a>
+        </div>
+      </div>
+
+      <!-- Slide 2: Home Loan (Content Left) -->
+      <div class="hero-slide content-left" style="background-image: url('./Images/HomeLoan4.jpg')">
+        <div class="hero-content">
+          <h1>Your Dream Home, Now Within Reach</h1>
+          <p>
+            Stop paying rent and start building an asset. Get home loans at
+            unbeatable rates starting from 8.35% with quick approvals.
+          </p>
+          <a href="HomeLoan.html" class="apply-btn">Get Home Loan</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: Personal/Home Dreams (Content Right) -->
+      <div class="hero-slide content-right" style="background-image: url('./Images/LoanPostergirl.jpg')">
+        <div class="hero-content">
+          <h1>Turn Aspirations Into Reality</h1>
+          <p>
+            From dream homes to personal milestones, we offer instant
+            approvals and flexible EMIs to help you succeed.
+          </p>
+          <a href="#eligibility" class="apply-btn">Check Eligibility</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: Business/SME (Content Left) -->
+      <div class="hero-slide content-left" style="background-image: url('./Images/LoanPosterBL.jpg')">
+        <div class="hero-content">
+          <h1>Fuel Your Business Ambitions</h1>
+          <p>
+            Empower your enterprise with flexible capital. We support your
+            vision with fast, secure business loans.
+          </p>
+          <a href="BusinessLoan.html" class="apply-btn">Get Business Loan</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: Microfinance (Content Right) -->
+      <div class="hero-slide content-left" style="background-image: url('./Images/LoanPosterSL.png')">
+        <div class="hero-content">
+          <h1>Empowering Small Dreams</h1>
+          <p>
+            Microfinance solutions designed for small businesses and women
+            entrepreneurs. minimal documentation, quick access to funds.
+          </p>
+          <a href="SmallLoan.html" class="apply-btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: Credit Cards (Content Left) -->
+      <div class="hero-slide content-right" style="background-image: url('./Images/LoanPosterCC.jpg')">
+        <div class="hero-content">
+          <h1>Experience the Power of Premium Credit</h1>
+          <p>
+            Unlock exclusive rewards, cashback, and lifestyle privileges.
+            Choose from India's best credit cards tailored to you.
+          </p>
+          <a href="CreditCard.html" class="apply-btn">Explore Cards</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 7: Vehicle/Lifestyle (Content Right) -->
+      <div class="hero-slide content-left" style="background-image: url('./Images/LoanPosterVL2.jpeg')">
+        <div class="hero-content">
+          <h1>The Road to Your Dream Car Starts Here</h1>
+          <p>
+            Stop dreaming and start driving. With our fast-track vehicle
+            loans, experience instant approvals, flexible EMIs, and up to 100%
+            on-road funding. Your journey begins now.
+          </p>
+          <a href="VehicleLoan.html" class="apply-btn">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 8: Loan Against Property (Content right) -->
+      <div class="hero-slide content-right" style="background-image: url('./ServiceImages/LAPLoan.jpg')">
+        <div class="hero-content">
+          <h1>Unlock the Hidden Value of Your Property</h1>
+          <p>
+            Leverage your property for high-value loans to fund your business
+            or personal needs. Lower interest rates, longer tenure.
+          </p>
+          <a href="LAPLoan.html" class="apply-btn">Apply for LAP</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 9: Combined Insurance (Content left) -->
+      <div class="hero-slide content-left" style="background-image: url('./Images/family.webp')">
+        <div class="hero-content">
+          <h1>Complete Protection for You & Your Family</h1>
+          <p>
+            Secure your future with our comprehensive insurance plans. Whether
+            it's <strong>Health</strong>, <strong>Car</strong>, or
+            <strong>Life Insurance</strong>, we've got you covered.
+          </p>
+          <a href="#contact" class="apply-btn">Get Insured</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 10: Personal Loan (Content right) -->
+      <div class="hero-slide content-right" style="background-image: url('./Images/LoanPosterPersonalLoan.png')">
+        <div class="hero-content">
+          <h1>Personal Loans for Every Need</h1>
+          <p>
+            Whether it's a medical emergency, wedding, or travel, get instant
+            personal loans with attractive interest rates.
+          </p>
+          <a href="PersonalLoan.html" class="apply-btn">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 11: Digital/Speed (Content right) -->
+      <div class="hero-slide content-right" style="background-image: url('./Images/LoanPosterGirl2.png')">
+        <div class="hero-content">
+          <h1>Banking at the Speed of Life</h1>
+          <p>
+            100% Digital Process. Track applications, manage payments, and get
+            support instantly. No branches, no queues.
+          </p>
+          <a href="#contact" class="apply-btn">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOTS -->
+    <div class="hero-dots"></div>
+  </section>
+
+  <!--& ================= ABOUT SECTION ================= -->
+  <section class="about-section" id="about-section">
+    <div class="about-container">
+      <!-- Left Images -->
+      <div class="about-images">
+        <img src="./Images/1.jpg" alt="About Image" />
+      </div>
+
+      <!-- Right Content -->
+      <div class="about-content">
+        <span class="about-tag">— ABOUT US —</span>
+        <h2 class="about-title">
+          Turning Financial<br />Possibilities into Reality
+        </h2>
+
+        <p class="about-text">
+          At <strong>SUM8 Services</strong>, we simplify access to finance by
+          connecting individuals and businesses with the right loan solutions
+          from India’s leading banks and financial institutions. <br /><br />
+          With deep industry expertise and a customer-first approach, we focus
+          on transparency, faster approvals, and personalized guidance. Our
+          goal is to help you make confident financial decisions—without the
+          complexity of dealing with multiple lenders.
+        </p>
+
+        <div class="about-info">
+          <div class="info-item">
+            <h4>Our Mission</h4>
+            <p>
+              To simplify access to finance by delivering transparent, fast,
+              and reliable loan solutions that truly support our clients’
+              growth.
+            </p>
+          </div>
+
+          <div class="info-item">
+            <h4>Our Vision</h4>
+            <p>
+              To become a trusted financial partner nationwide by empowering
+              smarter decisions through expert guidance and timely support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <!-- Check Circle -->
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M9 12l2 2 4-4" />
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+        <h3>1,500+</h3>
+        <p>Successful Loan Cases</p>
+      </div>
+
+      <div class="stat-card">
+        <!-- Users -->
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <h3>93%</h3>
+        <p>Client Retention Rate</p>
+      </div>
+
+      <div class="stat-card">
+        <!-- Trending Up -->
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <polyline points="3 17 9 11 13 15 21 7" />
+          <polyline points="14 7 21 7 21 14" />
+        </svg>
+        <h3>₹20 Cr+</h3>
+        <p>Revenue Targeted by 2025</p>
+      </div>
+
+      <div class="stat-card">
+        <!-- Briefcase -->
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+        </svg>
+        <h3>15+</h3>
+        <p>Professional Advisors</p>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= Service SECTION ================= -->
+
+  <section class="ourservice-section" id="ourservice-section">
+    <header class="loans-header">
+      <p class="service-tag">— SERVICES —</p>
+      <h2>Our Exclusive Services We Offer For You</h2>
+      <p class="lead">
+        Explore the basic services we offer. We also provide customized
+        solutions.
+      </p>
+    </header>
+
+    <div class="grid">
+      <!--* PERSONAL LOAN -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./ServiceImages/PersonalLoan.jpg" class="loan-img" alt="Personal Loan Image" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Personal Loan</p>
+            <p class="muted small">
+              Unsecured loan for personal needs — fast and flexible
+            </p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Ideal for emergencies, weddings, medical bills, travel, or home
+          repairs. No collateral required; interest rates vary by NBFC.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="PersonalLoan.html">Learn more</a>
+          <div class="pill">No collateral</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('Personal Loan')">
+          Apply Now →
+        </button>
+      </article>
+
+      <!--* BUSINESS LOAN -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./ServiceImages/BusinessLoan.jpg" class="loan-img" alt="Business Loan Image" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Business Loan</p>
+            <p class="muted small">
+              Working capital, expansion & equipment finance
+            </p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Designed for MSMEs with faster approvals than banks. Can be secured
+          or unsecured.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="BusinessLoan.html">Learn more</a>
+          <div class="pill">For MSMEs</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('Business Loan')">
+          Apply Now →
+        </button>
+      </article>
+
+      <!--* MICROFINANCE -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./ServiceImages/MicrofinanceLoan.jpg" class="loan-img" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Microfinance / Small Loans</p>
+            <p class="muted small">Loans for self-employed & small vendors</p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Useful for entrepreneurs, SHGs & micro vendors.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="SmallLoan.html">Learn more</a>
+          <div class="pill">Small ticket</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('Microfinance Loan')">
+          Apply Now →
+        </button>
+      </article>
+
+      <!--* HOME LOAN -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./ServiceImages/HomeLoan.jpg" class="loan-img" alt="Home Loan" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Home Loan</p>
+            <p class="muted small">Buy, construct, renovate your home</p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Faster approval than banks with flexible underwriting.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="HomeLoan.html">Learn more</a>
+          <div class="pill">Long tenure</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('HomeLoan.html')">
+          Apply Now →
+        </button>
+      </article>
+
+      <!--* VEHICLE LOAN -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./Images/man-signing-car-loan-contract.jpg" class="loan-img" alt="Vehicle Loan Image" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Vehicle Loan</p>
+            <p class="muted small">Cars, bikes & commercial vehicles</p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Secured by vehicle — flexible EMI & tenure.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="VehicleLoan.html">Learn more</a>
+          <div class="pill">Secured</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('Vehicle Loan')">
+          Apply Now →
+        </button>
+      </article>
+
+      <!--* LAP -->
+      <article class="card">
+        <div class="img-box">
+          <img src="./ServiceImages/LAPLoan.jpg" class="loan-img" />
+        </div>
+
+        <div class="top">
+          <div>
+            <p class="title">Loan Against Property (LAP)</p>
+            <p class="muted small">Higher loan amounts using property</p>
+          </div>
+        </div>
+
+        <div class="details" data-details>
+          Mortgage residential or commercial property for large requirements.
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="LAPLoan.html">Learn more</a>
+          <div class="pill">High amount</div>
+        </div>
+
+        <button class="apply-btn" onclick="applyNow('LAP')">
+          Apply Now →
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!--& ================= Service SECTION ================= -->
+  <section class="partners-section">
+    <header class="partners-header">
+      <p class="ourpartners-tag">— OUR TRUSTED PARTNERS —</p>
+      <h3>Our partners from across the India</h3>
+    </header>
+
+    <div class="partners-grid">
+      <div class="partner-card">
+        <img src="./Bank Logo/ICICI.svg" alt="ICICI_Bank_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/HDFC.png" alt="HDFC_Bank_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/AXIS.svg" alt="Axis_Bank_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" alt="IDFC_Bank_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/Kotak.svg" alt="Kotak_Bank_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/INDUSINDBK.NS_BIG.png" alt="Indusind_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/Bajaj Finserv.png" alt="Bajaj Finserv_Logo" style="width: 150px; height: 30px; object-fit: cover"/>
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/ABCAPITAL.NS_BIG.png" alt="AdityaBirla_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="POONAWALLA_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/L&T.jpg" alt="LT Finance_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/PPLPHARMA.NS_BIG.svg" alt="Piramal_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriramfinance_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/Incred.svg" alt="Incread_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/logo.png" alt="Tata capital_Logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="utkaesh_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/Finnable-logo-removebg-preview.png" alt="Finnable_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/cholamandalam-finance-seeklogo.png" alt="cholamandalam_logo" />
+      </div>
+
+        <div class="partner-card">
+        <img src="./Bank Logo/fibe.png" alt="cholamandalam_logo" />
+      </div>
+
+      <div class="partner-card">
+        <img src="./Bank Logo/Fullerton.png" alt="Fullerton" />
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= GET LOAN SECTION ================= -->
+  <section class="get-loan" id="get-loan">
+    <div class="getloan-container">
+      <!-- LEFT CONTENT -->
+      <div class="getloan-content">
+        <span class="loan-tag">— APPLY LOAN —</span>
+
+        <h1>
+          Apply for the Right Loan<br />
+          Fast, Secure & Hassle-Free
+        </h1>
+
+        <p>
+          Whether you need a personal loan, home loan, or business loan —
+          apply easily with a simple digital process, quick approval, and
+          transparent terms.
+        </p>
+
+        <div class="getloan-features">
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>100% Digital Application Process</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>Quick Eligibility Check & Approval</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>Minimal Documentation Required</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>Attractive Interest Rates</span>
+          </div>
+
+          <div class="getloan-feature">
+            <span class="tick-circle">✔</span>
+            <span>No Hidden Charges</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="getloan-form">
+        <h3>Apply for a Loan</h3>
+
+        <form>
+          <input type="text" placeholder="Full Name" required />
+          <input type="tel" placeholder="Mobile Number" required />
+          <input type="email" placeholder="Email Address" required />
+
+          <select required>
+            <option value="">Select Loan Type</option>
+            <option>Personal Loan</option>
+            <option>Home Loan</option>
+            <option>Business Loan</option>
+            <option>Loan Against Property</option>
+            <option>Other Loan</option>
+          </select>
+
+          <select required>
+            <option value="">Select Loan Amount</option>
+            <option>₹50,000 – ₹1,00,000</option>
+            <option>₹1,00,000 – ₹5,00,000</option>
+            <option>₹5,00,000 – ₹10,00,000</option>
+            <option>₹10,00,000 – ₹25,00,000</option>
+            <option>₹25,00,000 – ₹50,00,000</option>
+            <option>₹50,00,000 – ₹1 Crore</option>
+          </select>
+
+          <input type="text" placeholder="City" required />
+
+          <button type="submit" class="submit-btn">Check Eligibility</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Bubble -->
+  <div class="chatbot-bubble chatbot-blink">💬</div>
+
+  <!-- &  <======================== Features Section ===============================> -->
+
+  <section class="features" id="features">
+    <div class="features-container">
+      <span class="featured-tag">— WHY CHOOSE US —</span>
+
+      <h2 class="section-title">Why Choose SUM8 Services?</h2>
+
+      <p class="subtext">
+        We make loan applications simple, fast, and transparent—helping you
+        choose the right financial solution with complete confidence.
+      </p>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Fast Processing SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z">
+              </path>
+            </svg>
+          </div>
+          <h3>Quick Loan Processing</h3>
+          <p>
+            Get faster approvals with our streamlined digital process and
+            expert support at every step.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Secure Data SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z">
+              </path>
+            </svg>
+          </div>
+          <h3>Safe & Secure</h3>
+          <p>
+            Your personal and financial data is protected with bank-level
+            security and encrypted systems.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Best Rates SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z">
+              </path>
+            </svg>
+          </div>
+          <h3>Best Loan Offers</h3>
+          <p>
+            We compare multiple lenders to help you get competitive interest
+            rates and flexible repayment options.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Flexible Options SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z">
+              </path>
+            </svg>
+          </div>
+          <h3>Flexible Loan Options</h3>
+          <p>
+            Choose loan amounts, tenures, and repayment plans that fit your
+            financial needs.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Easy Documentation SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z">
+              </path>
+            </svg>
+          </div>
+          <h3>Hassle-Free Documentation</h3>
+          <p>
+            Minimal paperwork and fully online document submission for a
+            smooth experience.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Trusted Partner SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z">
+              </path>
+            </svg>
+          </div>
+          <h3>Trusted Financial Partner</h3>
+          <p>
+            Thousands of customers trust us for transparent guidance and
+            reliable loan solutions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ^=======================   get your Loan ===================================== -->
+
+  <section class="how-it-works">
+    <div class="steps-container">
+      <h2 class="section-title">Get Your Loan in 3 Simple Steps</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Apply Online</h3>
+          <p>
+            Fill the simple application form with basic details. Takes less
+            than 5 minutes to complete.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Get Instant Approval</h3>
+          <p>
+            Our AI system reviews your application and provides instant
+            approval based on eligibility.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Receive Money</h3>
+          <p>
+            Once approved, funds are transferred directly to your bank account
+            within 24 hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <========================  EMI Calculator ===============================> -->
+  <section class="calculator" id="EMI-calculator">
+    <div class="calculator-container">
+      <h2 class="section-title">Calculate Your EMI</h2>
+
+      <div class="calculator-grid">
+        <!-- LEFT -->
+        <div>
+          <!-- Loan Amount -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Loan Amount</span>
+              <div class="inline-input">
+                ₹ <input id="loanAmountInput" value="5,00,000" />
+              </div>
+            </div>
+            <input type="range" id="loanAmount" min="100000" max="10000000" step="1" value="500000" />
+            <div class="min-max">
+              <span>₹1,00,000</span><span>₹1,00,00,000</span>
+            </div>
+          </div>
+
+          <!-- Tenure -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span style="display: flex; align-items: center">
+                Loan Tenure
+                <div class="tenure-toggle">
+                  <span id="toggleYears" class="toggle-option active">Years</span>
+                  <span id="toggleMonths" class="toggle-option">Months</span>
+                </div>
+              </span>
+              <div class="inline-input">
+                <input type="number" id="tenureInput" value="3" />
+                <span id="tenureUnit" style="margin-left: 4px; font-size: 14px; color: #555">yrs</span>
+              </div>
+            </div>
+            <input type="range" id="tenure" min="1" max="10" step="1" value="3" />
+            <div class="min-max">
+              <span id="minTenure">1 year</span><span id="maxTenure">10 years</span>
+            </div>
+          </div>
+
+          <!-- Interest -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Interest Rate</span>
+              <div class="inline-input">
+                <input type="number" step="0.1" id="interestRateInput" value="9.3" />
+                %
+              </div>
+            </div>
+            <input type="range" id="interestRate" min="7" max="30" step="0.1" value="9.3" />
+            <div class="min-max">
+              <span>7% p.a.</span><span>30% p.a.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="emi-visual">
+          <div class="emi-circle">
+            <div class="emi-circle-inner">
+              <p>Monthly EMI</p>
+              <h3>₹ <span id="emiAmount">0</span></h3>
+            </div>
+          </div>
+
+          <div class="emi-summary">
+            <div>
+              <span>Principal</span>
+              <strong>₹ <span id="principalDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Interest</span>
+              <strong>₹ <span id="interestDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Total</span>
+              <strong>₹ <span id="totalDisplay">0</span></strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; font-size: 14px">
+            <span style="color: rgb(20 88 177); font-weight: 600">● Principal</span>
+            &nbsp;&nbsp;
+            <span style="color: #bed600; font-weight: 600">● Interest</span>
+          </div>
+
+          <!-- New Button -->
+          <button id="viewRepaymentScheduleBtn" class="view-schedule-btn">View Repayment Schedule</button>
+        </div>
+      </div>
+
+      <!-- Repayment Schedule Modal -->
+      <div id="repaymentModal" class="repayment-modal">
+        <div class="repayment-modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="repayment-schedule">
+            <h3>Repayment Schedule</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>EMI</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <========================  Eligibility ===============================> -->
+
+  <section class="eligibility" id="eligibility">
+    <div class="eligibility-container">
+      <span class="eligibility-tag">— CHECK ELIGIBILITY —</span>
+      <h2 class="section-title">Loan Eligibility & Documents Required</h2>
+
+      <div class="eligibility-grid">
+        <!-- SALARIED -->
+        <div class="eligibility-card">
+          <h3>For Salaried Individuals</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 21 to 60 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum monthly income:
+              ₹20,000+
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Total work experience: 1–2
+              years
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Current job tenure: Minimum 6
+              months
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 650+ preferred
+            </li>
+          </ul>
+        </div>
+
+        <!-- SELF EMPLOYED -->
+        <div class="eligibility-card">
+          <h3>For Self-Employed</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 25 to 65 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum annual income:
+              ₹3,00,000+
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Business vintage: Minimum 3
+              years
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> ITR for last 2 years required
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Stable business turnover
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 650+ preferred
+            </li>
+          </ul>
+        </div>
+
+        <!-- DOCUMENTS -->
+        <div class="eligibility-card">
+          <h3>Documents Required</h3>
+          <ul>
+            <li>
+              <span class="tick-circle">✔</span> PAN Card & Aadhaar Card
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Passport-size Photograph
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Latest 6 months Bank
+              Statements
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Salary Slips (Salaried)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> ITR (Last 2 years –
+              Self-Employed)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Address Proof (if different
+              from Aadhaar)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Employment / Business Proof
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Additional documents as per
+              lender
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= TESTIMONIALS SECTION ================= -->
+  <section class="testimonials">
+    <div class="testimonials-container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">
+            "Absolutely seamless experience! I got my loan approved within
+            hours and the money was in my account the next day. The interest
+            rates are very competitive."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RP</div>
+            <div class="author-info">
+              <h4>Rajeneesh Pandey</h4>
+              <p>Hyderabad, Telengana</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">
+            "Best personal loan service I've used. The entire process was
+            digital and transparent. No hidden charges, exactly what they
+            promised. Highly recommended!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SD</div>
+            <div class="author-info">
+              <h4>Saurav Dixit</h4>
+              <p>Bangalore, Karnataka</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">
+            "I needed urgent funds for a medical emergency. Their quick
+            approval and disbursal helped me during a critical time. Forever
+            grateful for their service."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AV</div>
+            <div class="author-info">
+              <h4>Avinash Chandra Verma</h4>
+              <p>Delhi NCR</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--& ================= FAQ SECTION ================= -->
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <span class="Faq-tag">— FAQ —</span>
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">01</span>
+            <h3>How quickly will the money be in my account?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            We value your time. In most cases, funds are disbursed within
+            <strong>24 hours</strong> of document verification. Pre-approved
+            offers can be even faster!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">02</span>
+            <h3>Do I need collateral or security to apply?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            For Personal Loans and Microfinance,
+            <strong>no collateral is required</strong>. We offer unsecured
+            loans based on your profile. Business and property loans may
+            require security for higher amounts.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">03</span>
+            <h3>My credit score is low. Can I still apply?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes! While a score of 700+ is ideal, we partner with lenders who
+            look beyond just the score. We evaluate your income stability and
+            potential to repay to find you a suitable offer.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">04</span>
+            <h3>Are there any prepayment charges?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            We compare offers from <strong>15+ top banks and NBFCs</strong> to
+            get you the lowest interest rate and best terms. Plus, our 100%
+            digital process means no branch visits and zero hassle.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">05</span>
+            <h3>Can self-employed individuals apply?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes, self-employed individuals can apply by submitting ITR,
+            business proof, and bank statements.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">06</span>
+            <h3>Can I close my loan early?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes, you can foreclose your loan or make part-payments. Charges
+            vary by lender, but we always negotiate for the most flexible
+            terms for you.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= CTA SECTION ================= -->
+  <section class="cta">
+    <div class="cta-container">
+      <h2>Ready to Get Your Personal Loan?</h2>
+      <p>
+        Join thousands of satisfied customers who got instant approval and
+        quick disbursal
+      </p>
+      <a href="#apply" class="cta-button">Apply Now - It's Free!</a>
+    </div>
+  </section>
+
+  <!-- &===================== CONTACT SECTION ===================== -->
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <p class="contact-subtitle">— CONTACT US —</p>
+        <h2 class="contact-title">
+          Don’t Bother Yourself with Loan Queries!
+        </h2>
+        <h3 class="contact-subtitle2">
+          Talk to our experts for any assistance.
+        </h3>
+
+        <p class="contact-desc">
+          SUM8 Services provides reliable loan advisory & financial
+          assistance. Reach out to us anytime for queries related to Personal
+          Loans, Business Loans, or Instant Credit solutions.
+        </p>
+
+        <div class="social-icons">
+          <a><i class="fa-brands fa-facebook-f"></i></a>
+          <a><i class="fa-brands fa-twitter"></i></a>
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-box">
+          <div class="icon-wrapper">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+91 9345678900</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>admin@sum8.in</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">🕒</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 10 AM – 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <!-- TOP ROW -->
+    <div class="footer-row footer-top">
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <p>
+          We are a leading NBFC providing quick and hassle-free personal loans
+          with the best interest rates in the market. Our mission is to make
+          finance accessible to everyone.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Fair Practice Code</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> admin@sum8.in</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+        <p>
+          46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+          Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+          Hosur Road, Bengaluru, Karnataka – 560068
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="footer-row footer-bottom">
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Loans -->
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Cards + Insurance (SAME COLUMN) -->
+      <div class="footer-col">
+        <h3>Cards</h3>
+        <ul>
+          <li><a href="CreditCard.html">Credit Card</a></li>
+          <li><a href="DebitCard.html">Debit Card</a></li>
+        </ul>
+
+        <h3 class="stacked-title">Insurance</h3>
+        <ul>
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!--^ ================= SCRIPTS ================= -->
+  <script src="./index.js"></script>
+  <script src="./calculator.js"></script>
+</body>
+
+</html>

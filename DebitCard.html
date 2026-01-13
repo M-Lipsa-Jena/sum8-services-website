@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="en" class="h-auto">
+
+<head>
+  <meta charset="UTF-8">
+  <title>SUM8 Services – Debit Cards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="nav.css">
+  <title>Debit Card Information Portal</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+  <head>
+
+    <!--& ================= TOP BAR ================= -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img src="./Images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+      </div>
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+        </div>
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+    <!--& ================= NAVIGATION ================= -->
+    <nav id="mainNav">
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <!-- <li><a href="#about-section">About Us</a></li> -->
+
+        <!-- 🔽 Added Loans dropdown menu -->
+        <li class="dropdown">
+          <a href="#">Loans ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="PersonalLoan.html">Personal Loan</a></li>
+            <li><a href="BusinessLoan.html">Business Loan</a></li>
+            <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+            <li><a href="HomeLoan.html">Home Loan</a></li>
+            <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+            <li><a href="LAPLoan.html">Loan Against Property</a></li>
+          </ul>
+        </li>
+
+        <!-- Drop down for  Cards-->
+        <li class="dropdown">
+          <a href="#">Cards ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="CreditCard.html">Credit Card</a></li>
+            <li><a href="DebitCard.html">Debit Card</a></li>
+          </ul>
+        </li>
+        <!-- Drop down for  Insurance-->
+        <li class="dropdown">
+          <a href="#">Insurance ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+            <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+            <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+          </ul>
+        </li>
+        <li><a href="EMICalculator.html">EMI Calculator</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#dos-donts">Do's & Don'ts</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="#balance-transfer">Balance Transfer</a></li>
+        <li><a href="#frequently-asked-questions">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div id="navSpacer"></div>
+
+    <!--& ================= STICKY SUB NAV ================= -->
+    <!-- <div class="loan-subnav" id="loanSubnav">
+      <ul>
+        <li><a href="#what-is">Overview</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="#dos-donts">Do's & Don'ts</a></li>
+        <li><a href="#balance-transfer">Balance Transfer</a></li>
+      </ul>
+    </div> -->
+
+
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .slide-in-left {
+        animation: slideInLeft 0.8s ease-out forwards;
+      }
+
+      .slide-in-right {
+        animation: slideInRight 0.8s ease-out forwards;
+      }
+
+      .stagger-1 {
+        animation-delay: 0.1s;
+        opacity: 0;
+      }
+
+      .stagger-2 {
+        animation-delay: 0.2s;
+        opacity: 0;
+      }
+
+      .stagger-3 {
+        animation-delay: 0.3s;
+        opacity: 0;
+      }
+
+      .stagger-4 {
+        animation-delay: 0.4s;
+        opacity: 0;
+      }
+
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .smooth-scroll {
+        scroll-behavior: smooth;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #001a4d 0%, #003d7a 100%);
+      }
+
+      .btn-primary {
+        background: #c8e600;
+        color: #001a4d;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: #b3d100;
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(200, 230, 0, 0.3);
+      }
+
+      .nav-link {
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #c8e600;
+      }
+
+      .section-title {
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: #c8e600;
+      }
+
+      .bank-option {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .bank-option:hover {
+        background: #0a2463;
+        transform: translateX(5px);
+      }
+
+      .bank-option.active {
+        background: #0dcc3d;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .section-padding {
+          padding: 3rem 1rem;
+        }
+      }
+
+      /* ============================= */
+      /* STICKY STATE */
+      /* ============================= */
+
+      #mainNav.sticky {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        animation: navSlideDown 0.25s ease-in-out;
+        z-index: 1000;
+      }
+
+
+
+      /* ============================= */
+      /* ANIMATION */
+      /* ============================= */
+
+      @keyframes navSlideDown {
+        from {
+          transform: translateY(-100%);
+        }
+
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      #navSpacer {
+        display: none;
+        /* Spacer handled by padding-top in JS */
+        height: 70px;
+        /* match nav height */
+      }
+
+
+      #mainNav {
+        background: #003474;
+        /* or white */
+        z-index: 1000;
+      }
+
+      /* ===============================
+   General Notes Content Box
+   =============================== */
+
+      .content-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-left: 5px solid #1d4ed8;
+        /* Bank-style accent */
+        border-radius: 12px;
+        padding: 24px 28px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Title */
+      .content-box h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 16px;
+      }
+
+      /* List styling */
+      .content-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      /* List items */
+      .content-box li {
+        position: relative;
+        padding-left: 28px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        color: #374151;
+        line-height: 1.6;
+      }
+
+      /* Custom bullet */
+      .content-box li::before {
+        content: "✔";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        font-size: 0.85rem;
+        color: #22c55e;
+        font-weight: 700;
+      }
+
+      /* Highlight keywords */
+      .content-box li strong {
+        color: #1e3a8a;
+        font-weight: 600;
+      }
+
+      /* Hover effect */
+      .content-box li:hover {
+        transform: translateX(4px);
+        transition: transform 0.2s ease;
+      }
+
+      /* Responsive */
+      @media (max-width: 640px) {
+        .content-box {
+          padding: 20px;
+        }
+
+        .content-box h3 {
+          font-size: 1.1rem;
+        }
+
+        .content-box li {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+
+
+  </head>
+
+  <body class="h-auto">
+    <div class="main-wrapper">
+      <!-- Hero Section -->
+      <main class="credit-hero">
+
+        <!-- LEFT CONTENT (UNCHANGED) -->
+        <div class="credit-content">
+          <h1><strong>Debit Cards</strong></h1>
+
+          <p>
+            Get premium debit cards with secure transactions, easy access to your funds,
+            wide acceptance, and hassle-free everyday payments.
+          </p>
+
+          <ul>
+            <li>✔ Instant access to your bank balance</li>
+            <li>✔ Secure cash withdrawals & payments</li>
+            <li>✔ Widely accepted online & offline</li>
+            <li>✔ No interest or repayment burden</li>
+          </ul>
+          <div class="credit-content2">
+            <button class="apply-btn">APPLY NOW</button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (LAYOUT CHANGED ONLY) -->
+        <div class="credit-visual">
+
+          <!-- TOP IMAGE -->
+          <!-- CARD + GLASS BELOW IMAGE -->
+          <div class="card-area">
+
+            <button class="arrow left">&#10094;</button>
+
+            <div class="glass-frame">
+              <div class="card-track" id="cardTrack">
+
+                <div class="card hdfc">
+                  <span class="bank">HDFC Bank</span>
+                  <div class="number">xxxx xxxx xxxx 4732</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card icici">
+                  <span class="bank">ICICI Bank</span>
+                  <div class="number">xxxx xxxx xxxx 8391</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card axis">
+                  <span class="bank">Axis Bank</span>
+                  <div class="number">xxxx xxxx xxxx 2046</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card kotak">
+                  <span class="bank">Kotak Mahindra Bank</span>
+                  <div class="number">xxxx xxxx xxxx 5819</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card indusind">
+                  <span class="bank">IndusInd Bank</span>
+                  <div class="number">xxxx xxxx xxxx 7624</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card idfc">
+                  <span class="bank">IDFC First Bank</span>
+                  <div class="number">xxxx xxxx xxxx 3906</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card aditya">
+                  <span class="bank">Aditya Birla Capital</span>
+                  <div class="number">xxxx xxxx xxxx 9183</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card bajaj">
+                  <span class="bank">Bajaj Finserv</span>
+                  <div class="number">xxxx xxxx xxxx 4457</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card tata">
+                  <span class="bank">Tata Capital</span>
+                  <div class="number">xxxx xxxx xxxx 6628</div>
+                  <div class="type">Debit card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="arrow right">&#10095;</button>
+
+          </div>
+
+        </div>
+      </main>
+
+      <!-- Logos Slider Section -->
+      <div class="logos-slider">
+        <div class="logos-track">
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+          <!-- Duplicate for infinite scroll -->
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+        </div>
+      </div>
+      <!-- Main Content Sections -->
+      <!-- What is Debit Card Section -->
+      <section id="what-is" class="py-20 bg-white section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-12" style="color: #001a4d;">What is a Debit Card?
+          </h2>
+          <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div class="slide-in-left stagger-1">
+              <p class="text-lg mb-6 text-gray-700 leading-relaxed">A debit card is a payment card that deducts money
+                directly from your bank account to pay for purchases. Unlike Debit Cards, you're using your own funds
+                rather than borrowed money. It's linked to your savings or current account and allows instant access to
+                your money 24/7.</p>
+              <p class="text-lg mb-6 text-gray-700 leading-relaxed">Debit cards have become essential financial tools in
+                modern banking, offering convenience, security, and control over your spending. They eliminate the need
+                to carry cash while providing the flexibility to make purchases online, in-store, or withdraw cash from
+                ATMs worldwide.</p>
+              <p class="text-lg text-gray-700 leading-relaxed">In India, debit cards are issued by banks and financial
+                institutions in partnership with major payment networks such as Visa, Mastercard, and RuPay. With over
+                950 million debit cards in circulation as of 2024, they represent the most widely used electronic
+                payment method in the country. The cards feature advanced security technologies including EMV chips,
+                magnetic strips, and increasingly, contactless NFC capabilities for tap-and-pay transactions.</p>
+            </div>
+            <div class="slide-in-right stagger-2">
+              <div class="bg-blue-50 p-8 rounded-2xl shadow-lg mb-6">
+                <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Key Features</h3>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Direct access to your bank
+                      account balance</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>EMV chip and PIN security
+                      protection</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Global acceptance at millions
+                      of merchants</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Contactless payment technology
+                      enabled</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Real-time transaction
+                      notifications</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Integration with UPI and
+                      digital wallets</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Fraud protection and zero
+                      liability coverage</span></li>
+                  <li class="flex items-start"><span class="text-2xl mr-3">✓</span> <span>Merchant and online payment
+                      acceptance</span></li>
+                </ul>
+              </div>
+            </div>
+          </div><!-- Additional detailed information -->
+          <div class="grid md:grid-cols-3 gap-8 mt-12 fade-in-up stagger-3">
+            <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow">
+              <h4 class="text-xl font-bold mb-3" style="color: #001a4d;">How It Works</h4>
+              <p class="text-gray-700 text-sm leading-relaxed">When you make a purchase, the merchant's payment terminal
+                communicates with your bank through the payment network. Your bank verifies available funds and
+                authorizes the transaction, deducting the amount from your account in real-time or within 24-48 hours
+                for certain transactions.</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow">
+              <h4 class="text-xl font-bold mb-3" style="color: #001a4d;">Card Anatomy</h4>
+              <p class="text-gray-700 text-sm leading-relaxed">Each debit card contains a 16-digit card number, expiry
+                date, CVV code, cardholder name, bank logo, and payment network emblem. The embedded EMV chip stores
+                encrypted data, while the magnetic stripe provides backward compatibility with older systems.</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow">
+              <h4 class="text-xl font-bold mb-3" style="color: #001a4d;">Transaction Processing</h4>
+              <p class="text-gray-700 text-sm leading-relaxed">Transactions are processed through sophisticated
+                authorization networks that verify card validity, check available balance, apply fraud detection
+                algorithms, and settle funds between banks—all within seconds to ensure seamless payment experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section id="benefits" class="py-20 section-padding" style="background: #0a2463;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-16" style="color: #ffffff;"><strong>Benefits of
+              Debit Cards</strong></h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-1">
+              <div class="text-5xl mb-4">
+                🔒
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Enhanced Security</h3>
+              <p class="text-gray-700 mb-4">Protected by PIN, CVV, and two-factor authentication. Zero liability on
+                unauthorized transactions when reported promptly.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• EMV chip encryption technology</li>
+                <li>• 3D Secure authentication for online purchases</li>
+                <li>• Instant transaction alerts via SMS/app</li>
+                <li>• Ability to lock/unlock card instantly</li>
+                <li>• Fraud monitoring and detection systems</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-2">
+              <div class="text-5xl mb-4">
+                💰
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Budget Control</h3>
+              <p class="text-gray-700 mb-4">Spend only what you have. No risk of debt accumulation or interest charges,
+                helping maintain financial discipline.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• No interest charges or late fees</li>
+                <li>• Set daily spending limits</li>
+                <li>• Real-time balance tracking</li>
+                <li>• Automated expense categorization</li>
+                <li>• No credit score impact on usage</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-3">
+              <div class="text-5xl mb-4">
+                🌍
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Global Acceptance</h3>
+              <p class="text-gray-700 mb-4">Use worldwide at ATMs and POS terminals. Accepted by Visa, Mastercard, and
+                RuPay networks globally.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Accepted at 70+ million merchants worldwide</li>
+                <li>• Access to 3+ million ATMs globally</li>
+                <li>• Multi-currency transactions supported</li>
+                <li>• Emergency card replacement abroad</li>
+                <li>• Travel assistance services available</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-4">
+              <div class="text-5xl mb-4">
+                🎁
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Rewards &amp; Cashback</h3>
+              <p class="text-gray-700 mb-4">Earn reward points, cashback on purchases, and exclusive discounts on
+                shopping, dining, and travel.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• 0.25% - 1% cashback on transactions</li>
+                <li>• Reward points on every purchase</li>
+                <li>• Exclusive merchant discounts</li>
+                <li>• Fuel surcharge waivers</li>
+                <li>• Movie and dining offers</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-1">
+              <div class="text-5xl mb-4">
+                ⚡
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Instant Transactions</h3>
+              <p class="text-gray-700 mb-4">Real-time payment processing with immediate SMS and app notifications for
+                every transaction made.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Immediate fund deduction and confirmation</li>
+                <li>• Contactless tap-and-pay in seconds</li>
+                <li>• Quick bill payments and recharges</li>
+                <li>• Instant money transfers via ATM/POS</li>
+                <li>• Real-time transaction history</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-2">
+              <div class="text-5xl mb-4">
+                📱
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Digital Integration</h3>
+              <p class="text-gray-700 mb-4">Link with UPI, mobile wallets, and online payment platforms for seamless
+                digital transactions.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• UPI integration for instant transfers</li>
+                <li>• Link with Google Pay, PhonePe, Paytm</li>
+                <li>• E-commerce platform compatibility</li>
+                <li>• Auto-pay and standing instructions</li>
+                <li>• Digital wallet top-ups</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-3">
+              <div class="text-5xl mb-4">
+                🏥
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Insurance Coverage</h3>
+              <p class="text-gray-700 mb-4">Premium cards offer comprehensive insurance protection for travel,
+                purchases, and personal accidents.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Personal accident insurance up to ₹10 lakhs</li>
+                <li>• Lost card liability coverage</li>
+                <li>• Purchase protection insurance</li>
+                <li>• Travel insurance for international trips</li>
+                <li>• Air accident insurance coverage</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-4">
+              <div class="text-5xl mb-4">
+                🎯
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Easy Management</h3>
+              <p class="text-gray-700 mb-4">Manage your card settings, limits, and preferences through mobile banking
+                apps with complete control.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Set transaction and ATM withdrawal limits</li>
+                <li>• Enable/disable international usage</li>
+                <li>• Generate virtual cards for online shopping</li>
+                <li>• View and download statements</li>
+                <li>• Track expenses with analytics</li>
+              </ul>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-in-up stagger-1">
+              <div class="text-5xl mb-4">
+                🚫
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">No Credit Check</h3>
+              <p class="text-gray-700 mb-4">Unlike Debit Cards, debit cards don't require credit history verification or
+                credit score checks for approval.</p>
+              <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Instant approval with bank account</li>
+                <li>• No CIBIL score requirement</li>
+                <li>• Available for students and first-time users</li>
+                <li>• No income proof needed for basic cards</li>
+                <li>• Suitable for all age groups (18+)</li>
+              </ul>
+            </div>
+          </div><!-- Additional Benefits Overview -->
+          <div class="mt-16 bg-white p-10 rounded-2xl shadow-lg fade-in-up">
+            <h3 class="text-2xl font-bold mb-6 text-center" style="color: #001a4d;">Why Choose a Debit Card Over Cash?
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-bold mb-4 text-lg" style="color: #001a4d;">Convenience Benefits:</h4>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>No need to carry large amounts of cash
+                      or worry about exact change</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Easier record-keeping with digital
+                      transaction history and monthly statements</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Access to emergency funds 24/7 through
+                      ATMs worldwide</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Simplified online shopping without COD
+                      hassles or payment delays</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Automatic documentation for tax
+                      purposes and expense claims</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-bold mb-4 text-lg" style="color: #001a4d;">Financial Benefits:</h4>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Better exchange rates for international
+                      transactions compared to cash conversion</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Eligibility for cash-back and rewards
+                      programs unavailable with cash</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Free ATM withdrawals at own bank ATMs
+                      (limited free at other banks)</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>No risk of receiving counterfeit
+                      currency in transactions</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span>Builds banking relationship for future
+                      financial products</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Types Section -->
+      <section id="types" class="py-20 bg-white section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-16" style="color: #001a4d;">Types of Debit Cards
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-1">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Classic/Regular</h3>
+              <p class="text-gray-700 mb-4">Basic debit card with standard features, minimal or no annual fees, suitable
+                for everyday transactions and ATM withdrawals.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> First-time users, students
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-2">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Gold/Silver</h3>
+              <p class="text-gray-700 mb-4">Enhanced features with travel insurance, purchase protection, higher
+                transaction limits, and better reward rates.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> Regular spenders, travelers
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-3">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Platinum/Premium</h3>
+              <p class="text-gray-700 mb-4">Premium benefits including airport lounge access, concierge services,
+                comprehensive insurance, and luxury rewards.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> High-net-worth individuals
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-4">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Contactless</h3>
+              <p class="text-gray-700 mb-4">NFC-enabled cards for tap-and-pay transactions, faster checkout, and
+                enhanced convenience for small-value purchases.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> Quick transactions, tech-savvy users
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-1">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Virtual Debit Card</h3>
+              <p class="text-gray-700 mb-4">Digital-only card for online transactions, instantly issued, with
+                customizable limits and enhanced security for e-commerce.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> Online shoppers
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-2">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">Prepaid Debit Card</h3>
+              <p class="text-gray-700 mb-4">Load money in advance, not linked to bank account, perfect for budgeting,
+                gifting, and controlled spending.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> Gift cards, travel money
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-3">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">International Debit Card</h3>
+              <p class="text-gray-700 mb-4">Multi-currency support, works globally, low forex markup, ideal for frequent
+                international travelers and NRIs.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> International travelers
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg fade-in-up stagger-4">
+              <h3 class="text-xl font-bold mb-3" style="color: #001a4d;">RuPay Debit Card</h3>
+              <p class="text-gray-700 mb-4">India's indigenous payment network, lower merchant fees, accepted
+                nationwide, linked with government welfare schemes.</p>
+              <div class="text-sm text-gray-600"><strong>Best for:</strong> Domestic transactions
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Eligibility Section -->
+      <section id="eligibility" class="py-20 section-padding" style="background: #0a2463;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-16" style="color: #ffffff;"><strong>Eligibility
+              Criteria</strong></h2>
+          <div class="max-w-4xl mx-auto">
+            <div class="bg-white p-10 rounded-2xl shadow-lg fade-in-up mb-12">
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
+                    style="background: #001a4d;">
+                    1
+                  </div>
+                  <div class="ml-6">
+                    <h3 class="text-xl font-bold mb-2" style="color: #001a4d;">Age Requirement</h3>
+                    <p class="text-gray-700 mb-3">Must be 18 years or above for primary cardholders. Minors (10-18
+                      years) can get a supplementary card under parental guardianship with restricted limits.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-sm">
+                      <p class="font-semibold mb-2">Age Categories:</p>
+                      <ul class="space-y-1 text-gray-700">
+                        <li>• <strong>10-18 years:</strong> Add-on card with parental consent, limited daily
+                          transactions (₹5,000-10,000)</li>
+                        <li>• <strong>18-60 years:</strong> Full access to all card types with standard features</li>
+                        <li>• <strong>60+ years:</strong> Senior citizen cards with enhanced benefits and lower fees
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
+                    style="background: #001a4d;">
+                    2
+                  </div>
+                  <div class="ml-6">
+                    <h3 class="text-xl font-bold mb-2" style="color: #001a4d;">Bank Account</h3>
+                    <p class="text-gray-700 mb-3">Active savings or current account with the issuing bank. Minimum
+                      balance requirements vary by bank and account type.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-sm">
+                      <p class="font-semibold mb-2">Account Types &amp; Requirements:</p>
+                      <ul class="space-y-1 text-gray-700">
+                        <li>• <strong>Basic Savings:</strong> No minimum balance, basic debit card free</li>
+                        <li>• <strong>Regular Savings:</strong> ₹5,000-25,000 MAB, Classic/Silver cards</li>
+                        <li>• <strong>Premium Savings:</strong> ₹50,000-1,00,000 MAB, Gold/Platinum cards</li>
+                        <li>• <strong>Salary Account:</strong> Zero balance, company partnership required</li>
+                        <li>• <strong>Current Account:</strong> Business banking, higher transaction limits</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
+                    style="background: #001a4d;">
+                    3
+                  </div>
+                  <div class="ml-6">
+                    <h3 class="text-xl font-bold mb-2" style="color: #001a4d;">Identity Verification</h3>
+                    <p class="text-gray-700 mb-3">Valid government-issued ID proof (Aadhaar, PAN, Passport, Voter ID).
+                      Address proof may be required for premium cards.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-sm">
+                      <p class="font-semibold mb-2">Accepted Documents:</p>
+                      <ul class="space-y-1 text-gray-700">
+                        <li>• <strong>Primary ID:</strong> Aadhaar Card (mandatory for KYC), PAN Card (compulsory for
+                          all accounts)</li>
+                        <li>• <strong>Secondary ID:</strong> Passport, Voter ID, Driving License</li>
+                        <li>• <strong>Address Proof:</strong> Utility bills (not older than 3 months), rent agreement,
+                          property documents</li>
+                        <li>• <strong>Recent Photographs:</strong> Passport size (2-3 copies) with white background</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
+                    style="background: #001a4d;">
+                    4
+                  </div>
+                  <div class="ml-6">
+                    <h3 class="text-xl font-bold mb-2" style="color: #001a4d;">Residency Status</h3>
+                    <p class="text-gray-700 mb-3">Indian resident or NRI (Non-Resident Indian). NRIs need NRE/NRO
+                      account. Some banks offer special NRI debit cards.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-sm">
+                      <p class="font-semibold mb-2">Residency Categories:</p>
+                      <ul class="space-y-1 text-gray-700">
+                        <li>• <strong>Resident Indians:</strong> Standard eligibility, all card types available</li>
+                        <li>• <strong>NRI:</strong> NRE/NRO account required, international debit cards preferred</li>
+                        <li>• <strong>PIO/OCI:</strong> Similar to NRI requirements with additional documentation</li>
+                        <li>• <strong>Foreign Nationals:</strong> Limited availability, work visa/residence permit
+                          required</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
+                    style="background: #001a4d;">
+                    5
+                  </div>
+                  <div class="ml-6">
+                    <h3 class="text-xl font-bold mb-2" style="color: #001a4d;">Additional for Premium Cards</h3>
+                    <p class="text-gray-700 mb-3">Higher account balance (₹50,000 - ₹1,00,000+), income proof,
+                      employment verification, and good banking relationship history.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-sm">
+                      <p class="font-semibold mb-2">Premium Card Requirements:</p>
+                      <ul class="space-y-1 text-gray-700">
+                        <li>• <strong>Income Criteria:</strong> Annual income ₹3-10 lakhs+ depending on card tier</li>
+                        <li>• <strong>Account Balance:</strong> Quarterly Average Balance (QAB) of ₹50,000-2,00,000</li>
+                        <li>• <strong>Employment Status:</strong> Salaried (employment letter) or self-employed
+                          (ITR/business proof)</li>
+                        <li>• <strong>Banking History:</strong> 6-12 months relationship with regular transactions</li>
+                        <li>• <strong>Credit Profile:</strong> Good banking conduct, no loan defaults or bounced cheques
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- Additional Eligibility Information -->
+            <div class="grid md:grid-cols-2 gap-8 fade-in-up">
+              <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold mb-4" style="color: #001a4d;">🎓 Student Debit Cards</h3>
+                <p class="text-gray-700 mb-4">Special cards designed for students with simplified eligibility:</p>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li>• Age: 18-25 years with valid student ID</li>
+                  <li>• No income proof required</li>
+                  <li>• Zero or minimal account balance</li>
+                  <li>• Lower daily transaction limits</li>
+                  <li>• Educational institution verification</li>
+                  <li>• Special discounts on books, courses, travel</li>
+                  <li>• Parental consent for under-21 in some banks</li>
+                </ul>
+              </div>
+              <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold mb-4" style="color: #001a4d;">👴 Senior Citizen Cards</h3>
+                <p class="text-gray-700 mb-4">Enhanced benefits for senior citizens aged 60+:</p>
+                <ul class="space-y-2 text-sm text-gray-700">
+                  <li>• Waived or reduced annual fees</li>
+                  <li>• Higher interest rates on savings</li>
+                  <li>• Free unlimited ATM transactions</li>
+                  <li>• Enhanced insurance coverage</li>
+                  <li>• Priority customer service</li>
+                  <li>• Medical emergency assistance</li>
+                  <li>• Special health check-up packages</li>
+                </ul>
+              </div>
+            </div><!-- Eligibility Quick Check -->
+            <div class="mt-8 bg-gradient-to-r from-blue-50 to-green-50 p-8 rounded-2xl shadow-lg fade-in-up">
+              <h3 class="text-2xl font-bold mb-6 text-center" style="color: #001a4d;">Quick Eligibility Checker</h3>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-bold mb-3" style="color: #001a4d;">You're Eligible If:</h4>
+                  <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start"><span class="mr-2">✅</span> <span>18+ years old with valid ID
+                        proof</span></li>
+                    <li class="flex items-start"><span class="mr-2">✅</span> <span>Have or opening a bank account</span>
+                    </li>
+                    <li class="flex items-start"><span class="mr-2">✅</span> <span>Can maintain minimum balance (if
+                        required)</span></li>
+                    <li class="flex items-start"><span class="mr-2">✅</span> <span>Possess Aadhaar and PAN Card</span>
+                    </li>
+                    <li class="flex items-start"><span class="mr-2">✅</span> <span>Indian resident or NRI with proper
+                        accounts</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-3" style="color: #001a4d;">Application May Be Rejected If:</h4>
+                  <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start"><span class="mr-2">❌</span> <span>Below 18 years (unless add-on
+                        card)</span></li>
+                    <li class="flex items-start"><span class="mr-2">❌</span> <span>Incomplete or invalid
+                        documentation</span></li>
+                    <li class="flex items-start"><span class="mr-2">❌</span> <span>Poor banking history with frequent
+                        overdrafts</span></li>
+                    <li class="flex items-start"><span class="mr-2">❌</span> <span>Blacklisted by bank or RBI</span>
+                    </li>
+                    <li class="flex items-start"><span class="mr-2">❌</span> <span>Cannot meet minimum balance
+                        requirements</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents Required Section -->
+      <section id="documents" class="py-20 bg-white section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Title -->
+          <h2 class="text-4xl font-bold text-center mb-4 text-[#001a4d]">
+            Documents Required
+          </h2>
+          <p class="text-center text-gray-500 mb-14">
+            Select your preferred bank to view document requirements
+          </p>
+          <div class="debit-card-grid"><!-- Axis Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#97144D" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#7A0E3D" /> <text x="20" y="100" fill="#FFD700"
+                    font-size="20" font-weight="bold">
+                    AXIS BANK
+                  </text> <text x="20" y="125" fill="white" font-size="12">
+                    DEBIT CARD
+                  </text>
+                  <circle cx="270" cy="160" r="15" fill="#EB001B" opacity="0.8" />
+                  <circle cx="290" cy="160" r="15" fill="#F79E1B" opacity="0.8" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Axis Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Duly filled application form with photograph</li>
+                    <li>✓ PAN Card (mandatory)</li>
+                    <li>✓ Aadhaar Card for identity &amp; address proof</li>
+                    <li>✓ Passport size photographs (2 copies)</li>
+                    <li>✓ Initial deposit: ₹5,000-₹10,000</li>
+                    <li>✓ Existing account holders: Account number</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Bajaj Finserv -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#003D7A" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#002A54" /> <text x="20" y="100" fill="white"
+                    font-size="18" font-weight="bold">
+                    BAJAJ FINSERV
+                  </text> <text x="20" y="125" fill="#4DD4FF" font-size="12">
+                    RBL BANK DEBIT
+                  </text>
+                  <rect x="250" y="145" width="50" height="35" fill="#FFD700" rx="4" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Bajaj Finserv (RBL Partnership)</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Completed account opening form</li>
+                    <li>✓ PAN Card copy</li>
+                    <li>✓ Aadhaar Card (both sides)</li>
+                    <li>✓ Recent passport size photograph</li>
+                    <li>✓ Address proof (utility bill/rental agreement)</li>
+                    <li>✓ Initial funding: ₹5,000 minimum</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Finnable -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <defs>
+                    <lineargradient id="finnableGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#6B46C1;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#9333EA;stop-opacity:1" />
+                    </lineargradient>
+                  </defs>
+                  <rect width="320" height="200" fill="url(#finnableGrad)" rx="12" /> <text x="20" y="100" fill="white"
+                    font-size="20" font-weight="bold">
+                    Finnable
+                  </text> <text x="20" y="125" fill="#E0E7FF" font-size="12">
+                    PREPAID CARD
+                  </text>
+                  <circle cx="280" cy="160" r="20" fill="white" opacity="0.2" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Finnable</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Digital KYC via mobile app</li>
+                    <li>✓ PAN Card</li>
+                    <li>✓ Aadhaar Card with OTP verification</li>
+                    <li>✓ Live selfie for verification</li>
+                    <li>✓ Mobile number linked to Aadhaar</li>
+                    <li>✓ Email ID for activation</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- HDFC Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#004C8F" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#003366" /> <text x="20" y="100" fill="#ED1C24"
+                    font-size="22" font-weight="bold">
+                    HDFC
+                  </text> <text x="20" y="125" fill="white" font-size="11">
+                    DEBIT CARD
+                  </text> <text x="20" y="175" fill="white" font-size="14" font-family="monospace">
+                    •••• •••• •••• 1234
+                  </text>
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>HDFC Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Account opening form with signature</li>
+                    <li>✓ PAN Card (compulsory)</li>
+                    <li>✓ Aadhaar Card for e-KYC</li>
+                    <li>✓ Two passport size photographs</li>
+                    <li>✓ Address proof (recent utility bill)</li>
+                    <li>✓ Minimum balance: ₹10,000 (Regular)</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- HSBC Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#DB0011" rx="12" />
+                  <rect width="100" height="100" x="20" y="50" fill="white" />
+                  <rect width="90" height="10" x="25" y="55" fill="#DB0011" />
+                  <rect width="90" height="10" x="25" y="75" fill="#DB0011" />
+                  <rect width="90" height="10" x="25" y="95" fill="#DB0011" />
+                  <rect width="90" height="10" x="25" y="115" fill="#DB0011" />
+                  <rect width="90" height="10" x="25" y="135" fill="#DB0011" /> <text x="140" y="110" fill="white"
+                    font-size="24" font-weight="bold">
+                    HSBC
+                  </text>
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>HSBC Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Account opening form (branch/online)</li>
+                    <li>✓ PAN Card copy</li>
+                    <li>✓ Aadhaar/Passport for identity</li>
+                    <li>✓ Address proof (not older than 3 months)</li>
+                    <li>✓ Two recent photographs</li>
+                    <li>✓ Minimum balance: ₹25,000-₹100,000</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- ICICI Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#F15B29" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#D4491F" /> <text x="20" y="100" fill="white"
+                    font-size="22" font-weight="bold">
+                    ICICI BANK
+                  </text> <text x="20" y="125" fill="white" font-size="11">
+                    DEBIT CARD
+                  </text>
+                  <circle cx="270" cy="160" r="15" fill="#EB001B" />
+                  <circle cx="290" cy="160" r="15" fill="#F79E1B" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>ICICI Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Savings account application form</li>
+                    <li>✓ PAN Card (mandatory for all)</li>
+                    <li>✓ Aadhaar for instant e-KYC</li>
+                    <li>✓ Recent color photograph</li>
+                    <li>✓ Address proof document</li>
+                    <li>✓ Initial deposit: ₹5,000-₹10,000</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- IDFC First Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#A72D5E" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#8B2449" /> <text x="20" y="95" fill="white" font-size="18"
+                    font-weight="bold">
+                    IDFC
+                  </text> <text x="20" y="115" fill="#FFD700" font-size="16" font-weight="bold">
+                    FIRST BANK
+                  </text>
+                  <rect x="250" y="145" width="50" height="35" fill="#FFD700" rx="4" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>IDFC First Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Account opening form with photo</li>
+                    <li>✓ PAN Card</li>
+                    <li>✓ Aadhaar Card (e-KYC enabled)</li>
+                    <li>✓ Passport size photograph (2 copies)</li>
+                    <li>✓ Address proof (if different from Aadhaar)</li>
+                    <li>✓ Zero balance account available</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- InCred -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <defs>
+                    <lineargradient id="incredGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#1E40AF;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+                    </lineargradient>
+                  </defs>
+                  <rect width="320" height="200" fill="url(#incredGrad)" rx="12" /> <text x="20" y="100" fill="white"
+                    font-size="24" font-weight="bold">
+                    InCred
+                  </text> <text x="20" y="125" fill="#DBEAFE" font-size="12">
+                    DIGITAL CARD
+                  </text>
+                  <circle cx="280" cy="50" r="30" fill="white" opacity="0.1" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>InCred</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Online application via app/website</li>
+                    <li>✓ PAN Card</li>
+                    <li>✓ Aadhaar Card with OTP</li>
+                    <li>✓ Selfie verification</li>
+                    <li>✓ Bank statement (3 months) for limit</li>
+                    <li>✓ Digital KYC process (fully online)</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- IndusInd Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#005EB8" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#004A94" /> <text x="20" y="100" fill="white"
+                    font-size="20" font-weight="bold">
+                    IndusInd Bank
+                  </text> <text x="20" y="125" fill="#90CAF9" font-size="12">
+                    DEBIT CARD
+                  </text>
+                  <circle cx="270" cy="160" r="15" fill="#4CAF50" />
+                  <circle cx="290" cy="160" r="15" fill="#8BC34A" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>IndusInd Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Duly filled account opening form</li>
+                    <li>✓ PAN Card photocopy</li>
+                    <li>✓ Aadhaar Card (both sides)</li>
+                    <li>✓ Two passport photographs</li>
+                    <li>✓ Proof of address</li>
+                    <li>✓ Minimum balance: ₹10,000</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Kotak Mahindra Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#ED1C24" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#C1171D" /> <text x="20" y="95" fill="white" font-size="22"
+                    font-weight="bold">
+                    KOTAK
+                  </text> <text x="20" y="120" fill="white" font-size="14">
+                    MAHINDRA BANK
+                  </text>
+                  <rect x="250" y="145" width="50" height="35" fill="#FFD700" rx="4" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Kotak Mahindra Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Account opening form with specimen signature</li>
+                    <li>✓ PAN Card (mandatory)</li>
+                    <li>✓ Aadhaar Card for instant account</li>
+                    <li>✓ Passport size photos (2)</li>
+                    <li>✓ Address proof (recent)</li>
+                    <li>✓ Initial deposit: ₹5,000-₹25,000</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Poonawalla Fincorp -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <defs>
+                    <lineargradient id="poonawallaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:1" />
+                    </lineargradient>
+                  </defs>
+                  <rect width="320" height="200" fill="url(#poonawallaGrad)" rx="12" /> <text x="20" y="100"
+                    fill="white" font-size="18" font-weight="bold">
+                    POONAWALLA
+                  </text> <text x="20" y="120" fill="white" font-size="16">
+                    FINCORP
+                  </text>
+                  <circle cx="280" cy="160" r="20" fill="white" opacity="0.3" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Poonawalla Fincorp</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Application form (online/offline)</li>
+                    <li>✓ PAN Card copy</li>
+                    <li>✓ Aadhaar Card for identity</li>
+                    <li>✓ Recent photograph</li>
+                    <li>✓ Bank statement (last 3 months)</li>
+                    <li>✓ Address verification document</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Shriram Finance -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#FF6B00" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#E65C00" /> <text x="20" y="95" fill="white" font-size="20"
+                    font-weight="bold">
+                    SHRIRAM
+                  </text> <text x="20" y="118" fill="white" font-size="16">
+                    FINANCE
+                  </text>
+                  <circle cx="280" cy="160" r="18" fill="#FFD700" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Shriram Finance</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ KYC application form</li>
+                    <li>✓ PAN Card</li>
+                    <li>✓ Aadhaar Card (original for verification)</li>
+                    <li>✓ Recent passport photo (2 copies)</li>
+                    <li>✓ Proof of residence</li>
+                    <li>✓ Bank account details</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Tata Capital -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#1C4BA0" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#153A7F" /> <text x="20" y="100" fill="#FFD700"
+                    font-size="24" font-weight="bold">
+                    TATA
+                  </text> <text x="20" y="125" fill="white" font-size="14">
+                    CAPITAL
+                  </text>
+                  <rect x="250" y="145" width="50" height="35" fill="#FFD700" rx="4" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Tata Capital</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Application form with photo</li>
+                    <li>✓ PAN Card (mandatory)</li>
+                    <li>✓ Aadhaar Card for e-KYC</li>
+                    <li>✓ Passport size photograph</li>
+                    <li>✓ Bank statement (6 months)</li>
+                    <li>✓ Income proof documents</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Tata Capital SAP -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#006699" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#004D73" /> <text x="20" y="95" fill="#FFD700"
+                    font-size="22" font-weight="bold">
+                    TATA
+                  </text> <text x="20" y="115" fill="white" font-size="13">
+                    CAPITAL SAP
+                  </text> <text x="20" y="135" fill="#90CAF9" font-size="10">
+                    NBFC PROGRAMS
+                  </text>
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Tata Capital (SAP/NBFC)</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Special program application form</li>
+                    <li>✓ PAN Card copy</li>
+                    <li>✓ Aadhaar Card with verification</li>
+                    <li>✓ Recent photograph (colored)</li>
+                    <li>✓ Income documents (salary/ITR)</li>
+                    <li>✓ Employer verification letter</li>
+                  </ul>
+                </div>
+              </div>
+            </div><!-- Utkarsh Small Finance Bank -->
+            <div class="debit-card-item">
+              <div class="card-visual">
+                <svg viewbox="0 0 320 200" class="bank-card">
+                  <rect width="320" height="200" fill="#00A859" rx="12" />
+                  <rect width="320" height="50" y="30" fill="#008E4A" /> <text x="20" y="95" fill="white" font-size="18"
+                    font-weight="bold">
+                    UTKARSH
+                  </text> <text x="20" y="115" fill="white" font-size="12">
+                    SMALL FINANCE BANK
+                  </text>
+                  <circle cx="280" cy="160" r="18" fill="#FFD700" />
+                </svg>
+              </div>
+              <div class="card-details">
+                <h3>Utkarsh Small Finance Bank</h3>
+                <div class="doc-list">
+                  <h4>Required Documents:</h4>
+                  <ul>
+                    <li>✓ Account opening form</li>
+                    <li>✓ PAN Card photocopy</li>
+                    <li>✓ Aadhaar Card (for e-KYC)</li>
+                    <li>✓ Two recent photographs</li>
+                    <li>✓ Address proof document</li>
+                    <li>✓ Minimum deposit: ₹1,000-₹5,000</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="content-box mt-4">
+            <h3>General Notes for All Banks</h3>
+            <ul>
+              <li><strong>Video KYC:</strong> Most banks now offer Video KYC as an alternative to physical documentation
+              </li>
+              <li><strong>Digital Accounts:</strong> Many institutions provide instant digital account opening with
+                immediate debit card issuance</li>
+              <li><strong>Processing Time:</strong> Physical cards typically arrive within 7-14 working days</li>
+              <li><strong>Document Validity:</strong> All documents should be valid and not expired at the time of
+                application</li>
+              <li><strong>Signature:</strong> Ensure your signature is consistent across all documents</li>
+              <li><strong>Mobile &amp; Email:</strong> Active mobile number and email ID are mandatory for all
+                applications</li>
+            </ul>
+          </div>
+      </section>
+
+
+
+      <!-- Do's and Don'ts Section -->
+      <section id="dos-donts" class="py-20 section-padding" style="background: #0a2463;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-16" style="color: #ffffff;">Do's &amp; Don'ts for
+            Debit Cards</h2><!-- Before Applying -->
+          <div class="mb-16 fade-in-up">
+            <h3 class="text-3xl font-bold mb-8 text-center" style="color: #ffffff;">Before Applying</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-green-50 p-8 rounded-2xl shadow-lg">
+                <h4 class="text-2xl font-bold mb-6 text-green-800">✓ DO's</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Compare features, fees, and rewards across different banks before
+                      choosing</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Check annual fees, transaction charges, and ATM withdrawal limits</span>
+                  </li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Verify international usage fees if you travel frequently abroad</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Read terms and conditions thoroughly before signing application</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Ensure you meet minimum balance requirements to avoid penalties</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Choose a card variant that matches your spending patterns</span></li>
+                </ul>
+              </div>
+              <div class="bg-red-50 p-8 rounded-2xl shadow-lg">
+                <h4 class="text-2xl font-bold mb-6 text-red-800">✗ DON'Ts</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't apply for multiple cards simultaneously from different banks</span>
+                  </li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't ignore hidden charges like SMS alerts, replacement fees</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't provide false information in your application form</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't rush the decision - take time to evaluate options</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't forget to check if the bank has good ATM network coverage</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't overlook customer service quality and complaint resolution</span></li>
+                </ul>
+              </div>
+            </div>
+          </div><!-- After Getting Card -->
+          <div class="fade-in-up">
+            <h3 class="text-3xl font-bold mb-8 text-center" style="color: #ffffff;">After Getting Your Card</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-green-50 p-8 rounded-2xl shadow-lg">
+                <h4 class="text-2xl font-bold mb-6 text-green-800">✓ DO's</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Activate card immediately and set a strong, unique PIN</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Sign on the back of the card as soon as you receive it</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Enable transaction alerts via SMS and mobile app notifications</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Set daily transaction limits to control unauthorized usage</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Block card immediately if lost or stolen via bank's helpline</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Review monthly statements and report discrepancies within 30 days</span>
+                  </li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Use secure ATMs and cover keypad while entering PIN</span></li>
+                  <li class="flex items-start"><span class="text-green-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Keep your card in a safe place and monitor your account regularly</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="bg-red-50 p-8 rounded-2xl shadow-lg">
+                <h4 class="text-2xl font-bold mb-6 text-red-800">✗ DON'Ts</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Never share PIN, CVV, OTP, or card details with anyone</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't write your PIN on the card or store it with the card</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't use public WiFi for online banking or card transactions</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't save card details on shopping websites or browsers</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't respond to phishing emails or calls asking for card details</span>
+                  </li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't let merchants or others take your card out of sight</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't use damaged or malfunctioning ATMs for transactions</span></li>
+                  <li class="flex items-start"><span class="text-red-600 font-bold mr-3">•</span> <span
+                      class="text-gray-700">Don't ignore suspicious transactions - report immediately</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Balance Transfer Section -->
+      <section id="balance-transfer" class="py-20 bg-white section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-16 lg:px-8">
+          <h2 class="section-title text-4xl font-bold text-center mb-12" style="color: #001a4d;">Balance Transfer
+            Information</h2>
+          <div class="max-w-4xl mx-auto bg-gradient-to-br from-blue-50 to-white p-10 rounded-2xl shadow-lg fade-in-up">
+            <div class="text-center mb-8">
+              <div class="text-6xl mb-4">
+
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #001a4d;">Balance Transfer for Debit Cards</h3>
+            </div>
+            <div class="space-y-6 text-gray-700">
+              <p class="text-lg leading-relaxed"><strong style="color: #001a4d;">Important Note:</strong> Balance
+                transfer is primarily a feature associated with <strong>Debit Cards</strong>, not debit cards. This is
+                because debit cards are directly linked to your bank account balance and use your own funds rather than
+                borrowed credit.</p>
+              <div class="bg-blue-100 p-6 rounded-xl">
+                <h4 class="font-bold text-lg mb-3" style="color: #001a4d;">What is Balance Transfer?</h4>
+                <p>Balance transfer allows you to move outstanding debt from one or more Debit Cards to another card,
+                  typically to take advantage of lower interest rates (often 0% introductory APR) or better repayment
+                  terms.</p>
+              </div>
+              <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-400">
+                <h4 class="font-bold text-lg mb-3" style="color: #001a4d;">Why Not Available for Debit Cards?</h4>
+                <ul class="space-y-2 ml-4">
+                  <li class="flex items-start"><span class="mr-2">•</span> <span>Debit cards don't carry debt - they use
+                      your existing account balance</span></li>
+                  <li class="flex items-start"><span class="mr-2">•</span> <span>No interest charges or repayment terms
+                      to transfer</span></li>
+                  <li class="flex items-start"><span class="mr-2">•</span> <span>Funds are directly debited from your
+                      bank account in real-time</span></li>
+                </ul>
+              </div>
+              <div class="bg-green-50 p-6 rounded-xl">
+                <h4 class="font-bold text-lg mb-3" style="color: #001a4d;">Alternative Options for Debit Card Users:
+                </h4>
+                <ul class="space-y-2 ml-4">
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span><strong>Fund Transfer:</strong> Move
+                      money between your own bank accounts</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span><strong>Overdraft Protection:</strong>
+                      Link savings account for overdraft coverage</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span><strong>NEFT/RTGS/IMPS:</strong>
+                      Transfer funds to other bank accounts instantly</span></li>
+                  <li class="flex items-start"><span class="mr-2">✓</span> <span><strong>UPI Payments:</strong> Link
+                      multiple bank accounts for seamless transfers</span></li>
+                </ul>
+              </div>
+              <p class="text-center text-sm text-gray-600 mt-6">If you're looking to consolidate Debit Card debt, you
+                would need to explore Debit Card balance transfer options offered by various banks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ITEM -->
+      <section id="frequently-asked-questions" class="faq-section">
+        <h1><strong>Frequently Asked Questions</strong></h1>
+
+        <div class="faq-grid">
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How does the debit card marketplace work?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              A debit card marketplace allows users to explore debit cards from multiple banks,
+              compare features, usage benefits, and choose a card linked directly to their bank account.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I apply for a debit card?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Open a bank account or upgrade your existing account,
+              submit basic KYC documents, and the debit card is issued automatically.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Am I eligible for a debit card?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Anyone with an active savings or current bank account
+              is eligible to receive a debit card.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Do debit cards affect my credit score?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              No, debit card usage does not impact your credit score
+              as transactions use your own bank balance.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What is a debit card marketplace?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              It is an online platform that showcases debit cards from various banks
+              to help users compare features and benefits easily.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is using a debit card safe?<span>+</span></button>
+            <div class="faq-answer">Yes, debit cards come with PIN protection, OTP verification, and fraud monitoring
+              systems.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is the debit card marketplace free to use?<span>+</span></button>
+            <div class="faq-answer">Yes, browsing and selecting debit cards through the marketplace is completely free.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I have multiple debit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, you can hold debit cards for multiple bank accounts.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">How long does it take to receive a debit card?<span>+</span></button>
+            <div class="faq-answer">Debit cards are usually delivered within a few working days after account
+              activation.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Are there spending limits on debit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, banks set daily ATM withdrawal and transaction limits, which can often be
+              customized.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What documents are required?<span>+</span></button>
+            <div class="faq-answer">Basic KYC documents such as ID proof and address proof are required.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is my data safe while using debit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, banks follow strict security standards and encryption to protect your data.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can students get debit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, students can receive debit cards by opening a savings account.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What is an international debit card?<span>+</span></button>
+            <div class="faq-answer">An international debit card allows transactions and withdrawals outside India.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I track my debit card delivery?<span>+</span></button>
+            <div class="faq-answer">Yes, banks usually provide tracking details once the card is dispatched.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What happens if I lose my debit card?<span>+</span></button>
+            <div class="faq-answer">You should immediately block the card via banking app or customer support.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Are there rewards on debit cards?<span>+</span></button>
+            <div class="faq-answer">Some debit cards offer cashback, reward points, or merchant discounts.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I close my debit card anytime?<span>+</span></button>
+            <div class="faq-answer">Yes, you can close or replace your debit card through your bank.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What fees apply to debit cards?<span>+</span></button>
+            <div class="faq-answer">Fees may include annual charges, ATM usage fees, or replacement fees depending on
+              the bank.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I use a debit card for online payments?<span>+</span></button>
+            <div class="faq-answer">Yes, debit cards can be used for online shopping, bill payments, and subscriptions.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <section class="partners-auto-slider">
+        <h3 class="partners-title">Our Trusted Banking Partners</h3>
+        <div class="logos-slider">
+          <div class="logos-track">
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bank Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+            <!-- Duplicate for infinite scroll -->
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bank Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bak Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+          </div>
+        </div>
+
+      </section>
+      <script src="card.js"></script>
+  </body>
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <p class="contact-subtitle">— CONTACT US —</p>
+        <h2 class="contact-title">
+          Don’t Bother Yourself with Loan Queries!
+        </h2>
+        <h3 class="contact-subtitle2">
+          Talk to our experts for any assistance.
+        </h3>
+
+        <p class="contact-desc">
+          SUM8 Services provides reliable loan advisory & financial
+          assistance. Reach out to us anytime for queries related to Personal
+          Loans, Business Loans, or Instant Credit solutions.
+        </p>
+
+        <div class="social-icons">
+          <a><i class="fa-brands fa-facebook-f"></i></a>
+          <a><i class="fa-brands fa-twitter"></i></a>
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-box">
+          <div class="icon-wrapper">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+91 9345678900</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>admin@sum8.in</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">🕒</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 10 AM – 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--& ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <!-- TOP ROW -->
+    <div class="footer-row footer-top">
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <p>
+          We are a leading NBFC providing quick and hassle-free personal loans
+          with the best interest rates in the market. Our mission is to make
+          finance accessible to everyone.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Fair Practice Code</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> admin@sum8.in</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+        <p>
+          46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+          Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+          Hosur Road, Bengaluru, Karnataka – 560068
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="footer-row footer-bottom">
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Loans -->
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Cards + Insurance (SAME COLUMN) -->
+      <div class="footer-col">
+        <h3>Cards</h3>
+        <ul>
+          <li><a href="CreditCard.html">Credit Card</a></li>
+          <li><a href="DebitCard.html">Debit Card</a></li>
+        </ul>
+
+        <h3 class="stacked-title">Insurance</h3>
+        <ul>
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/life_insurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+    </div>
+  </footer>
+  </div>
+  <script>
+
+
+
+    // Bank documents data
+    const bankDocuments = {
+      'aditya-birla': {
+        name: 'Aditya Birla Finance',
+        documents: [
+          'PAN Card (Mandatory)',
+          'Aadhaar Card (for KYC verification)',
+          'Passport size photographs (2 recent)',
+          'Address Proof (Utility bill/Rent agreement)',
+          'Income Proof (Salary slip/ITR for premium cards)',
+          'Bank Account Statement (last 3 months)',
+          'Employment Proof (ID card/Offer letter)'
+        ]
+      },
+      'axis': {
+        name: 'Axis Bank',
+        documents: [
+          'Aadhaar Card with biometric authentication',
+          'PAN Card (Compulsory)',
+          'Passport size photographs (2)',
+          'Form 60 (if PAN not available)',
+          'Address Proof (any government ID)',
+          'Account opening form (duly filled)',
+          'Initial deposit as per account type'
+        ]
+      },
+      'bajaj-finserv': {
+        name: 'Bajaj Finserv',
+        documents: [
+          'Valid PAN Card',
+          'Aadhaar Card for e-KYC',
+          'Recent passport photographs',
+          'Address proof (Voter ID/Driving License)',
+          'Income documents (for card limit determination)',
+          'Existing account statement (if applicable)',
+          'Employer verification letter'
+        ]
+      },
+      'finnable': {
+        name: 'Finnable',
+        documents: [
+          'PAN Card copy',
+          'Aadhaar Card (linked with mobile number)',
+          'Latest bank statements (3-6 months)',
+          'Salary slips (last 3 months)',
+          'Photograph',
+          'Employment proof',
+          'Address verification document'
+        ]
+      },
+      'hdfc': {
+        name: 'HDFC Bank',
+        documents: [
+          'PAN Card (Original + Copy)',
+          'Aadhaar Card with OTP verification',
+          'Passport size photographs (2-3)',
+          'Address Proof (any one: Passport/Driving License/Voter ID)',
+          'Signature verification',
+          'Initial account opening cheque',
+          'Income proof for premium variant cards'
+        ]
+      },
+      'hsbc': {
+        name: 'HSBC Bank',
+        documents: [
+          'Valid PAN Card',
+          'Aadhaar with biometric',
+          'Passport (for international cards)',
+          'Proof of residence',
+          'Employment details and income proof',
+          'Recent photographs',
+          'Bank reference letter (for premium banking)'
+        ]
+      },
+      'icici': {
+        name: 'ICICI Bank',
+        documents: [
+          'PAN Card mandatory',
+          'Aadhaar Card for instant KYC',
+          '2 passport size color photographs',
+          'Address proof (utility bill not older than 3 months)',
+          'Account opening form',
+          'Minimum balance deposit',
+          'Employment proof for salary accounts'
+        ]
+      },
+      'idfc-first-bank': {
+        name: 'IDFC First Bank',
+        documents: [
+          'PAN Card',
+          'Aadhaar Card for paperless KYC',
+          'Recent photographs',
+          'Current address proof',
+          'Income documents',
+          'Video KYC for digital accounts',
+          'Employment verification'
+        ]
+      },
+      'incred': {
+        name: 'InCred',
+        documents: [
+          'Valid PAN Card',
+          'Aadhaar Card',
+          'Last 3 months salary slips',
+          'Last 6 months bank statement',
+          'Employment ID card',
+          'Address proof document',
+          'Photograph'
+        ]
+      },
+      'indusind': {
+        name: 'IndusInd Bank',
+        documents: [
+          'PAN Card copy',
+          'Aadhaar Card with OTP',
+          'Photographs (2)',
+          'Address verification document',
+          'Income proof (ITR/Salary slips)',
+          'Account opening form',
+          'Initial deposit'
+        ]
+      },
+      'kotak': {
+        name: 'Kotak Mahindra Bank',
+        documents: [
+          'PAN Card (mandatory for all accounts)',
+          'Aadhaar Card',
+          '2 recent passport size photographs',
+          'Proof of address',
+          'Account opening form with signature',
+          'Initial funding cheque/cash',
+          'ITR for premium cards'
+        ]
+      },
+      'poonawalla': {
+        name: 'Poonawalla Fincorp',
+        documents: [
+          'PAN Card',
+          'Aadhaar Card',
+          'Bank account proof',
+          'Income documents',
+          'Employment proof',
+          'Photographs',
+          'Address verification'
+        ]
+      },
+      'shriram-finance': {
+        name: 'Shriram Finance',
+        documents: [
+          'Valid PAN Card',
+          'Aadhaar Card',
+          'Income proof documents',
+          'Bank statements (6 months)',
+          'Employment verification',
+          'Address proof',
+          'Photographs'
+        ]
+      },
+      'tata-capital': {
+        name: 'Tata Capital',
+        documents: [
+          'PAN Card',
+          'Aadhaar Card for KYC',
+          'Address proof document',
+          'Income proof (Salary slips/ITR)',
+          'Employment ID',
+          'Bank account statement',
+          'Recent photographs'
+        ]
+      },
+      'tata-capital-sapng': {
+        name: 'Tata Capital Savings',
+        documents: [
+          'PAN Card copy',
+          'Aadhaar verification',
+          'Address proof',
+          'Income documents',
+          'Bank relationship proof',
+          'Photographs',
+          'Employment details'
+        ]
+      },
+      'utkarsh-bank': {
+        name: 'Utkarsh Small Finance Bank',
+        documents: [
+          'PAN Card',
+          'Aadhaar Card with biometric',
+          'Passport size photographs (2)',
+          'Address proof (any government ID)',
+          'Account opening form',
+          'Initial deposit',
+          'Income proof (if required for account type)'
+        ]
+      }
+    };
+
+    // Populate bank selector (guarded)
+    const bankSelector = document.getElementById('bank-selector');
+    const documentsDisplay = document.getElementById('documents-display');
+
+    if (bankSelector && documentsDisplay) {
+      Object.keys(bankDocuments).forEach(bankKey => {
+        const bank = bankDocuments[bankKey];
+        const button = document.createElement('button');
+        button.className = 'bank-option p-4 rounded-lg border-2 border-gray-200 text-left hover:border-blue-600';
+        button.textContent = bank.name;
+        button.onclick = () => showDocuments(bankKey, button);
+        bankSelector.appendChild(button);
+      });
+
+      function showDocuments(bankKey, clickedButton) {
+        const bank = bankDocuments[bankKey];
+
+        // Update active state
+        document.querySelectorAll('.bank-option').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        if (clickedButton) clickedButton.classList.add('active');
+
+        // Display documents
+        documentsDisplay.innerHTML = `
+          <h3 class="text-3xl font-bold mb-6" style="color: #001a4d;">${bank.name}</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${bank.documents.map(doc => `
+              <div class="flex items-start bg-white p-4 rounded-lg shadow">
+                <span class="text-2xl mr-3" style="color: #c8e600;">✓</span>
+                <span class="text-gray-700">${doc}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-8 p-6 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+            <p class="text-sm text-gray-700">
+              <strong>Note:</strong> Document requirements may vary based on account type and card variant. Some banks may accept alternative documents. Always verify current requirements with the bank before applying.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // CTA button scroll (guarded)
+    const ctaBtn = document.getElementById('cta-button');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', () => {
+        const whatIs = document.getElementById('what-is');
+        if (whatIs) whatIs.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Element SDK Configuration
+    const defaultConfig = {
+      main_heading: 'Your Complete Debit Card Guide',
+      tagline: 'Everything you need to know about debit cards from India\'s leading banks',
+      cta_button_text: 'Explore Now',
+      background_color: '#001a4d',
+      surface_color: '#ffffff',
+      text_color: '#1f2937',
+      primary_action_color: '#c8e600',
+      secondary_action_color: '#003d7a'
+    };
+
+    async function onConfigChange(config) {
+      const mainHeading = document.getElementById('main-heading');
+      const tagline = document.getElementById('tagline');
+      const ctaButton = document.getElementById('cta-button');
+
+      if (mainHeading) {
+        mainHeading.textContent = config.main_heading || defaultConfig.main_heading;
+      }
+
+      if (tagline) {
+        tagline.textContent = config.tagline || defaultConfig.tagline;
+      }
+
+      if (ctaButton) {
+        ctaButton.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+      }
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Background elements
+      document.querySelectorAll('.gradient-bg').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${secondaryColor} 100%)`;
+      });
+
+      // Surface/card backgrounds
+      document.querySelectorAll('.bg-white').forEach(el => {
+        el.style.backgroundColor = surfaceColor;
+      });
+
+      // Text color
+      document.querySelectorAll('.section-title, h2, h3, h4').forEach(el => {
+        if (!el.classList.contains('text-white')) {
+          el.style.color = textColor;
+        }
+      });
+
+      // Primary action buttons
+      document.querySelectorAll('.btn-primary').forEach(el => {
+        el.style.backgroundColor = primaryColor;
+        el.style.color = bgColor;
+      });
+
+      // Section title underlines
+      document.querySelectorAll('.section-title::after').forEach(el => {
+        el.style.backgroundColor = primaryColor;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_heading', config.main_heading || defaultConfig.main_heading],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9b1dd69a216e3c01',t:'MTc2NjM4NzgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+  <script src="PersonalLoan3.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    (function () {
+      const mainNav = document.getElementById('mainNav');
+      const topBar = document.querySelector('.top-bar');
+      const loanSubnav = document.getElementById('loanSubnav');
+      if (!mainNav) return;
+
+      function updateSticky() {
+        const topBarHeight = topBar ? topBar.offsetHeight : 0;
+        if (window.scrollY >= topBarHeight) {
+          if (!mainNav.classList.contains('sticky')) mainNav.classList.add('sticky');
+          document.body.style.paddingTop = mainNav.offsetHeight + 'px';
+          if (loanSubnav) loanSubnav.style.top = mainNav.offsetHeight + 'px';
+        } else {
+          if (mainNav.classList.contains('sticky')) mainNav.classList.remove('sticky');
+          document.body.style.paddingTop = '0';
+          if (loanSubnav) loanSubnav.style.top = '0';
+        }
+      }
+
+      window.addEventListener('scroll', updateSticky, { passive: true });
+      window.addEventListener('load', updateSticky);
+      document.addEventListener('DOMContentLoaded', updateSticky);
+    })();
+  </script>
+</body>
+
+</html>

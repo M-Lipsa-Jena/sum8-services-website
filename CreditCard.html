@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="en" class="h-auto">
+
+<head>
+  <meta charset="UTF-8">
+  <title>SUM8 Services – Credit Cards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="nav.css">
+  <title>Credit Card Guide India</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+  <head>
+
+    <!--& ================= TOP BAR ================= -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img src="./Images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+      </div>
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+        </div>
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+    <!--& ================= NAVIGATION ================= -->
+
+    <nav id="mainNav">
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <!-- <li><a href="#about-section">About Us</a></li> -->
+
+        <!-- 🔽 Added Loans dropdown menu -->
+        <li class="dropdown">
+          <a href="#">Loans ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="PersonalLoan.html">Personal Loan</a></li>
+            <li><a href="BusinessLoan.html">Business Loan</a></li>
+            <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+            <li><a href="HomeLoan.html">Home Loan</a></li>
+            <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+            <li><a href="LAPLoan.html">Loan Against Property</a></li>
+          </ul>
+        </li>
+
+        <!-- Drop down for  Cards-->
+        <li class="dropdown">
+          <a href="#">Cards ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="CreditCard.html">Credit Card</a></li>
+            <li><a href="DebitCard.html">Debit Card</a></li>
+          </ul>
+        </li>
+        <!-- Drop down for  Insurance-->
+        <li class="dropdown">
+          <a href="#">Insurance ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+            <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+            <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+          </ul>
+        </li>
+        <li><a href="EMICalculator.html">EMI Calculator</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#dos-donts">Do's & Don'ts</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="#balance-transfer">Balance Transfer</a></li>
+        <li><a href="#frequently-asked-questions">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  
+
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+      }
+
+      .card-shadow {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .animate-slide-in-left {
+        animation: slideInLeft 0.6s ease-out forwards;
+      }
+
+      .animate-slide-in-right {
+        animation: slideInRight 0.6s ease-out forwards;
+      }
+
+      .animate-scale-in {
+        animation: scaleIn 0.5s ease-out forwards;
+      }
+
+      .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .smooth-scroll {
+        scroll-behavior: smooth;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .bank-card {
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .bank-card.selected {
+        border: 3px solid #cddc39;
+        transform: scale(1.05);
+      }
+
+      .documents-container {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+
+      .documents-container.show {
+        max-height: 2000px;
+      }
+
+      .tab-button {
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: #cddc39;
+      }
+
+      /* ============================= */
+      /* STICKY NAVBAR */
+      /* ============================= */
+      /* ============================= */
+      /* NAV BAR BASE */
+      /* ============================= */
+
+      #mainNav {
+        width: 100%;
+        background: #003474;
+        z-index: 999;
+        position: relative;
+      }
+
+      /* ============================= */
+      /* STICKY STATE */
+      /* ============================= */
+
+      #mainNav.sticky {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        animation: navSlideDown 0.25s ease-in-out;
+      }
+
+      /* ============================= */
+      /* ANIMATION */
+      /* ============================= */
+
+      @keyframes navSlideDown {
+        from {
+          transform: translateY(-100%);
+        }
+
+        to {
+          transform: translateY(0);
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+
+  </head>
+
+  <body class="smooth-scroll">
+    <div id="app" class="w-full">
+
+      <!-- Hero Section -->
+      <main class="credit-hero">
+
+        <!-- LEFT CONTENT (UNCHANGED) -->
+        <div class="credit-content">
+          <h1><strong>Credit Cards</strong></h1>
+
+          <p>
+            Get premium credit cards with exciting rewards, low interest rates,
+            instant approval, and flexible repayment options.
+          </p>
+
+          <ul>
+            <li>✔ Credit limit up to ₹10 Lakhs</li>
+            <li>✔ Same-day approval</li>
+            <li>✔ Minimal documentation</li>
+            <li>✔ Low interest rates</li>
+          </ul>
+          <div class="credit-content2">
+            <button class="apply-btn"><a href="./Apply.html">APPLY NOW</a></button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (LAYOUT CHANGED ONLY) -->
+        <div class="credit-visual">
+
+          <!-- TOP IMAGE -->
+          <!-- CARD + GLASS BELOW IMAGE -->
+          <div class="card-area">
+
+            <button class="arrow left">&#10094;</button>
+
+            <div class="glass-frame">
+              <div class="card-track" id="cardTrack">
+
+                <div class="card hdfc">
+                  <span class="bank">HDFC Bank</span>
+                  <div class="number">xxxx xxxx xxxx 4732</div>
+                  <div class="type">Platinum Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card icici">
+                  <span class="bank">ICICI Bank</span>
+                  <div class="number">xxxx xxxx xxxx 8391</div>
+                  <div class="type">Gold Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card axis">
+                  <span class="bank">Axis Bank</span>
+                  <div class="number">xxxx xxxx xxxx 2046</div>
+                  <div class="type">Lifestyle Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card kotak">
+                  <span class="bank">Kotak Mahindra Bank</span>
+                  <div class="number">xxxx xxxx xxxx 5819</div>
+                  <div class="type">Rewards Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card indusind">
+                  <span class="bank">IndusInd Bank</span>
+                  <div class="number">xxxx xxxx xxxx 7624</div>
+                  <div class="type">Signature Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card idfc">
+                  <span class="bank">IDFC First Bank</span>
+                  <div class="number">xxxx xxxx xxxx 3906</div>
+                  <div class="type">Select Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card aditya">
+                  <span class="bank">Aditya Birla Capital</span>
+                  <div class="number">xxxx xxxx xxxx 9183</div>
+                  <div class="type">Premium Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card bajaj">
+                  <span class="bank">Bajaj Finserv</span>
+                  <div class="number">xxxx xxxx xxxx 4457</div>
+                  <div class="type">EMI Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+                <div class="card tata">
+                  <span class="bank">Tata Capital</span>
+                  <div class="number">xxxx xxxx xxxx 6628</div>
+                  <div class="type">Lifestyle Credit Card</div>
+                  <button class="card-apply">Apply</button>
+                </div>
+
+
+
+
+              </div>
+            </div>
+
+            <button class="arrow right">&#10095;</button>
+
+          </div>
+
+        </div>
+
+      </main>
+      <br>
+      <div class="logos-slider">
+        <div class="logos-track">
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+          <!-- Duplicate for infinite scroll -->
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+
+          <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+          <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+          <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+          <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+          <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+          <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+          <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+          <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+          <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+          <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+          <img src="./Bank Logo/incred.svg" alt="InCred" />
+          <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+          <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+          <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+          <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+        </div>
+      </div>
+      <!-- What is Credit Card Section -->
+      <section id="what-is-CC?"> </section>
+      <section id="what-is" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #0a2463;">What is a Credit Card?</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">A comprehensive guide to understanding credit cards and
+              how they work in India</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div class="fade-in">
+              <h3 class="text-3xl font-bold mb-6" style="color: #0a2463;">Definition &amp; Purpose</h3>
+              <p class="text-gray-700 mb-4 leading-relaxed text-lg">A credit card is a financial instrument issued by
+                banks and financial institutions that allows you to borrow money up to a pre-approved credit limit to
+                make purchases or withdraw cash. It's essentially a short-term loan facility that offers a credit-free
+                period, typically ranging from 20 to 50 days.</p>
+              <p class="text-gray-700 mb-4 leading-relaxed text-lg">Unlike Credit Cards that deduct money directly from
+                your bank account, credit cards let you spend borrowed money that you must repay by a specified due
+                date. If you pay the full amount before the due date, you don't incur any interest charges.</p>
+              <p class="text-gray-700 leading-relaxed text-lg">Credit cards have become an essential part of modern
+                financial life in India, offering convenience, security, rewards, and the ability to build a strong
+                credit history.</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-blue-50 to-white fade-in">
+              <h4 class="text-2xl font-bold mb-6" style="color: #0a2463;">Key Components</h4>
+              <div class="space-y-4">
+                <div class="flex items-start"><span class="text-2xl mr-4">💳</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Credit Limit</h5>
+                    <p class="text-gray-600">Maximum amount you can borrow, typically ₹50,000 to ₹10,00,000+</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">📅</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Billing Cycle</h5>
+                    <p class="text-gray-600">Usually 30 days, after which you receive a statement</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">⏰</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Grace Period</h5>
+                    <p class="text-gray-600">Interest-free period of 20-50 days from purchase date</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">💰</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Interest Rate</h5>
+                    <p class="text-gray-600">Typically 24% - 48% per annum on unpaid balances</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">🔢</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Minimum Payment</h5>
+                    <p class="text-gray-600">Usually 5% of outstanding or ₹100-500, whichever is higher</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-shadow rounded-xl p-8 fade-in" style="background-color: #f8f9fa;">
+            <h3 class="text-3xl font-bold mb-6 text-center" style="color: #0a2463;">How Credit Cards Work</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  1
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Make Purchase</h4>
+                <p class="text-gray-600">Swipe, tap, or enter card details to make a payment</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  2
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Bank Pays Merchant</h4>
+                <p class="text-gray-600">Your bank pays the merchant on your behalf instantly</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  3
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Receive Statement</h4>
+                <p class="text-gray-600">Monthly bill showing all transactions and due amount</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  4
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Pay Bill</h4>
+                <p class="text-gray-600">Repay by due date to avoid interest charges</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- Benefits Section -->
+      <section id="benefits" class="py-20" style="background-color: #0a2463;">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #ffffff;">Credit Card Benefits</h2>
+            <p class="text-xl text-white">Why millions of Indians choose credit cards for their daily transactions</p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                🎁
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Rewards &amp; Cashback</h3>
+              <p class="text-gray-600 leading-relaxed">Earn reward points, cashback, or miles on every purchase. Major
+                banks offer 1-5% cashback or 2-10 reward points per ₹100 spent. Redeem for shopping, travel, or
+                statement credits.</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                💰
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Interest-Free Credit</h3>
+              <p class="text-gray-600 leading-relaxed">Enjoy 20-50 days of interest-free credit period. Use borrowed
+                money for purchases and pay back by the due date without any charges. Great for managing cash flow.</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                🛡️
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Purchase Protection</h3>
+              <p class="text-gray-600 leading-relaxed">Get insurance coverage on purchases, extended warranty
+                protection, and zero liability on fraudulent transactions. Your money is safer with credit cards than
+                cash.</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                ✈️
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Travel Benefits</h3>
+              <p class="text-gray-600 leading-relaxed">Access airport lounges for free (4-12 visits/year), get
+                complimentary travel insurance, zero foreign transaction fees, and exclusive travel booking discounts.
+              </p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                📊
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Build Credit Score</h3>
+              <p class="text-gray-600 leading-relaxed">Responsible credit card usage helps build and improve your CIBIL
+                score (750+ is excellent). Essential for future loans, better interest rates, and higher credit limits.
+              </p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                🎫
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Exclusive Offers</h3>
+              <p class="text-gray-600 leading-relaxed">Get access to pre-sales, movie ticket discounts (BOGO), dining
+                privileges, shopping discounts at partner merchants, and special festival offers throughout the year.
+              </p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                🔄
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">EMI Conversion</h3>
+              <p class="text-gray-600 leading-relaxed">Convert big purchases into easy EMIs with minimal or zero
+                processing fees. Many banks offer no-cost EMI on electronics, appliances, and other high-value items.
+              </p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                🚨
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Emergency Funds</h3>
+              <p class="text-gray-600 leading-relaxed">Act as a financial backup during emergencies. Immediate access to
+                funds without paperwork. Can withdraw cash from ATMs (though cash advance fees apply).</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift bg-white fade-in">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-6 text-3xl"
+                style="background-color: #0a2463;">
+                📱
+              </div>
+              <h3 class="text-2xl font-bold mb-4" style="color: #0a2463;">Digital Convenience</h3>
+              <p class="text-gray-600 leading-relaxed">Add to digital wallets (Google Pay, Apple Pay), track expenses
+                through apps, set spending limits, block/unblock instantly, and manage everything from your smartphone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section><!-- Types of Credit Cards Section -->
+      <section id="types" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #0a2463;">Types of Credit Cards</h2>
+            <p class="text-xl text-gray-600">Choose the right credit card that matches your lifestyle and spending
+              habits</p>
+          </div>
+          <div class="space-y-8">
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  💳
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">1. Cashback Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Daily spenders who
+                    want direct value. Earn flat cashback of 1-5% on all purchases or higher cashback on specific
+                    categories like groceries, fuel, or dining.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> HDFC MoneyBack, ICICI
+                    Amazon Pay, Axis Flipkart, IndusInd Platinum Aura Edge. Annual fees range from ₹0 to ₹500. No
+                    complex redemption - cashback credited directly to your account.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  🎁
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">2. Rewards Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Those who want
+                    flexibility in redemption. Earn reward points (typically 2-10 points per ₹100) that can be redeemed
+                    for shopping, travel, merchandise, or gift vouchers.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> HDFC Regalia, Axis Vistara,
+                    ICICI Coral, SBI SimplyCLICK. Accelerated rewards on dining, shopping, and online spending. Points
+                    typically valid for 2-3 years.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  ✈️
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">3. Travel Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Frequent travelers
+                    and jet-setters. Earn air miles, get complimentary airport lounge access (domestic &amp;
+                    international), travel insurance, lost baggage coverage, and zero forex markup.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> Axis Magnus, HDFC Diners
+                    Club Black, ICICI Emeralde, Indusind Pioneer Heritage, Yes First Exclusive. Premium cards offer golf
+                    access, concierge services, and hotel upgrades.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  ⛽
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">4. Fuel Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Regular commuters and
+                    car owners. Get fuel surcharge waiver (1% savings) and accelerated rewards on fuel purchases. Some
+                    cards offer additional discounts at partner petrol pumps.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> HDFC MoneyBack+, ICICI
+                    HPCL, Indian Oil Axis Bank, BPCL SBI. Typical fuel surcharge waiver is 1% on transactions between
+                    ₹400-₹5,000 per billing cycle.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  🛍️
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">5. Shopping Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Online shoppers and
+                    retail enthusiasts. Co-branded cards with Amazon, Flipkart, or retail chains offering 5-10% cashback
+                    or accelerated rewards on partner platforms.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> Amazon Pay ICICI, Flipkart
+                    Axis Bank, SBI SimplySAVE, HSBC Cashback. Additional benefits include prime membership, early access
+                    to sales, and exclusive discounts.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  🌟
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">6. Premium/Luxury Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> High-net-worth
+                    individuals seeking elite benefits. Metal cards with unlimited lounge access, priority pass,
+                    personal concierge, golf, luxury hotel &amp; dining experiences.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> Axis Reserve, HDFC Infinia,
+                    ICICI Emeralde Private Metal, IndusInd Pinnacle. Annual fees ₹10,000-₹50,000 but offset by welcome
+                    benefits and milestone rewards worth lakhs.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  🎓
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">7. Secured Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Credit beginners,
+                    students, or those rebuilding credit. Requires fixed deposit (FD) as collateral. Credit limit is
+                    typically 80-100% of FD amount. Perfect for establishing credit history.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> HDFC MoneyBack, ICICI
+                    Coral, Axis Insta Easy, Kotak Aqua Gold. After 12-18 months of good payment history, can upgrade to
+                    regular unsecured cards.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 hover-lift fade-in"
+              style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+              <div class="flex items-start">
+                <div class="w-20 h-20 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 text-3xl"
+                  style="background-color: #0a2463;">
+                  💼
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold mb-3" style="color: #0a2463;">8. Business Credit Cards</h3>
+                  <p class="text-gray-700 mb-4 leading-relaxed text-lg"><strong>Best for:</strong> Entrepreneurs, SMEs,
+                    and self-employed professionals. Higher credit limits, expense tracking tools, employee add-on
+                    cards, and business-specific rewards on office supplies &amp; travel.</p>
+                  <p class="text-gray-600 leading-relaxed"><strong>Popular Options:</strong> Axis GRAB, HDFC Business
+                    MoneyBack, ICICI Business Advantage, IndusInd Business Legend. Separate business and personal
+                    expenses. GST invoices and detailed MIS reports.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- Eligibility Section -->
+      <section id="eligibility" class="py-20" style="background-color: #0a2463;">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #ffffff;">Credit Card Eligibility Criteria
+            </h2>
+            <p class="text-xl text-white">Understand the requirements before you apply to increase approval chances</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="card-shadow rounded-xl p-8 bg-white fade-in">
+              <h3 class="text-2xl font-bold mb-6" style="color: #0a2463;">📋 Basic Eligibility Requirements</h3>
+              <div class="space-y-4">
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Age Criteria</h4>
+                    <p class="text-gray-600">Minimum 18 years (some banks require 21). Maximum age usually 60-65 years
+                      for salaried, 70 for self-employed. Add-on cards can be issued to family members above 18.</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Citizenship Status</h4>
+                    <p class="text-gray-600">Must be Indian citizen or Resident Indian. NRIs have separate credit card
+                      offerings with different eligibility. PAN card is mandatory for all applicants.</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Employment Status</h4>
+                    <p class="text-gray-600">Salaried employees need 1-2 years work experience. Self-employed must have
+                      stable business for 2-3 years. Students can apply for secured cards with parental consent.</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Income Requirements</h4>
+                    <p class="text-gray-600">Entry-level cards: ₹15,000-25,000/month. Mid-tier: ₹40,000-75,000/month.
+                      Premium cards: ₹1,00,000-2,50,000/month or higher. ITR for self-employed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-shadow rounded-xl p-8 bg-white fade-in">
+              <h3 class="text-2xl font-bold mb-6" style="color: #0a2463;">📊 Credit Score &amp; Financial Health</h3>
+              <div class="space-y-4">
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">CIBIL Score Range</h4>
+                    <p class="text-gray-600">750-900: Excellent (instant approval, best cards). 700-749: Good (most
+                      cards). 650-699: Fair (limited options). Below 650: Difficult approval, consider secured cards.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Credit History</h4>
+                    <p class="text-gray-600">At least 6-12 months of credit history preferred. No history? Start with
+                      secured card or become authorized user. Banks check repayment track record on existing
+                      loans/cards.</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Debt-to-Income Ratio</h4>
+                    <p class="text-gray-600">Should be below 40-50%. Banks calculate your existing EMIs and credit card
+                      dues against monthly income. Lower ratio increases approval chances significantly.</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-xl mr-3" style="color: #cddc39;">✓</span>
+                  <div>
+                    <h4 class="font-bold text-lg mb-1" style="color: #0a2463;">Red Flags to Avoid</h4>
+                    <p class="text-gray-600">Recent loan/card rejections, bankruptcies, defaults, settlements, or
+                      multiple applications in short time. Wait 3-6 months between applications to avoid score impact.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-shadow rounded-xl p-8 bg-white fade-in">
+            <h3 class="text-2xl font-bold mb-6 text-center" style="color: #0a2463;">Bank-Specific Income Criteria
+              (Approximate)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr style="background-color: #0a2463; color: white;">
+                    <th class="p-4 text-left">Bank</th>
+                    <th class="p-4 text-left">Entry-Level Cards</th>
+                    <th class="p-4 text-left">Mid-Tier Cards</th>
+                    <th class="p-4 text-left">Premium Cards</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">HDFC Bank</td>
+                    <td class="p-4">₹15,000-25,000/month</td>
+                    <td class="p-4">₹50,000-75,000/month</td>
+                    <td class="p-4">₹2,00,000+/month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #f8f9fa;">
+                    <td class="p-4 font-bold">ICICI Bank</td>
+                    <td class="p-4">₹20,000-30,000/month</td>
+                    <td class="p-4">₹50,000-60,000/month</td>
+                    <td class="p-4">₹1,75,000+/month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">Axis Bank</td>
+                    <td class="p-4">₹15,000-25,000/month</td>
+                    <td class="p-4">₹40,000-75,000/month</td>
+                    <td class="p-4">₹1,50,000+/month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #f8f9fa;">
+                    <td class="p-4 font-bold">Kotak Mahindra</td>
+                    <td class="p-4">₹20,000-30,000/month</td>
+                    <td class="p-4">₹50,000-70,000/month</td>
+                    <td class="p-4">₹2,00,000+/month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">IndusInd Bank</td>
+                    <td class="p-4">₹25,000-40,000/month</td>
+                    <td class="p-4">₹60,000-1,00,000/month</td>
+                    <td class="p-4">₹2,50,000+/month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #f8f9fa;">
+                    <td class="p-4 font-bold">HSBC India</td>
+                    <td class="p-4">₹40,000-50,000/month</td>
+                    <td class="p-4">₹75,000-1,00,000/month</td>
+                    <td class="p-4">₹3,00,000+/month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">IDFC First Bank</td>
+                    <td class="p-4">₹15,000-25,000/month</td>
+                    <td class="p-4">₹40,000-60,000/month</td>
+                    <td class="p-4">₹1,50,000+/month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #f8f9fa;">
+                    <td class="p-4 font-bold">Aditya Birla Capital</td>
+                    <td class="p-4">₹25,000-40,000/month</td>
+                    <td class="p-4">₹60,000-90,000/month</td>
+                    <td class="p-4">₹2,00,000+/month</td>
+                  </tr>
+
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">Tata Capital</td>
+                    <td class="p-4">₹30,000-45,000/month</td>
+                    <td class="p-4">₹70,000-1,00,000/month</td>
+                    <td class="p-4">₹2,50,000+/month</td>
+                  </tr>
+
+                  <tr style="background-color: #f8f9fa;">
+                    <td class="p-4 font-bold">Bajaj Finserv</td>
+                    <td class="p-4">₹20,000-30,000/month</td>
+                    <td class="p-4">₹50,000-75,000/month</td>
+                    <td class="p-4">₹1,50,000+/month</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+      </section><!-- Do's and Don'ts Section -->
+      <section id="dos-donts" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #0a2463;">Do's &amp; Don'ts for Credit Cards
+            </h2>
+            <p class="text-xl text-gray-600">Essential guidelines for applying and managing your credit card responsibly
+            </p>
+          </div><!-- Before Applying -->
+          <div class="mb-16">
+            <h3 class="text-3xl font-bold mb-8 text-center fade-in" style="color: #0a2463;">Before Applying for Credit
+              Card</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-green-50 to-white fade-in">
+                <h4 class="text-2xl font-bold mb-6 flex items-center" style="color: #0a2463;"><span
+                    class="text-3xl mr-3" style="color: #cddc39;">✅</span> DO's</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Check your CIBIL score</strong> - Know your score (750+ ideal) before applying. Free
+                      once a year from official CIBIL website.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Research thoroughly</strong> - Compare annual fees, interest rates, rewards structure,
+                      and benefits across banks. Use comparison websites.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Match card to lifestyle</strong> - Choose based on spending patterns. Traveler? Get
+                      travel card. Shopping online? Get cashback card.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Read terms carefully</strong> - Understand joining fees, annual fees, interest rates,
+                      reward caps, and hidden charges before signing.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Keep documents ready</strong> - Have PAN, Aadhaar, income proof, and bank statements
+                      ready for smooth application process.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Apply through official channels</strong> - Use bank website/app or visit branch
+                      directly. Avoid third-party agents promising guaranteed approval.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Check pre-approved offers</strong> - If you're existing customer, check for
+                      pre-qualified offers with higher approval chances.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Consider secured card</strong> - If you have no credit history or low score, start with
+                      FD-backed secured card to build credit.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-red-50 to-white fade-in">
+                <h4 class="text-2xl font-bold mb-6 flex items-center" style="color: #0a2463;"><span
+                    class="text-3xl mr-3 text-red-500">❌</span> DON'Ts</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't apply for multiple cards</strong> - Each application creates hard inquiry,
+                      lowering CIBIL score. Wait 3-6 months between applications.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't hide information</strong> - Never provide false income, employment details, or
+                      address. Can lead to immediate rejection and fraud charges.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't apply without eligibility check</strong> - Rejected applications hurt credit
+                      score. Use eligibility calculators before formal application.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't fall for "guaranteed approval"</strong> - No one can guarantee approval. Beware
+                      of agents asking upfront fees for processing.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't ignore annual fees</strong> - High annual fees (₹5,000-50,000) need justification
+                      through rewards. Calculate if benefits offset cost.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't apply just for offers</strong> - Attractive welcome bonuses shouldn't be only
+                      reason. Focus on long-term benefits and usability.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't share OTP/CVV</strong> - During application, bank will NEVER ask for card CVV,
+                      PIN, or OTP. These are phishing attempts.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't ignore existing debts</strong> - Clear high-interest loans first. New credit card
+                      adds to debt burden and impacts approval chances.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div><!-- After Getting Card -->
+          <div>
+            <h3 class="text-3xl font-bold mb-8 text-center fade-in" style="color: #0a2463;">After Getting Credit Card
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-green-50 to-white fade-in">
+                <h4 class="text-2xl font-bold mb-6 flex items-center" style="color: #0a2463;"><span
+                    class="text-3xl mr-3" style="color: #cddc39;">✅</span> DO's</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Activate immediately</strong> - Call customer care or use mobile app to activate. Set
+                      strong 4-digit PIN. Enable SMS/email alerts.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Pay full amount always</strong> - Pay 100% outstanding by due date. Avoid interest
+                      charges (24-48% p.a.) and maintain excellent credit score.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Set up auto-pay</strong> - Link bank account for automatic bill payment. Never miss due
+                      date. Can set for full amount or minimum payment.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Track spending regularly</strong> - Check transactions daily via app. Set spending
+                      limits and alerts. Review monthly statements thoroughly.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Use rewards wisely</strong> - Redeem points before expiry (typically 2-3 years). Check
+                      reward catalog regularly for best value redemptions.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Keep credit utilization low</strong> - Use maximum 30% of credit limit. If limit is ₹1
+                      lakh, spend below ₹30,000 monthly for best score.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Inform bank of travel</strong> - Notify bank before international travel to avoid card
+                      blocks. Enable international transactions when needed.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Keep card details secure</strong> - Store card safely. Memorize CVV, don't write on
+                      card. Use digital wallets for added security layer.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Report fraud immediately</strong> - Block card instantly via app if lost/stolen. Report
+                      unauthorized transactions within 3 days for zero liability.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                    <div><strong>Request limit increase</strong> - After 6-12 months of good payment history, request
+                      higher limit. Improves credit utilization ratio.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-red-50 to-white fade-in">
+                <h4 class="text-2xl font-bold mb-6 flex items-center" style="color: #0a2463;"><span
+                    class="text-3xl mr-3 text-red-500">❌</span> DON'Ts</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't pay only minimum</strong> - Minimum payment (5%) means 95% attracts 3-4% monthly
+                      interest. ₹1L outstanding = ₹40-48K yearly interest!
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't withdraw cash</strong> - Cash advances attract 2.5-3% fee + interest from day 1
+                      (no grace period). Use only in absolute emergencies.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't max out limit</strong> - Using 90-100% of limit hurts credit score badly. Shows
+                      credit dependency. Keep utilization under 30%.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't miss payment dates</strong> - Even one missed payment = late fees + interest +
+                      credit score drop of 50-100 points. Set reminders.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't share card details</strong> - Never share card number, CVV, PIN, or OTP with
+                      anyone. Banks never ask these via call/email/SMS.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't ignore statements</strong> - Check every transaction. Report unknown charges
+                      within 60 days. Unnoticed fraud = your liability after period.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't lend your card</strong> - Your card, your responsibility. Any misuse by
+                      family/friends is your liability. Even add-on cards need caution.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't save CVV online</strong> - Never save CVV on shopping sites or browser. Re-enter
+                      for each transaction. Enables fraud if account hacked.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't close old cards hastily</strong> - Closing reduces total credit limit and credit
+                      age. Impacts score negatively. Keep old cards active with small purchases.
+                    </div>
+                  </li>
+                  <li class="flex items-start"><span class="mr-3 mt-1 text-red-500">✗</span>
+                    <div><strong>Don't convert small purchases to EMI</strong> - EMI on purchases below ₹5,000 not worth
+                      it. High processing fees and interest make it expensive.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- Documents Required Section -->
+      <section id="documents" class="py-20" style="background-color: #0a2463;">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #ffffff;">Documents Required by Bank</h2>
+            <p class="text-xl text-white mb-8">Select your preferred bank to view specific document requirements</p>
+            <p class="text-lg text-white">Click on any bank card below to see detailed documentation needed for credit
+              card application</p>
+          </div><!-- Bank Selection Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-12">
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="hdfc">
+              <img src="Bank Logo/hdfc.svg" alt="HDFC Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">HDFC Bank</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="icici">
+              <img src="Bank Logo/icici.svg" alt="ICICI Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">ICICI Bank</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="axis">
+              <img src="Bank Logo/axis.svg" alt="Axis Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">Axis Bank</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="kotak">
+              <img src="./Bank Logo/Kotak.svg" alt="Kotak Mahindra" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">Kotak Mahindra</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="indusind">
+              <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">IndusInd Bank</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="hsbc">
+              <img src="Bank Logo/hsbc.svg" alt="HSBC Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">HSBC India</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="idfc">
+              <img src="Bank Logo/idfc-first-bank.svg" alt="IDFC First Bank" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">IDFC First Bank</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="aditya">
+              <img src="Bank Logo/aditya-birla.svg" alt="Aditya Birla Capital" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">Aditya Birla Capital</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="tata">
+              <img src="Bank Logo/tata-capital.svg" alt="Tata Capital" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">Tata Capital</h3>
+            </div>
+
+            <div class="bank-card card-shadow rounded-xl p-6 bg-white hover-lift text-center cursor-pointer fade-in"
+              data-bank="bajaj">
+              <img src="Bank Logo/bajaj-finserv.svg" alt="Bajaj Finserv" class="mx-auto h-14 mb-3 object-contain">
+              <h3 class="font-bold text-lg" style="color:#0a2463;">Bajaj Finserv</h3>
+            </div>
+
+
+          </div><!-- Documents Container -->
+          <div id="documents-display" class="documents-container">
+            <div class="card-shadow rounded-xl p-8 bg-white">
+              <h3 id="selected-bank-name" class="text-3xl font-bold mb-8 text-center" style="color: #0a2463;"></h3>
+              <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                  <h4 class="text-xl font-bold mb-4 pb-2 border-b-2" style="color: #0a2463; border-color: #cddc39;">📋
+                    Identity Proof</h4>
+                  <ul id="identity-docs" class="space-y-2 text-gray-700"></ul>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-4 pb-2 border-b-2" style="color: #0a2463; border-color: #cddc39;">🏠
+                    Address Proof</h4>
+                  <ul id="address-docs" class="space-y-2 text-gray-700"></ul>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-4 pb-2 border-b-2" style="color: #0a2463; border-color: #cddc39;">💼
+                    Income Proof</h4>
+                  <ul id="income-docs" class="space-y-2 text-gray-700"></ul>
+                </div>
+              </div>
+              <div class="mt-8 p-6 rounded-lg" style="background-color: #f8f9fa;">
+                <h4 class="text-xl font-bold mb-4" style="color: #0a2463;">📌 Additional Notes</h4>
+                <ul id="additional-notes" class="space-y-2 text-gray-700"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- Balance Transfer Section -->
+      <section id="balance-transfer" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color: #0a2463;">Credit Card Balance Transfer</h2>
+            <p class="text-xl text-gray-600">Save on interest by transferring your high-interest credit card debt</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div class="fade-in">
+              <h3 class="text-3xl font-bold mb-6" style="color: #0a2463;">What is Balance Transfer?</h3>
+              <p class="text-gray-700 mb-4 leading-relaxed text-lg">Balance transfer is a facility that allows you to
+                transfer your outstanding credit card balance from one or multiple credit cards to another credit card,
+                typically with a lower interest rate. This helps you consolidate debt and save significantly on interest
+                charges.</p>
+              <p class="text-gray-700 mb-4 leading-relaxed text-lg">Instead of paying 36-48% annual interest on your
+                existing card, you can transfer the balance to a new card offering 0-18% interest for a promotional
+                period of 3-12 months. This gives you breathing room to pay off debt faster.</p>
+              <p class="text-gray-700 leading-relaxed text-lg">Most Indian banks charge a processing fee of 1-3% of the
+                transfer amount. Even with this fee, you save thousands in interest if you have significant outstanding
+                balance.</p>
+            </div>
+            <div class="card-shadow rounded-xl p-8 bg-gradient-to-br from-blue-50 to-white fade-in">
+              <h4 class="text-2xl font-bold mb-6" style="color: #0a2463;">Why Choose Balance Transfer?</h4>
+              <div class="space-y-4">
+                <div class="flex items-start"><span class="text-2xl mr-4">💰</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Lower Interest Rates</h5>
+                    <p class="text-gray-600">Save 50-80% on interest charges during promotional period</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">📊</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Debt Consolidation</h5>
+                    <p class="text-gray-600">Combine multiple card debts into single monthly payment</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">⏰</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Faster Debt Repayment</h5>
+                    <p class="text-gray-600">Pay more towards principal, less towards interest</p>
+                  </div>
+                </div>
+                <div class="flex items-start"><span class="text-2xl mr-4">📈</span>
+                  <div>
+                    <h5 class="font-bold text-lg mb-1" style="color: #0a2463;">Improve Credit Score</h5>
+                    <p class="text-gray-600">Better credit utilization after consolidation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-shadow rounded-xl p-8 mb-12 fade-in" style="background-color: #f8f9fa;">
+            <h3 class="text-3xl font-bold mb-8 text-center" style="color: #0a2463;">How Balance Transfer Works</h3>
+            <div class="grid md:grid-cols-5 gap-6">
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  1
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Check Eligibility</h4>
+                <p class="text-gray-600 text-sm">Verify credit score (700+) and existing card dues</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  2
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Apply Online</h4>
+                <p class="text-gray-600 text-sm">Submit application with existing card details</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  3
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Get Approved</h4>
+                <p class="text-gray-600 text-sm">Bank reviews and approves transfer limit</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  4
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Amount Transferred</h4>
+                <p class="text-gray-600 text-sm">New bank pays old card directly</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white"
+                  style="background-color: #0a2463;">
+                  5
+                </div>
+                <h4 class="font-bold text-lg mb-2" style="color: #0a2463;">Start Repayment</h4>
+                <p class="text-gray-600 text-sm">Pay EMIs at lower interest rate</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="card-shadow rounded-xl p-8 bg-white fade-in">
+              <h3 class="text-2xl font-bold mb-6" style="color: #0a2463;">✅ Benefits of Balance Transfer</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Significant Interest Savings:</strong> Save ₹10,000-50,000+ annually depending on
+                    outstanding amount. 0% introductory rate for 3-6 months common.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Single Monthly Payment:</strong> Consolidate 2-5 credit cards into one. Easier to track
+                    and manage. No more juggling multiple due dates.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Flexible Tenure Options:</strong> Choose repayment period from 6-36 months based on your
+                    capacity. Adjust EMI according to income.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Better Financial Planning:</strong> Fixed EMI helps in budgeting. Know exactly when debt
+                    will be cleared. No surprise interest charges.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Reduce Credit Utilization:</strong> Frees up old credit cards. Improves credit
+                    utilization ratio. Can boost CIBIL score by 20-50 points.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">✓</span>
+                  <div><strong>Quick Processing:</strong> Approval in 2-7 days. Amount credited directly to old card
+                    issuer. Instant relief from high interest.
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="card-shadow rounded-xl p-8 bg-white fade-in">
+              <h3 class="text-2xl font-bold mb-6" style="color: #0a2463;">⚠️ Important Considerations</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Processing Fees:</strong> Typically 1-3% of transfer amount. On ₹1 lakh transfer =
+                    ₹1,000-3,000 fee. Factor this into savings calculation.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Post-Promotional Rates:</strong> After 3-12 months, rate jumps to 18-36% p.a. Must clear
+                    balance during low-rate period to maximize benefit.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Credit Score Impact:</strong> New credit inquiry temporarily lowers score by 5-10 points.
+                    Also shows as new credit account initially.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Transfer Limits:</strong> Usually 75-80% of new card's limit available for transfer. ₹2
+                    lakh limit = ₹1.5-1.6 lakh max transfer.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Eligibility Criteria:</strong> Need good credit score (700+), stable income, and no
+                    payment defaults in last 12 months on existing cards.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1 text-orange-500">⚠</span>
+                  <div><strong>Restricted Usage:</strong> Some banks block purchases on balance transfer cards until 50%
+                    debt repaid. Limits spending flexibility.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-shadow rounded-xl p-8 fade-in" style="background-color: #f8f9fa;">
+            <h3 class="text-3xl font-bold mb-8 text-center" style="color: #0a2463;">Bank-wise Balance Transfer Offers
+              (Indicative)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr style="background-color: #0a2463; color: white;">
+                    <th class="p-4 text-left">Bank</th>
+                    <th class="p-4 text-left">Processing Fee</th>
+                    <th class="p-4 text-left">Introductory Rate</th>
+                    <th class="p-4 text-left">Duration</th>
+                    <th class="p-4 text-left">Post-Promo Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">HDFC Bank</td>
+                    <td class="p-4">1-2%</td>
+                    <td class="p-4">0-1.5% per month</td>
+                    <td class="p-4">3-12 months</td>
+                    <td class="p-4">3.5% per month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #ffffff;">
+                    <td class="p-4 font-bold">ICICI Bank</td>
+                    <td class="p-4">1-2.5%</td>
+                    <td class="p-4">0-1.25% per month</td>
+                    <td class="p-4">3-9 months</td>
+                    <td class="p-4">3.4% per month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">Axis Bank</td>
+                    <td class="p-4">1-2%</td>
+                    <td class="p-4">0-1.5% per month</td>
+                    <td class="p-4">3-12 months</td>
+                    <td class="p-4">3.5% per month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #ffffff;">
+                    <td class="p-4 font-bold">Kotak Mahindra</td>
+                    <td class="p-4">1.5-2.5%</td>
+                    <td class="p-4">0.75-1.5% per month</td>
+                    <td class="p-4">3-9 months</td>
+                    <td class="p-4">3.49% per month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">IndusInd Bank</td>
+                    <td class="p-4">1-2%</td>
+                    <td class="p-4">0-1.49% per month</td>
+                    <td class="p-4">6-12 months</td>
+                    <td class="p-4">3.5% per month</td>
+                  </tr>
+                  <tr class="border-b" style="background-color: #ffffff;">
+                    <td class="p-4 font-bold">SBI Cards</td>
+                    <td class="p-4">2-3%</td>
+                    <td class="p-4">0.99-1.99% per month</td>
+                    <td class="p-4">3-12 months</td>
+                    <td class="p-4">3.5% per month</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="p-4 font-bold">IDFC First Bank</td>
+                    <td class="p-4">1-2%</td>
+                    <td class="p-4">0-1.5% per month</td>
+                    <td class="p-4">3-9 months</td>
+                    <td class="p-4">3.49% per month</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm text-gray-500 mt-4 text-center">*Rates are indicative and subject to change. Check with
+              respective banks for current offers.</p>
+          </div>
+          <div class="card-shadow rounded-xl p-8 mt-8 fade-in bg-gradient-to-br from-yellow-50 to-white">
+            <h3 class="text-2xl font-bold mb-6" style="color: #0a2463;">💡 Pro Tips for Successful Balance Transfer</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <ul class="space-y-3">
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Calculate Total Cost:</strong> Add processing fee to total interest payable. Compare with
+                    current card cost to ensure genuine savings.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Pay Aggressively:</strong> Clear maximum debt during 0% period. Even ₹5,000 extra monthly
+                    makes huge difference in final cost.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Don't Close Old Cards:</strong> Keep old cards open with zero balance. Closing reduces total
+                    credit limit and hurts score.
+                  </div>
+                </li>
+              </ul>
+              <ul class="space-y-3">
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Avoid New Purchases:</strong> Use new card only for balance transfer, not fresh spending.
+                    Defeats the debt reduction purpose.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Set Up Auto-pay:</strong> Never miss EMI on balance transfer. Late payment = lose
+                    promotional rate + penalty charges.
+                  </div>
+                </li>
+                <li class="flex items-start"><span class="mr-3 mt-1" style="color: #cddc39;">→</span>
+                  <div>
+                    <strong>Plan Exit Strategy:</strong> If can't clear in promo period, research next balance transfer
+                    option 2 months before rate increase.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FAQ ITEM -->
+      <section id="frequently-asked-questions" class="faq-section">
+        <h1><strong>Frequently Asked Questions</strong></h1>
+
+        <div class="faq-grid">
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How does the credit card marketplace work?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              A credit card marketplace allows users to compare cards from multiple banks,
+              check eligibility, fees, rewards, and apply online instantly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I apply for a credit card on the marketplace?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Select a credit card, verify eligibility, fill personal and financial details,
+              submit documents, and complete the application digitally.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I know if I'm eligible for a credit card?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Eligibility depends on age, income, employment type, credit score,
+              and bank-specific requirements.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How can I improve my credit score?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Pay bills on time, keep credit utilization below 30%,
+              avoid multiple loan applications, and monitor your credit report.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What is a credit card marketplace?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              It is an online platform that aggregates credit card offers from
+              various banks to help users compare and apply easily.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Does applying for a card affect my credit score?<span>+</span></button>
+            <div class="faq-answer">A single application has minimal impact, but multiple applications in a short time
+              can reduce your score.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is the credit card marketplace free to use?<span>+</span></button>
+            <div class="faq-answer">Yes, using the marketplace to compare and apply for credit cards is completely free.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I apply for multiple credit cards?<span>+</span></button>
+            <div class="faq-answer">You can, but applying for many cards simultaneously may negatively affect your
+              credit score.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">How long does approval take?<span>+</span></button>
+            <div class="faq-answer">Approval time varies by bank and can range from instant approval to a few working
+              days.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Do I need a high credit score to apply?<span>+</span></button>
+            <div class="faq-answer">Some cards require a high score, but beginner and secured cards are available for
+              low scores.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What documents are required?<span>+</span></button>
+            <div class="faq-answer">Typically ID proof, address proof, income proof, and bank statements are required.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is my data safe on the marketplace?<span>+</span></button>
+            <div class="faq-answer">Yes, platforms use encryption and follow strict data security standards.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can students apply for credit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, student credit cards are available with limited credit limits.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What is a secured credit card?<span>+</span></button>
+            <div class="faq-answer">A secured credit card is backed by a fixed deposit and helps build credit history.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I track my application status?<span>+</span></button>
+            <div class="faq-answer">Yes, most marketplaces provide real-time application tracking.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What is credit utilization?<span>+</span></button>
+            <div class="faq-answer">It is the percentage of your available credit that you are currently using.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Are reward points transferable?<span>+</span></button>
+            <div class="faq-answer">This depends on the issuing bank’s reward program rules.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I close my credit card anytime?<span>+</span></button>
+            <div class="faq-answer">Yes, but closing old cards may affect your credit score.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What happens if I miss a payment?<span>+</span></button>
+            <div class="faq-answer">Missing payments may incur penalties and negatively affect your credit score.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is EMI available on credit cards?<span>+</span></button>
+            <div class="faq-answer">Yes, many cards allow purchases to be converted into EMIs.</div>
+          </div>
+
+        </div>
+      </section>
+      <nav id="navbar" class="w-full transition-all duration-300 bg-white/70 backdrop-blur-lg border-b border-white/30">
+        <div class="max-w-7xl mx-auto px-1 py-1">
+
+          <div class="flex justify-between items-center">
+            <!-- Mobile Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-[#001a4d]">
+            </button>
+          </div>
+        </div>
+      </nav>
+
+
+      <section class="partners-auto-slider">
+        <h3 class="partners-title">Our Trusted Banking Partners</h3>
+        <div class="logos-slider">
+          <div class="logos-track">
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bank Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+            <!-- Duplicate for infinite scroll -->
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bank Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+
+            <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+            <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+            <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+            <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+            <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+            <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+            <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+            <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+            <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+            <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+            <img src="./Bank Logo/incred.svg" alt="InCred" />
+            <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+            <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+            <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+            <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <script src="card.js"></script>
+  </body>
+
+</html>
+
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <div class="contact-left">
+      <p class="contact-subtitle">— CONTACT US —</p>
+      <h2 class="contact-title">
+        Don’t Bother Yourself with Loan Queries!
+      </h2>
+      <h3 class="contact-subtitle2">
+        Talk to our experts for any assistance.
+      </h3>
+
+      <p class="contact-desc">
+        SUM8 Services provides reliable loan advisory & financial
+        assistance. Reach out to us anytime for queries related to Personal
+        Loans, Business Loans, or Instant Credit solutions.
+      </p>
+
+      <div class="social-icons">
+        <a><i class="fa-brands fa-facebook-f"></i></a>
+        <a><i class="fa-brands fa-twitter"></i></a>
+        <a><i class="fa-brands fa-instagram"></i></a>
+        <a><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="contact-box">
+        <div class="icon-wrapper">📞</div>
+        <div>
+          <h4>Phone Number</h4>
+          <p>+91 9345678900</p>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="icon-wrapper">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>admin@sum8.in</p>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="icon-wrapper">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="icon-wrapper">🕒</div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Mon – Sat: 10 AM – 7 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--& ================= FOOTER ================= -->
+<footer class="footer-main">
+  <!-- TOP ROW -->
+  <div class="footer-row footer-top">
+    <div class="footer-col">
+      <h3>About Us</h3>
+      <p>
+        We are a leading NBFC providing quick and hassle-free personal loans
+        with the best interest rates in the market. Our mission is to make
+        finance accessible to everyone.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Fair Practice Code</a></li>
+        <li><a href="#">Grievance Redressal</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p><strong>Email:</strong> admin@sum8.in</p>
+      <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+      <p>
+        46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+        Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+        Hosur Road, Bengaluru, Karnataka – 560068
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="footer-row footer-bottom">
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="EMICalculator.html">EMI Calculator</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Loans -->
+    <div class="footer-col">
+      <h3>Loans</h3>
+      <ul>
+        <li><a href="PersonalLoan.html">Personal Loan</a></li>
+        <li><a href="BusinessLoan.html">Business Loan</a></li>
+        <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+        <li><a href="HomeLoan.html">Home Loan</a></li>
+        <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+        <li><a href="LAPLoan.html">Loan Against Property</a></li>
+      </ul>
+    </div>
+
+    <!-- Cards + Insurance (SAME COLUMN) -->
+    <div class="footer-col">
+      <h3>Cards</h3>
+      <ul>
+        <li><a href="CreditCard.html">Credit Card</a></li>
+        <li><a href="DebitCard.html">Debit Card</a></li>
+      </ul>
+
+      <h3 class="stacked-title">Insurance</h3>
+      <ul>
+        <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+        <li><a href="./InsurancePage/life_insurance.html">Life Insurance</a></li>
+        <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+  </div>
+</footer>
+
+
+</div>
+<script>
+
+
+  const defaultConfig = {
+    background_color: '#0a2463',
+    surface_color: '#ffffff',
+    text_color: '#333333',
+    button_color: '#cddc39',
+    accent_color: '#1e3a8a',
+    font_family: 'system-ui, -apple-system, sans-serif',
+    font_size: 16,
+    site_title: 'Credit Card Guide India',
+    hero_headline: 'Complete Credit Card Guide for India',
+    hero_subheadline: 'Everything you need to know about credit cards, eligibility, benefits, and bank requirements',
+    footer_text: '© 2024 Credit Card Guide India. All rights reserved.'
+  };
+
+  const bankDocuments = {
+    hdfc: {
+      name: 'HDFC Bank',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport',
+        'Utility Bills (Electricity/Gas - not older than 3 months)',
+        'Bank Account Statement (last 3 months)',
+        'Rental Agreement (registered)',
+        'Property Tax Receipt'
+      ],
+      income: [
+        'Salaried: Last 3 months salary slips',
+        'Salaried: Form 16 or IT Returns',
+        'Salaried: Bank statement showing salary credits (6 months)',
+        'Self-employed: IT Returns for last 2 years',
+        'Self-employed: GST Returns',
+        'Self-employed: Bank statement (6-12 months)',
+        'Business ownership proof for self-employed'
+      ],
+      notes: [
+        'Minimum income: ₹25,000/month for entry cards, ₹75,000/month for premium',
+        'CIBIL score of 750+ recommended',
+        'Existing HDFC account holders get preferential processing',
+        'Pre-approved offers available for savings account holders',
+        'All documents should be self-attested copies'
+      ]
+    },
+    icici: {
+      name: 'ICICI Bank',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID',
+        'Driving License',
+        'Government issued Photo ID'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport',
+        'Utility Bills (within 3 months)',
+        'Bank Statement (last 3 months)',
+        'Rental/Lease Agreement',
+        'Property Documents',
+        'Landline/Postpaid Mobile Bill'
+      ],
+      income: [
+        'Salaried: Latest 3 salary slips',
+        'Salaried: Last 6 months bank statement',
+        'Salaried: Form 16 / IT Returns',
+        'Self-employed: Last 2 years IT Returns with computation',
+        'Self-employed: Professional qualification certificates',
+        'Self-employed: Office address proof',
+        'Self-employed: 6-12 months bank statements'
+      ],
+      notes: [
+        'Minimum income ₹20,000/month for basic cards',
+        'Instant e-KYC available with Aadhaar + Video verification',
+        'Existing ICICI customers can apply through internet banking',
+        'Digital salary account integration for faster approval',
+        'Age: 21-65 years for salaried, 21-70 for self-employed'
+      ]
+    },
+    axis: {
+      name: 'Axis Bank',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License',
+        'Central/State Government Photo ID'
+      ],
+      address: [
+        'Aadhaar Card (with current address)',
+        'Passport',
+        'Utility Bills - Electricity/Water/Gas (not older than 2 months)',
+        'Bank Account Statement (3 months)',
+        'Telephone Bill (Landline)',
+        'Leave and License Agreement (registered)',
+        'Property/Municipal Tax Receipt'
+      ],
+      income: [
+        'Salaried: Last 3 months salary slips',
+        'Salaried: Bank statement reflecting salary (6 months)',
+        'Salaried: Form 16 or IT acknowledgement',
+        'Self-employed: 2 years audited financials/IT Returns',
+        'Self-employed: Business existence proof',
+        'Self-employed: Current account statement (1 year)',
+        'Professionals: Practice certificate/registration'
+      ],
+      notes: [
+        'Income criteria: ₹25,000-₹40,000/month depending on card variant',
+        'Co-branded cards (Flipkart, etc.) may have different criteria',
+        'Burgundy account holders get premium card access',
+        'Video KYC available for faster processing',
+        'Credit score 700+ for better approval odds'
+      ]
+    },
+    kotak: {
+      name: 'Kotak Mahindra Bank',
+      identity: [
+        'PAN Card (Compulsory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID',
+        'Driving License',
+        'NREGA Job Card with photograph'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport',
+        'Utility Bills (Electricity/Telephone/Gas - within 3 months)',
+        'Bank Statement (last 3 months)',
+        'Rental Agreement (registered)',
+        'Property Documents/Sale Deed',
+        'Employer Certificate (on letterhead)'
+      ],
+      income: [
+        'Salaried: 3 months latest salary slips',
+        'Salaried: 6 months bank statement',
+        'Salaried: Form 16 or IT Returns acknowledgement',
+        'Self-employed: Last 2 years IT Returns',
+        'Self-employed: Audited Financials',
+        'Self-employed: GST Registration Certificate',
+        'Self-employed: 12 months bank statement'
+      ],
+      notes: [
+        'Minimum monthly income: ₹30,000 for regular cards',
+        'Age requirement: 21-60 years for salaried',
+        'Kotak 811 account holders can apply instantly',
+        'Pre-approved offers based on account relationship',
+        'All documents must be valid and clearly legible'
+      ]
+    },
+    indusind: {
+      name: 'IndusInd Bank',
+      identity: [
+        'PAN Card (Mandatory for all)',
+        'Aadhaar Card',
+        'Valid Passport',
+        'Voter ID Card',
+        'Valid Driving License',
+        'Photo identity from employer (on letterhead)'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport',
+        'Recent Utility Bills (Electricity/Gas/Water - 3 months)',
+        'Bank Statement (latest 3 months)',
+        'Landline/Mobile Bill (postpaid)',
+        'Registered Lease/Rental Agreement',
+        'Property Tax Receipt/Documents'
+      ],
+      income: [
+        'Salaried: Latest 3 salary slips',
+        'Salaried: 6 months bank statement with salary credits',
+        'Salaried: Employment letter on company letterhead',
+        'Self-employed: IT Returns (last 2 years)',
+        'Self-employed: Profit & Loss and Balance Sheet',
+        'Self-employed: Professional tax receipt',
+        'Self-employed: Current account statement (1 year)'
+      ],
+      notes: [
+        'Monthly income requirement: ₹40,000+ for premium cards',
+        'Excellent cards for high spenders (Pinnacle, Legend)',
+        'Priority processing for salary account holders',
+        'May require fixed deposit for first-time applicants',
+        'Age: 21-65 years'
+      ]
+    },
+    hsbc: {
+      name: 'HSBC India',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID',
+        'Driving License',
+        'Any government-issued photo identity'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport (with current address)',
+        'Utility Bills - Electricity/Gas/Telephone (within 3 months)',
+        'Bank Statement (last 3 months)',
+        'Registered Rental/Lease Agreement',
+        'Property ownership documents',
+        'Employer address verification letter'
+      ],
+      income: [
+        'Salaried: Latest 3 months salary slips',
+        'Salaried: 6 months bank statement',
+        'Salaried: Form 16 or IT Returns',
+        'Salaried: Employment verification letter',
+        'Self-employed: Last 2-3 years IT Returns',
+        'Self-employed: CA certified financials',
+        'Self-employed: Business bank statements (1 year)',
+        'Self-employed: Professional practice certificate'
+      ],
+      notes: [
+        'Premium positioning - minimum income ₹50,000-₹1,00,000/month',
+        'Age: 21-60 years (salaried), 21-65 (self-employed)',
+        'Existing HSBC Premier customers get better rates',
+        'Focus on premium lifestyle and travel cards',
+        'Higher credit score requirement (750+)',
+        'International documentation accepted for NRIs'
+      ]
+    },
+    idfc: {
+      name: 'IDFC First Bank',
+      identity: [
+        'PAN Card (Compulsory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License',
+        'Government Photo ID'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport',
+        'Utility Bills (Electricity/Gas/Water - within 3 months)',
+        'Bank Account Statement (3 months)',
+        'Telephone Bill (Landline/Postpaid)',
+        'Rent Agreement (if rented)',
+        'Property Documents (if owned)'
+      ],
+      income: [
+        'Salaried: Last 3 months salary slips',
+        'Salaried: 6 months bank statement',
+        'Salaried: Form 16 / IT Returns',
+        'Self-employed: 2 years IT Returns with computation sheets',
+        'Self-employed: Audited Balance Sheet & P&L',
+        'Self-employed: GST Registration documents',
+        'Self-employed: Bank statement (6-12 months)'
+      ],
+      notes: [
+        'Entry-level cards start from ₹15,000/month income',
+        'FIRST WOW! credit card specifically for millennials',
+        'Fast approval process with digital verification',
+        'Savings account holders get priority',
+        'Age criteria: 21-60 years',
+        'Good option for first-time credit card users'
+      ]
+    },
+    aditya: {
+      name: 'Aditya Birla Capital Credit Cards',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License',
+        'Any valid Central/State Government Photo ID'
+      ],
+      address: [
+        'Aadhaar Card (with current address)',
+        'Passport',
+        'Utility Bills – Electricity/Water/Gas (not older than 3 months)',
+        'Bank Statement (latest 3–6 months)',
+        'Registered Rental Agreement',
+        'Property Ownership Documents',
+        'Postpaid Mobile or Landline Bill'
+      ],
+      income: [
+        'Salaried: Last 3 months salary slips',
+        'Salaried: Bank statement (last 6 months showing salary credit)',
+        'Salaried: Form 16 or latest IT acknowledgement',
+        'Self-employed: IT Returns for last 2 years',
+        'Self-employed: Audited financial statements',
+        'Self-employed: GST registration and returns (if applicable)',
+        'Self-employed: Bank statements (6–12 months)'
+      ],
+      notes: [
+        'Minimum income: ₹25,000–₹40,000/month (varies by card)',
+        'PAN is mandatory for all applicants',
+        'Faster approval for Aditya Birla Group employees',
+        'CIBIL score of 700+ preferred',
+        'Age eligibility: 21–60 years (self-employed up to 65)',
+        'Popular cards include Platinum and Gold variants',
+        'Instant approval possible through online application'
+      ]
+    },
+    tata: {
+      name: 'Tata Capital Credit Cards',
+      identity: [
+        'PAN Card (Mandatory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License',
+        'Any valid Government-issued Photo ID'
+      ],
+      address: [
+        'Aadhaar Card (current address)',
+        'Passport',
+        'Recent Utility Bills – Electricity/Gas/Water (within 3 months)',
+        'Latest Bank Statement (last 3–6 months)',
+        'Registered Rental Agreement',
+        'Property Tax Receipt or Ownership Proof',
+        'Postpaid Mobile or Landline Bill'
+      ],
+      income: [
+        'Salaried: Latest 3 salary slips',
+        'Salaried: Bank statement (6 months)',
+        'Salaried: Form 16 or IT Return acknowledgement',
+        'Self-employed: IT Returns for last 2 financial years',
+        'Self-employed: Audited balance sheet & P&L',
+        'Self-employed: GST registration and returns',
+        'Self-employed: Business bank statement (12 months)'
+      ],
+      notes: [
+        'Minimum income: ₹30,000–₹45,000/month depending on card type',
+        'Strong preference for applicants with stable employment',
+        'CIBIL score of 700+ recommended',
+        'Age eligibility: 21–60 years (self-employed up to 65)',
+        'Existing Tata Capital customers may receive pre-approved offers',
+        'Known for premium lifestyle and co-branded cards',
+        'Approval timelines vary based on income profile'
+      ]
+    },
+
+    bajaj: {
+      name: 'Bajaj Finserv',
+      identity: [
+        'PAN Card (Compulsory)',
+        'Aadhaar Card',
+        'Passport',
+        'Voter ID Card',
+        'Driving License',
+        'Government issued Photo ID'
+      ],
+      address: [
+        'Aadhaar Card',
+        'Passport (with address)',
+        'Utility Bills - Electricity/Gas/Water (within 3 months)',
+        'Bank Statement (3 months)',
+        'Telephone Bill (Landline/Postpaid)',
+        'Rent Agreement (if applicable)',
+        'Property Documents (if owned)'
+      ],
+      income: [
+        'Salaried: Last 3 months salary slips',
+        'Salaried: 6 months bank statement',
+        'Salaried: Form 16 or latest IT Returns',
+        'Self-employed: IT Returns (last 2 years)',
+        'Self-employed: Audited Balance Sheet',
+        'Self-employed: Profit & Loss Statement',
+        'Self-employed: GST Certificate and returns',
+        'Self-employed: Business bank statements'
+      ],
+      notes: [
+        'RBL Bank Bajaj Finserv co-branded cards',
+        'Pre-approved offers for existing EMI card users',
+        'Minimum income varies ₹20,000-₹50,000/month',
+        'Age: 23-60 years (specific to card type)',
+        'No-cost EMI facility on partner merchants',
+        'Easy upgrades for loyal customers'
+      ]
+    }
+  };
+
+  async function onConfigChange(config) {
+    const customFont = config.font_family || defaultConfig.font_family;
+    const baseSize = config.font_size || defaultConfig.font_size;
+    const baseFontStack = 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif';
+
+    document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+    const navbar = document.getElementById('navbar');
+    navbar.style.backgroundColor = config.background_color || defaultConfig.background_color;
+    navbar.style.color = config.surface_color || defaultConfig.surface_color;
+
+    const allNavLinks = navbar.querySelectorAll('a');
+    allNavLinks.forEach(link => {
+      link.style.color = config.surface_color || defaultConfig.surface_color;
+    });
+
+    document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+    document.getElementById('site-title').style.color = config.surface_color || defaultConfig.surface_color;
+    document.getElementById('site-title').style.fontSize = `${baseSize * 1.5}px`;
+
+    document.getElementById('hero-headline').textContent = config.hero_headline || defaultConfig.hero_headline;
+    document.getElementById('hero-headline').style.color = config.surface_color || defaultConfig.surface_color;
+    document.getElementById('hero-headline').style.fontSize = `${baseSize * 3.5}px`;
+
+    document.getElementById('hero-subheadline').textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+    document.getElementById('hero-subheadline').style.color = config.surface_color || defaultConfig.surface_color;
+    document.getElementById('hero-subheadline').style.fontSize = `${baseSize * 1.25}px`;
+
+    document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+    document.getElementById('footer-text').style.fontSize = `${baseSize * 0.875}px`;
+
+    const gradientBgs = document.querySelectorAll('.gradient-bg');
+    gradientBgs.forEach(el => {
+      el.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%)`;
+    });
+
+    const ctaButtons = document.querySelectorAll('a[href="#what-is"], a[href="#documents"]');
+    ctaButtons.forEach(btn => {
+      if (btn.textContent.includes('Learn') || btn.textContent.includes('Bank')) {
+        btn.style.backgroundColor = config.button_color || defaultConfig.button_color;
+        btn.style.color = config.background_color || defaultConfig.background_color;
+      }
+    });
+
+    const allBodyText = document.querySelectorAll('p, li, span, td, th');
+    allBodyText.forEach(el => {
+      if (!el.closest('.gradient-bg') && !el.style.fontSize) {
+        el.style.fontSize = `${baseSize}px`;
+      }
+    });
+  }
+
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange,
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.button_color || defaultConfig.button_color,
+            set: (value) => {
+              config.button_color = value;
+              window.elementSdk.setConfig({ button_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+        ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ])
+    });
+
+    onConfigChange(window.elementSdk.config);
+  }
+
+
+
+  window.addEventListener('scroll', function () {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+        }
+      }
+    });
+  });
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
+
+  const bankCards = document.querySelectorAll('.bank-card');
+  const documentsDisplay = document.getElementById('documents-display');
+  const selectedBankName = document.getElementById('selected-bank-name');
+  const identityDocs = document.getElementById('identity-docs');
+  const addressDocs = document.getElementById('address-docs');
+  const incomeDocs = document.getElementById('income-docs');
+  const additionalNotes = document.getElementById('additional-notes');
+
+  bankCards.forEach(card => {
+    card.addEventListener('click', function () {
+      const bankId = this.getAttribute('data-bank');
+      const bankData = bankDocuments[bankId];
+
+      bankCards.forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+
+      selectedBankName.textContent = bankData.name + ' - Required Documents';
+
+      identityDocs.innerHTML = bankData.identity.map(doc =>
+        `<li class="flex items-start"><span class="mr-2" style="color: #cddc39;">•</span>${doc}</li>`
+      ).join('');
+
+      addressDocs.innerHTML = bankData.address.map(doc =>
+        `<li class="flex items-start"><span class="mr-2" style="color: #cddc39;">•</span>${doc}</li>`
+      ).join('');
+
+      incomeDocs.innerHTML = bankData.income.map(doc =>
+        `<li class="flex items-start"><span class="mr-2" style="color: #cddc39;">•</span>${doc}</li>`
+      ).join('');
+
+      additionalNotes.innerHTML = bankData.notes.map(note =>
+        `<li class="flex items-start"><span class="mr-2" style="color: #cddc39;">→</span>${note}</li>`
+      ).join('');
+
+      documentsDisplay.classList.add('show');
+
+      setTimeout(() => {
+        documentsDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    });
+  });
+</script>
+<script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9b05bc96c4d63c01',t:'MTc2NjEzNTExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/card.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+<script src="PersonalLoan3.js"></script>
+<script src="nav.js"></script>
+</body>
+
+</html>

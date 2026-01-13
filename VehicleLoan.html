@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Loan | SUM8</title>
+
+  <link rel="stylesheet" href="./VehicleLoan.css" />
+  <link rel="stylesheet" href="./nav.css" />
+  <link rel="stylesheet" href="./calculator.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+  <!--& ================= TOP BAR ================= -->
+  <div class="top-bar">
+    <div class="company-name">
+      <img src="./Images/SUM8 Logo.png" alt="SUM8 Services Logo" class="company-logo" />
+      <div class="Comapany-name-tagline">
+        <div class="name">SUM8 Services</div>
+        <div class="tagline">Ashtamaya- The Sum of Trust</div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
+        </svg>
+        <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+      </div>
+      <div class="item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path
+            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        <span>admin@sum8.in</span>
+      </div>
+    </div>
+  </div>
+  <!--& ================= NAVIGATION ================= -->
+  <nav id="mainNav">
+    <div class="menu-toggle" id="mobile-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <ul class="nav-list">
+      <li><a href="./index.html">Home</a></li>
+      <!-- <li><a href="#about-section">About Us</a></li> -->
+
+      <!-- 🔽 Added Loans dropdown menu -->
+      <li class="dropdown">
+        <a href="#">Loans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </li>
+      <!-- Drop down for  Cards-->
+      <li class="dropdown">
+        <a href="#">Cards ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="CreditCard.html">Credit card</a></li>
+          <li><a href="DebitCard.html">Debit card</a></li>
+        </ul>
+      </li>
+      <!-- Drop down for  Insurance-->
+      <li class="dropdown">
+        <a href="#">Insurance ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </li>
+      <!-- <li><a href="#ourservice-section">Services</a></li> -->
+      <li><a href="#features">Features</a></li>
+      <li><a href="EMICalculator.html">EMI Calculator</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#FAQ">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!--&===================== HERO section  ==============================-->
+  <section class="vehicle-hero-section">
+    <div class="vehicle-content-wrapper">
+      <h1>Drive Home Your Dream Vehicle</h1>
+
+      <p class="vehicle-hero-subtext">
+        Fast and affordable vehicle loans for cars, bikes, and commercial
+        vehicles with quick approval and flexible EMI options.
+      </p>
+
+      <!-- Highlight Points -->
+      <ul class="vehicle-highlights">
+        <li><span class="vehicle-tick-icon">✔</span> Loan up to ₹50 Lakh</li>
+        <li>
+          <span class="vehicle-tick-icon">✔</span> Minimal Documentation
+        </li>
+        <li><span class="vehicle-tick-icon">✔</span> Quick Approval</li>
+        <li>
+          <span class="vehicle-tick-icon">✔</span> Best Rates on New & Used
+          Vehicles
+        </li>
+      </ul>
+
+      <button class="vehicle-cta-button">Apply Now</button>
+    </div>
+  </section>
+
+  <!--& ================== TRUSTED PARTNERS SLIDER ================== -->
+  <section class="partners-auto-slider">
+    <h3 class="partners-title">Our Trusted Banking Partners</h3>
+
+    <div class="logos-slider">
+      <div class="logos-track">
+        <img src="./Bank Logo/Kotak.svg" alt="Kotak_Bank_Logo" />
+        <img src="./Bank Logo/ICICI.svg" alt="ICICI_Bank_Logo" />
+        <img src="./Bank Logo/AXIS.svg" alt="Axis_Bank_Logo" />
+        <img src="./Bank Logo/HDFC.svg" alt="HDFC_Bank_Logo" />
+        <img src="./Bank Logo/ABCAPITAL.NS_BIG.png" alt="AdityaBirla_Logo" />
+        <img src="./Bank Logo/Finnable-logo-removebg-preview.png" alt="Finance_Logo" />
+        <img src="./Bank Logo/Induslnd.svg" alt="Induslnd_Logo" />
+        <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj_Logo" />
+        <img src="./Bank Logo/HSBC_BIG.png" alt="HSBC_logo" />
+        <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" alt="IDFC_Bank_Logo" />
+        <img src="./Bank Logo/Incred.svg" alt="Incred_Logo" />
+
+        <img src="./Bank Logo/logo.png" alt="Bank 13" />
+        <img src="./Bank Logo/LT Finance Logo - JPG 3 1.webp" alt="Bank 14" />
+        <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Bank 15" />
+        <img src="./Bank Logo/PPLPHARMA.NS_BIG.svg" alt="Bank 16" />
+        <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Bank 17" />
+
+        <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Bank 19" />
+
+        <!-- Duplicate again for smooth continuous loop -->
+        <img src="./Bank Logo/LT.svg" alt="L&T" />
+        <img src="./Bank Logo/Kotak.svg" alt="Kotak_Bank_Logo" />
+        <img src="./Bank Logo/ICICI.svg" alt="ICICI_Bank_Logo" />
+        <img src="./Bank Logo/AXIS.svg" alt="Axis_Bank_Logo" />
+        <img src="./Bank Logo/HDFC.svg" alt="HDFC_Bank_Logo" />
+        <img src="./Bank Logo/ABCAPITAL.NS_BIG.png" alt="Bank 6" />
+        <img src="./Bank Logo/Finnable-logo-removebg-preview.png" alt="Bank 7" />
+        <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bank 8" />
+        <img src="./Bank Logo/HSBC_BIG.png" alt="Bank 9" />
+        <img src="./Bank Logo/IDFCFIRSTB.NS_BIG.png" alt="Bank 10" />
+        <img src="./Bank Logo/Incred.png" alt="Bank 11" />
+
+        <img src="./Bank Logo/logo.png" alt="Bank 13" />
+        <img src="./Bank Logo/LT Finance Logo - JPG 3 1.webp" alt="Bank 14" />
+        <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Bank 15" />
+        <img src="./Bank Logo/PPLPHARMA.NS_BIG.svg" alt="Bank 16" />
+        <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Bank 17" />
+
+        <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Bank 19" />
+        <img src="./Bank Logo/cholamandalam-finance-seeklogo.png" alt="cholamandalam_logo">
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= VEHICLE LOAN – GET LOAN SECTION ================= -->
+  <section class="vehicle-get-loan" id="get-loan">
+    <div class="vehicle-getloan-container">
+      <!-- Left Content -->
+      <div class="vehicle-getloan-content">
+        <div class="vehicle-loan-tag"></div>
+
+        <h1>
+          Get Instant Vehicle Loan up to ₹50 Lakh — Fast Approval & Low EMIs
+        </h1>
+
+        <p>
+          Hassle-free car, bike, and commercial vehicle loans with quick
+          processing, minimal documentation, and attractive interest rates.
+        </p>
+
+        <div class="vehicle-getloan-features">
+          <div class="vehicle-getloan-feature">
+            <span class="vehicle-tick-circle">✔</span>
+            <span>Loan for New & Used Vehicles</span>
+          </div>
+
+          <div class="vehicle-getloan-feature">
+            <span class="vehicle-tick-circle">✔</span>
+            <span>Quick Approval & Same-Day Processing</span>
+          </div>
+
+          <div class="vehicle-getloan-feature">
+            <span class="vehicle-tick-circle">✔</span>
+            <span>Flexible Tenure up to 7 Years</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Vehicle Loan Form -->
+      <div class="vehicle-getloan-form">
+        <h3>Apply for Vehicle Loan</h3>
+
+        <form>
+          <input type="text" placeholder="Full Name" required />
+          <input type="tel" placeholder="Mobile Number" required />
+          <input type="email" placeholder="Email Address" required />
+
+          <select required>
+            <option>Select Employment Type</option>
+            <option>Salaried</option>
+            <option>Self-Employed</option>
+            <option>Business Owner</option>
+          </select>
+
+          <select required>
+            <option>Select Vehicle Type</option>
+            <option>New Car</option>
+            <option>Used Car</option>
+            <option>Two-Wheeler</option>
+            <option>Commercial Vehicle</option>
+          </select>
+
+          <select required>
+            <option>Select Loan Amount</option>
+            <option>₹50,000 - ₹1,00,000</option>
+            <option>₹1,00,000 - ₹5,00,000</option>
+            <option>₹5,00,000 - ₹10,00,000</option>
+            <option>₹10,00,000 - ₹20,00,000</option>
+            <option>₹20,00,000 - ₹30,00,000</option>
+            <option>₹30,00,000 - ₹50,00,000</option>
+          </select>
+
+          <select required>
+            <option>Select Bank / NBFC</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>AXIS Bank</option>
+            <option>Kotak Bank</option>
+            <option>Bajaj Finance</option>
+            <option>Fullerton India</option>
+            <option>Tata Capital</option>
+            <option>IndusInd Bank</option>
+            <option>Poonawalla Fincorp</option>
+          </select>
+
+          <button class="vehicle-submit-btn">Apply Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Bubble -->
+  <div class="chatbot-bubble chatbot-blink">💬</div>
+
+  <!-- &==================   bank Offer section ======================== -->
+
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <div class="offers-header">
+        <h2 style="margin: 10px">Find Best Vehicle Loan Offers</h2>
+      </div>
+
+      <div class="offers-list">
+        <!--^=============== HDFC Card =========================-->
+
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <span class="badge">100% Digital Process*</span>
+              <span class="badge">Quick Disbursal</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">Up to ~100% of car price</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">9.2% p.a onwards</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!--^=============== ICICI Card =========================-->
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/ICICI.svg" alt="ICICI bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <span class="badge">100% Digital Process*</span>
+              <span class="badge">Quick Disbursal</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">Up to ~100% of car price</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">8.5% p.a onwards</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">Upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+        <!--^============================ Axis Card =====================-->
+        <article class="offer-card">
+          <!-- TOP ROW: Logo & Badges -->
+          <div class="card-top-row">
+            <div class="bank-info">
+              <img src="./Bank Logo/AXIS.svg" alt="HDFC Bank" class="offer-logo" />
+            </div>
+
+            <div class="badges-container">
+              <span class="badge">Low Processing fee</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: Details & Button -->
+          <div class="card-bottom-row">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="data-label">Max. Loan Amt.</span>
+                <span class="data-value">Up to ~100% / used</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Rate of Interest</span>
+                <span class="data-value">8.8% p.a onwards</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Tenure upto</span>
+                <span class="data-value">1-7 Years</span>
+              </div>
+              <div class="data-item">
+                <span class="data-label">Processing Fee</span>
+                <span class="data-value">Upto 2%</span>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- *======= HIDDEN CARDS (Inside offers-list) ======= -->
+        <div class="extra-offers hidden">
+          <!--^============= Piramal  =========================== -->
+
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/PPLPHARMA.NS_BIG.png" class="offer-logo" alt="Piramal_Logo" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Max Loan Amount</span>
+                <span class="badge">100% Digital Process</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">Up to ₹50 Lac</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">9.5% p.a onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-5 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Upto 2.9%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!--^======================= Induslnd ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/INDUSINDBK.NS_BIG.png" class="offer-logo" alt="Induslnd Bank" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">~85–100% of ex-showroom price</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">10% p.a onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">1.4% - 3.5%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+          <!--^========================= KOTAK ==============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Kotak.svg" class="offer-logo" alt="Kotak Bank" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">100% Digital Process*</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">Up to ~100% / used</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">11.5% p.a onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-5 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">Upto 2%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+          <!--^======================= Poonawalla Fincrop  ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" class="offer-logo" alt="Poonawalla Fincorp" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+                <span class="badge">No Hidden Charges</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹75L</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">15% p.a. onwards</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-4 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">upto 3.5%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+
+          <!--^======================= Bajaj ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/Bajaj Finserv.svg" class="offer-logo" alt="Bajaj Finserv"
+                  style="width: 150px; height: 30px; object-fit: cover" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">Lowest Income requirement</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">₹80L</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">14% - 25%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-8 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">upto 4.7%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+
+
+
+          <!--^======================= Tata Capital ===============================-->
+          <article class="offer-card">
+            <div class="card-top-row">
+              <div class="bank-info">
+                <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.png" class="offer-logo" alt="Tata Capital"
+                  style="width: 150px; height: 30px; object-fit: cover" />
+              </div>
+              <div class="badges-container">
+                <span class="badge">100% Digital Process</span>
+                <span class="badge">Quick Disbursal</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="data-grid">
+                <div class="data-item">
+                  <span class="data-label">Max Loan</span>
+                  <span class="data-value">Up to ₹50 Lac</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">ROI</span>
+                  <span class="data-value">Starting from 9.5%</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Tenure</span>
+                  <span class="data-value">1-7 Years</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-label">Processing Fee</span>
+                  <span class="data-value">1% to 3%</span>
+                </div>
+              </div>
+
+              <div class="action-area">
+                <button class="apply-btn">Apply Now</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <!-- END extra-offers-->
+      </div>
+
+      <div class="offers-more" style="text-align: center; margin-top: 18px">
+        <button class="show-more">Show More Offers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <========================  EMI Calculator ===============================> -->
+
+  <section class="calculator" id="EMI-calculator">
+    <div class="calculator-container">
+      <h2 class="section-title">Calculate Your EMI</h2>
+
+      <div class="calculator-grid">
+        <!-- LEFT -->
+        <div>
+          <!-- Loan Amount -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Loan Amount</span>
+              <div class="inline-input">
+                ₹ <input id="loanAmountInput" value="5,00,000" />
+              </div>
+            </div>
+            <input type="range" id="loanAmount" min="100000" max="5000000" step="1" value="500000" />
+            <div class="min-max">
+              <span>₹1,00,000</span><span>₹50,00,000</span>
+            </div>
+          </div>
+
+          <!-- Tenure -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span style="display: flex; align-items: center;">
+                Loan Tenure
+                <div class="tenure-toggle">
+                  <span id="toggleYears" class="toggle-option active">Years</span>
+                  <span id="toggleMonths" class="toggle-option">Months</span>
+                </div>
+              </span>
+              <div class="inline-input">
+                <input type="number" id="tenureInput" value="3" /> <span id="tenureUnit"
+                  style="margin-left:4px; font-size:14px; color:#555;">yrs</span>
+              </div>
+            </div>
+            <input type="range" id="tenure" min="1" max="10" step="1" value="3" />
+            <div class="min-max"><span id="minTenure">1 year</span><span id="maxTenure">10 years</span></div>
+          </div>
+
+          <!-- Interest -->
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Interest Rate</span>
+              <div class="inline-input">
+                <input type="number" step="0.1" id="interestRateInput" value="9.3" />
+                %
+              </div>
+            </div>
+            <input type="range" id="interestRate" min="7" max="30" step="0.1" value="9.3" />
+            <div class="min-max">
+              <span>7% p.a.</span><span>30% p.a.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="emi-visual">
+          <div class="emi-circle">
+            <div class="emi-circle-inner">
+              <p>Monthly EMI</p>
+              <h3>₹ <span id="emiAmount">0</span></h3>
+            </div>
+          </div>
+
+          <div class="emi-summary">
+            <div>
+              <span>Principal</span>
+              <strong>₹ <span id="principalDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Interest</span>
+              <strong>₹ <span id="interestDisplay">0</span></strong>
+            </div>
+            <div>
+              <span>Total</span>
+              <strong>₹ <span id="totalDisplay">0</span></strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; font-size: 14px">
+            <span style="color: rgb(20 88 177); font-weight: 600">● Principal</span>
+            &nbsp;&nbsp;
+            <span style="color: #bed600; font-weight: 600">● Interest</span>
+          </div>
+
+          <!-- New Button -->
+          <button id="viewRepaymentScheduleBtn" class="view-schedule-btn">View Repayment Schedule</button>
+        </div>
+      </div>
+
+      <!-- Repayment -->
+      <!-- Repayment Schedule Modal -->
+      <div id="repaymentModal" class="repayment-modal">
+        <div class="repayment-modal-content">
+          <span class="close-modal">&times;</span>
+          <div class="repayment-schedule">
+            <h3>Repayment Schedule</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>EMI</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- &=============================== Feature section ==================================== -->
+
+  <section class="features" id="features">
+    <div class="features-container">
+      <h2 class="section-title">Why Choose Our Vehicle Loan?</h2>
+      <p class="subtext">
+        Enjoy fast approval, low interest rates, flexible EMIs, and financing
+        options for new, used, and commercial vehicles.
+      </p>
+
+      <div class="features-grid">
+        <!-- Fast Approval -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 
+            0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 
+            3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"></path>
+            </svg>
+          </div>
+          <h3>Fast Loan Approval</h3>
+          <p>
+            Instant approval with minimal waiting time. Get your loan
+            processed quickly for immediate vehicle purchase.
+          </p>
+        </div>
+
+        <!-- High LTV -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 
+            9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 
+            7.79-7 8.94V12H5V6.3l7-3.11v8.8z"></path>
+            </svg>
+          </div>
+          <h3>Up to 100% Funding</h3>
+          <p>
+            Get high loan-to-value (LTV) financing for new and used vehicles
+            with easy repayment options.
+          </p>
+        </div>
+
+        <!-- Low Interest -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 
+            0-1.09 1.01-1.85 2.7-1.85 
+            1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16
+            c-1.94.42-3.5 1.68-3.5 3.61 
+            0 2.31 1.91 3.46 4.7 4.13 
+            2.5.6 3 1.48 3 2.41 
+            0 .69-.49 1.79-2.7 1.79 
+            -2.06 0-2.87-.92-2.98-2.1h-2.2
+            c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15
+            c1.95-.37 3.5-1.5 3.5-3.55 
+            0-2.84-2.43-3.81-4.7-4.4z"></path>
+            </svg>
+          </div>
+          <h3>Low Interest Rates</h3>
+          <p>
+            Smart and affordable interest rates designed to reduce your EMI
+            burden effortlessly.
+          </p>
+        </div>
+
+        <!-- Flexible Tenure -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 
+            0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5
+            c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 
+            2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 
+            16H5V9h14v11z"></path>
+            </svg>
+          </div>
+          <h3>Flexible EMI Options</h3>
+          <p>
+            Select repayment tenure ranging from 12 to 84 months as per your
+            convenience.
+          </p>
+        </div>
+
+        <!-- Minimal Documents -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 
+            2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 
+            2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 
+            9H13z"></path>
+            </svg>
+          </div>
+          <h3>Minimal Documentation</h3>
+          <p>
+            Simple and quick documentation process makes your loan approval
+            faster.
+          </p>
+        </div>
+
+        <!-- No Hidden Charges -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 
+            12s4.48 10 10 10 10-4.48 
+            10-10S17.52 2 12 2zm-2 
+            15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 
+            8l-9 9z"></path>
+            </svg>
+          </div>
+          <h3>No Hidden Charges</h3>
+          <p>
+            Transparent loan processing with no hidden fees or additional
+            charges.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &  <========================  Vehicle Loan Eligibility ===============================> -->
+  <section class="eligibility" id="eligibility">
+    <div class="eligibility-container">
+      <h2 class="section-title">
+        Vehicle Loan Eligibility & Documents Required
+      </h2>
+
+      <div class="eligibility-grid">
+        <!-- SALARIED ELIGIBILITY -->
+        <div class="eligibility-card">
+          <h3>For Salaried Individuals</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 21 to 60 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum monthly income:
+              ₹15,000 – ₹20,000
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum 6 months in current
+              job
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Total work experience: 1
+              year+
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 650+ preferred
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Stable employment history
+            </li>
+          </ul>
+        </div>
+
+        <!-- SELF-EMPLOYED ELIGIBILITY -->
+        <div class="eligibility-card">
+          <h3>For Self-Employed / Business Owners</h3>
+          <ul>
+            <li><span class="tick-circle">✔</span> Age: 23 to 65 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Minimum annual income:
+              ₹2,50,000
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Business vintage: Minimum 2
+              years
+            </li>
+            <li><span class="tick-circle">✔</span> ITR for last 1–2 years</li>
+            <li>
+              <span class="tick-circle">✔</span> Credit Score: 650+ preferred
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Stable business cash flow
+            </li>
+          </ul>
+        </div>
+
+        <!-- DOCUMENTS REQUIRED -->
+        <div class="eligibility-card">
+          <h3>Documents Required</h3>
+          <ul>
+            <li>
+              <span class="tick-circle">✔</span> Aadhaar Card & PAN Card
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Latest 3–6 months Bank
+              Statements
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Salary Slips (Salaried)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Address Proof (Utility Bill /
+              Rental Agreement)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Passport-size Photograph
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Vehicle Quotation / Proforma
+              Invoice
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Receipt of booking/advance
+              payment
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> Registration Certificate (RC)
+              (for used cars)
+            </li>
+            <li><span class="tick-circle">✔</span> Vehicle insurance copy</li>
+            <li>
+              <span class="tick-circle">✔</span> Business Proof (if
+              applicable)
+            </li>
+            <li>
+              <span class="tick-circle">✔</span> ITR / GST Returns
+              (Self-Employed)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= VEHICLE LOAN BENEFITS SECTION ================= -->
+  <section class="home-benefits vehicle-benefits">
+    <div class="benefits-container">
+      <h2 class="benefits-title">Features & Benefits of Vehicle Loan</h2>
+      <p class="benefits-subtext">
+        Enjoy affordable vehicle financing with quick approvals, flexible
+        EMIs, and minimal documentation.
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">💰</span>
+          <h3>Competitive Interest Rates</h3>
+          <p>
+            Attractive interest rates on used car loans starting from
+            <strong>10% p.a.*</strong>.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">⏳</span>
+          <h3>Flexible Repayment Tenure</h3>
+          <p>
+            Choose convenient repayment options with flexible tenure of up to
+            <strong>48 months</strong>.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🚗</span>
+          <h3>Up to 85% Financing</h3>
+          <p>
+            Get up to <strong>85% financing</strong> on your pre-owned
+            vehicle’s value based on eligibility.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🖱️</span>
+          <h3>Easy Online Application</h3>
+          <p>
+            Apply in just a few clicks with our simple and hassle-free online
+            loan application process.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📄</span>
+          <h3>Minimal Documentation</h3>
+          <p>
+            Faster loan processing with minimal paperwork and easy
+            documentation requirements.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">⚡</span>
+          <h3>Quick Approvals & Disbursals</h3>
+          <p>
+            Enjoy fast loan approvals and quick disbursals, so you can drive
+            your car sooner.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🔔</span>
+          <h3>Regular Payment Reminders</h3>
+          <p>
+            Receive timely reminders and notifications to ensure you never
+            miss an EMI.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📊</span>
+          <h3>Transparent Loan Charges</h3>
+          <p>
+            No hidden costs or surprise fees. Enjoy complete transparency in
+            interest rates, processing charges, and repayment terms.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- &============================== points to keep on mind for VL ===============================-->
+
+  <section class="loan-points-section">
+    <div class="container">
+      <h2 class="section-title">
+        Points to Keep in Mind Before Taking a <span>Vehicle Loan</span>
+      </h2>
+
+      <ul class="loan-points-list">
+        <li>
+          <strong>Calculate the On-Road Cost:</strong>
+          Always budget for the total on-road price, which includes registration, road tax, and insurance, rather than
+          just the ex-showroom price. This will <span class="highlight">prevent funding gaps</span> at the time of
+          purchase.
+        </li>
+
+        <li>
+          <strong>Maximize Your Down Payment:</strong>
+          While 100% financing is often available, paying at least 20% upfront reduces your loan amount. This leads to a
+          <span class="highlight">lower interest burden</span> and more manageable monthly EMIs.
+        </li>
+
+        <li>
+          <strong>Choose the Right Tenure:</strong>
+          Vehicle loans typically range from 1 to 7 years. While longer tenures offer smaller EMIs, shorter tenures help
+          you pay off the debt faster and reduce the total interest paid.
+        </li>
+
+        <li>
+          <strong>Compare Interest Rate Types:</strong>
+          Decide between fixed and floating rates. Fixed rates provide certainty in repayments, whereas floating rates
+          may drop if market conditions improve.
+        </li>
+
+        <li>
+          <strong>Assess Depreciation vs. Loan Value:</strong>
+          A vehicle's value drops the moment it leaves the showroom. Ensure your loan tenure isn't so long that you end
+          up <span class="highlight">owing more than the car's resale value</span>.
+        </li>
+
+        <li>
+          <strong>Opt for Comprehensive Insurance:</strong>
+          Lenders usually mandate insurance. It is wise to include a "Zero-Depreciation" cover to protect your
+          investment fully in the event of an accident or total loss.
+        </li>
+
+        <li>
+          <strong>Understand Hypothecation:</strong>
+          Remember that the vehicle remains legally tied to the lender until the loan is closed. Ensure you obtain the
+          <span class="highlight">NOC (No Objection Certificate)</span> to remove the bank's name from your RC after
+          your final payment.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!--& ============================== VEHICLE LOAN FAQ SECTION ============================== -->
+
+  <section class="faq-section" id="FAQ">
+    <div class="container">
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">01</span>
+            <h3>Why should I choose your vehicle loan services?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            We offer attractive interest rates, fast approvals, flexible
+            repayment options, and hassle-free documentation. Our experts help
+            you choose the best loan solution for both new and used vehicles.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">02</span>
+            <h3>How much vehicle loan can I get approved for?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            You can get a vehicle loan of up to 90%–100% of the on-road price,
+            depending on the vehicle type, lender policy, income, and credit
+            score.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">03</span>
+            <h3>How fast can my vehicle loan be approved?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            With our quick processing and strong lender network, vehicle loans
+            can be approved within 24 hours, and in some cases, even on the
+            same day.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">04</span>
+            <h3>Can I get a loan for both new and used vehicles?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes. We provide loans for new cars, used cars, two-wheelers, and
+            commercial vehicles. Loan terms vary based on vehicle age and
+            condition.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">05</span>
+            <h3>Do I need a high credit score to get a vehicle loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            A good credit score helps secure better interest rates, but we
+            also assist applicants with average credit scores by connecting
+            them with suitable lenders and flexible options.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">06</span>
+            <h3>What documents are required for a vehicle loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Basic documents include PAN, Aadhaar, address proof, income proof,
+            bank statements, and vehicle quotation or invoice. Documentation
+            is kept minimal for faster approval.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">07</span>
+            <h3>Are there any prepayment or foreclosure charges?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Many lenders allow part-prepayment and foreclosure at low or zero
+            charges, especially on floating-rate vehicle loans. Charges, if
+            any, depend on lender policy.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span class="faq-number">08</span>
+            <h3>Can self-employed individuals apply for a vehicle loan?</h3>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-body">
+            Yes. Salaried and self-employed individuals, including business
+            owners and professionals, can apply by providing income proof and
+            bank statements showing stable earnings.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= CTA SECTION ================= -->
+  <section class="cta">
+    <div class="cta-container">
+      <h2>Ready to Get Your Vehicle Loan?</h2>
+      <p>
+        Join thousands of satisfied customers who got instant approval and
+        quick disbursal
+      </p>
+      <a href="#apply" class="cta-button">Apply Now - It's Free!</a>
+    </div>
+  </section>
+
+  <!-- &===================== CONTACT SECTION ===================== -->
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <p class="contact-subtitle">— CONTACT US —</p>
+        <h2 class="contact-title">
+          Don’t Bother Yourself with Loan Queries!
+        </h2>
+        <h3 class="contact-subtitle2">
+          Talk to our experts for any assistance.
+        </h3>
+
+        <p class="contact-desc">
+          SUM8 Services provides reliable loan advisory & financial
+          assistance. Reach out to us anytime for queries related to Personal
+          Loans, Business Loans, or Instant Credit solutions.
+        </p>
+
+        <div class="social-icons">
+          <a><i class="fa-brands fa-facebook-f"></i></a>
+          <a><i class="fa-brands fa-twitter"></i></a>
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-box">
+          <div class="icon-wrapper">📞</div>
+          <div>
+            <h4>Phone Number</h4>
+            <p>+91 9345678900</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>admin@sum8.in</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="icon-wrapper">🕒</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 10 AM – 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--& ================= FOOTER ================= -->
+  <footer class="footer-main">
+    <!-- TOP ROW -->
+    <div class="footer-row footer-top">
+      <div class="footer-col">
+        <h3>About Us</h3>
+        <p>
+          We are a leading NBFC providing quick and hassle-free personal loans
+          with the best interest rates in the market. Our mission is to make
+          finance accessible to everyone.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Fair Practice Code</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><strong>Email:</strong> admin@sum8.in</p>
+        <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+        <p>
+          46/2 BMR Enclave, Krishna Reddy Industrial Area,<br />
+          Garvebhavipalya, Near Nandi Toyota Showroom,<br />
+          Hosur Road, Bengaluru, Karnataka – 560068
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="footer-row footer-bottom">
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="EMICalculator.html">EMI Calculator</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Loans -->
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="PersonalLoan.html">Personal Loan</a></li>
+          <li><a href="BusinessLoan.html">Business Loan</a></li>
+          <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+          <li><a href="HomeLoan.html">Home Loan</a></li>
+          <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+          <li><a href="LAPLoan.html">Loan Against Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Cards + Insurance (SAME COLUMN) -->
+      <div class="footer-col">
+        <h3>Cards</h3>
+        <ul>
+          <li><a href="CreditCard.html">Credit Card</a></li>
+          <li><a href="DebitCard.html">Debit Card</a></li>
+        </ul>
+
+        <h3 class="stacked-title">Insurance</h3>
+        <ul>
+          <li><a href="./InsurancePage/health_insurance.html">Health Insurance</a></li>
+          <li><a href="./InsurancePage/LifeInsurance.html">Life Insurance</a></li>
+          <li><a href="./InsurancePage/car_insurance.html">Car Insurance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Copyrights © <span id="year"></span> Sum8. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ^ ===================== JS link =================================== -->
+  <script src="./VehicleLoan.js"></script>
+  <script src="./nav.js"></script>
+  <script src="./calculator.js"></script>
+</body>
+
+</html>

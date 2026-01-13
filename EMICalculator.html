@@ -1,0 +1,4537 @@
+<!doctype html>
+<html lang="en" class="h-auto">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>EMI Solutions - Flexible Payment Options</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ <!-- ===========================================
+    EXTERNAL DEPENDENCIES
+    ===========================================
+    Loading required libraries for PDF and Excel generation
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+
+
+  <style>
+/* & ================ Nav SECTION ================ */
+
+@media (max-width: 768px) {
+  .mobile-visible {
+    display: inline !important;
+  }
+}
+
+/*
+  ===========================================
+  MOBILE/TABLET STYLES (up to 1300px width)
+  ===========================================
+  All mobile/tablet styles apply up to 1300px width.
+  Desktop styles only apply above 1300px.
+*/
+@media (max-width: 1300px) {
+  html, body {
+    width: 100vw;
+    min-width: 0;
+    max-width: 100vw;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  .top-bar {
+    height: 60px;
+    padding: 0 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1100;
+  }
+  .company-logo {
+    height: 50px;
+  }
+  nav {
+    position: fixed !important;
+    top: 120px !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1050 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  /* We'll set padding dynamically via JS to match actual top-bar + nav heights */
+  /* Add minimal default to avoid layout shift */
+  #app-wrapper {
+    padding-top: 0 !important;
+  }
+  /* Remove margin from first section if present */
+  #app-wrapper > section:first-of-type {
+    margin-top: 0 !important;
+  }
+}
+
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  height: 68px;
+  padding: 0 20px;
+  font-size: 16px;
+  color: #555;
+  border-bottom: 1px solid #ddd;
+}
+.top-bar .company-name {
+  font-weight: bold;
+  font-weight: 800;
+  font-size: 26px;
+  color: #000;
+}
+.company-name {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000;
+  gap: 12px; /* space between logo and text */
+}
+.company-logo {
+  height: 65px; 
+  width: auto; 
+  object-fit: contain;
+  display: block;
+  margin-left: 120px;
+}
+/* Text container */
+.company-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+/* Main company name */
+.company-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #082362;
+}
+/* Tagline */
+.company-tagline {
+  font-size: 14px;
+  font-weight: 500;
+  color: #d4a017; 
+  margin-top: 2px;
+}
+.top-bar .info {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.top-bar .info .item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+/* Icons - simple inline svg for location and mail */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: #d9a534; 
+}
+
+/* Main nav styling */
+nav {
+  background: #003474; 
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  width: 100%;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+nav ul li a:hover {
+  color: #d9a534;
+}
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+}
+
+.dropdown a {
+  cursor: pointer;
+}
+
+/* Dropdown menu hidden by default */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+/* Dropdown menu items */
+.dropdown-menu li {
+  list-style: none;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f4f4f4;
+}
+
+/* Show dropdown on hover (for desktop) */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* 
+===========================================
+HAMBURGER MENU STYLES FOR MOBILE
+===========================================
+*/
+.hamburger-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: #003474;
+  top: 39px;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 5px 10px;
+  z-index: 1002;
+}
+
+.hamburger-menu:hover {
+  color: #d9a534;
+}
+
+nav.mobile-open {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background: #003474;
+  width: 100%;
+  padding: 0;
+  z-index: 999;
+}
+
+nav.mobile-open ul {
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+nav.mobile-open ul li {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav.mobile-open ul li a {
+  display: block;
+  padding: 15px 20px;
+  width: 100%;
+}
+
+/* 
+===========================================
+MEDIA QUERIES FOR TOP-BAR AND NAV
+===========================================
+*/
+
+/* Tablet and Below (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .top-bar {
+    padding: 0 15px;
+    height: px;
+  }
+  
+  .company-logo {
+    margin-left: 20px;
+    height: 55px;
+  }
+  
+  .company-title {
+    font-size: 22px;
+  }
+  
+  .top-bar .info {
+    gap: 20px;
+  }
+  
+  nav ul {
+    gap: 20px;
+  }
+  
+  nav ul li a {
+    font-size: 16px;
+  }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 0 12px;
+    height: 55px;
+  }
+  
+  .company-logo {
+    margin-left: 10px;
+    height: 45px;
+  }
+  
+  .company-text {
+    display: none;
+  }
+  
+  .company-title {
+    font-size: 18px;
+  }
+  
+  .top-bar .info {
+    display: none;
+  }
+  
+  .hamburger-menu {
+    display: block;
+  }
+  
+  nav {
+    display: none;
+    top: 55px;
+    position: fixed;
+  }
+  
+  nav.mobile-open {
+    display: flex;
+    top: 55px;
+  }
+  
+  nav ul {
+    gap: 0;
+    flex-direction: column;
+    padding: 0;
+  }
+  
+  nav ul li a {
+    font-size: 14px;
+    white-space: normal;
+    padding: 15px 20px;
+    display: block;
+  }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .top-bar {
+    height: 50px;
+    padding: 0 10px;
+  }
+  
+  .company-logo {
+    margin-left: 5px;
+    height: 40px;
+  }
+  
+  nav {
+    top: 50px;
+  }
+  
+  nav.mobile-open {
+    top: 50px;
+  }
+  
+  nav ul li a {
+    font-size: 12px;
+    padding: 12px 15px;
+  }
+  
+  .dropdown-menu {
+    min-width: 150px;
+  }
+}
+
+/* Extra Small (max-width: 360px) */
+@media (max-width: 360px) {
+  .top-bar {
+    height: 45px;
+  }
+  
+  .company-logo {
+    height: 35px;
+  }
+  
+  nav ul li a {
+    font-size: 11px;
+  }
+}
+/* Separate mobile hamburger section */
+.mobile-top-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-top-bar {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    height: 55px;
+    padding: 0 15px;
+    background: #0a2463;
+    position: fixed;
+    top: 65px;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    border-bottom: 1px solid #0a2463;
+  }
+
+  .hamburger-menu {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  /* push content down */
+  body {
+    padding-top: 55px;
+  }
+}
+
+/* 
+===========================================
+HERO SECTION WITH STICKY NAV
+===========================================
+*/
+.hero-section {
+  margin-top: 0; /* Nav is sticky, no need for margin */
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-section {
+    margin-top: 0;
+  }
+}
+
+
+/* 
+    ===========================================
+    EMI CALCULATOR SECTION
+    ===========================================
+    Advanced calculator with dual input methods
+    */
+    .calculator-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    
+    /* Input form area */
+    .calculator-inputs {
+      background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 26, 77, 0.08);
+      border: 1px solid rgba(0, 26, 77, 0.08);
+    }
+    
+    /* Individual input groups */
+    .input-group {
+      margin-bottom: 2rem;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 0.75rem;
+      color: #001a4d;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    
+    /* Container for slider and number input */
+    .input-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    /* Range slider styling */
+    .input-group input[type="range"] {
+      flex: 1;
+      height: 8px;
+      border-radius: 10px;
+      background: linear-gradient(to right, #001a4d 0%, #003d82 100%);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    
+    /* Custom thumb for Webkit browsers */
+    .input-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #001a4d;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 26, 77, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .input-group input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 6px 16px rgba(0, 26, 77, 0.4);
+    }
+    
+    /* Custom thumb for Firefox */
+    .input-group input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #001a4d;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 26, 77, 0.3);
+    }
+    
+    /* Number input field styling */
+    .input-group input[type="number"] {
+      width: 140px;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #001a4d;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .input-group input[type="number"]:focus {
+      outline: none;
+      border-color: #001a4d;
+      box-shadow: 0 0 0 4px rgba(0, 26, 77, 0.1);
+    }
+    
+    /* Value display showing min/current/max */
+    .value-display {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: #718096;
+      font-weight: 500;
+    }
+    
+    .current-value {
+      font-weight: 700;
+      color: #001a4d;
+      font-size: 1rem;
+    }
+    
+    /* 
+    ===========================================
+    RESULTS DISPLAY
+    ===========================================
+    Visual display of calculated EMI and breakdown
+    */
+    .calculator-results {
+      background: linear-gradient(135deg, #001a4d 0%, #003d82 100%);
+      padding: 2.5rem;
+      border-radius: 20px;
+      color: white;
+      box-shadow: 0 20px 60px rgba(0, 26, 77, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Decorative background pattern */
+    .calculator-results::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    
+    /* Main EMI display */
+    .result-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .result-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .result-label {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    
+    .result-value {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Breakdown grid */
+    .breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .breakdown-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .breakdown-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.05);
+    }
+    
+    .breakdown-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+    
+    /* 
+    ===========================================
+    PAYMENT SCHEDULE TABLE
+    ===========================================
+    Detailed month-by-month breakdown with current dates
+    */
+    .schedule-section {
+      margin-top: 3rem;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 26, 77, 0.08);
+      border: 1px solid rgba(0, 26, 77, 0.08);
+    }
+    
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    
+    .schedule-header h3 {
+      color: #001a4d;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    
+    /* Download buttons */
+    .download-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .download-btn {
+      padding: 0.875rem 1.75rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .download-btn.pdf {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: white;
+    }
+    
+    .download-btn.excel {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: white;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    
+    .download-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    /* Schedule table wrapper for horizontal scroll */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 26, 77, 0.08);
+    }
+    
+    /* Schedule table styling */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    
+    .schedule-table thead {
+      background: linear-gradient(135deg, #001a4d 0%, #003d82 100%);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    
+    .schedule-table th {
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    
+    .schedule-table td {
+      padding: 1.125rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+      color: #2d3748;
+    }
+    
+    .schedule-table tbody tr {
+      transition: all 0.2s ease;
+    }
+    
+    .schedule-table tbody tr:hover {
+      background: linear-gradient(to right, #f8fafb 0%, #ffffff 100%);
+      transform: scale(1.01);
+    }
+    
+    .schedule-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    /* Right-align numeric columns */
+    .schedule-table td:not(:first-child):not(:nth-child(2)) {
+      text-align: right;
+      font-weight: 600;
+      color: #001a4d;
+    }
+    
+    /* Highlight date column */
+    .schedule-table td:nth-child(2) {
+      color: #003d82;
+      font-weight: 600;
+    }
+
+    /* Tenure type toggle buttons */
+    .tenure-type-toggle {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tenure-type-btn {
+      flex: 1;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid #e2e8f0;
+      background: white;
+      color: #718096;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .tenure-type-btn:hover {
+      border-color: #001a4d;
+      color: #001a4d;
+    }
+
+    .tenure-type-btn.active {
+      background: linear-gradient(135deg, #001a4d 0%, #003d82 100%);
+      color: white;
+      border-color: #001a4d;
+    }
+
+    /* View toggle buttons for schedule */
+    .view-toggle {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .view-toggle-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e2e8f0;
+      background: white;
+      color: #718096;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .view-toggle-btn:hover {
+      border-color: #001a4d;
+      color: #001a4d;
+    }
+
+    .view-toggle-btn.active {
+      background: linear-gradient(135deg, #001a4d 0%, #003d82 100%);
+      color: white;
+      border-color: #001a4d;
+    }
+
+    /* Year row styling */
+    .year-row {
+      background: linear-gradient(to right, #f0f4f8 0%, #ffffff 100%);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .year-row:hover {
+      background: linear-gradient(to right, #e2e8f0 0%, #f8fafb 100%);
+    }
+
+    .year-row td:first-child {
+      text-align: center;
+      padding: 1.25rem 1.5rem !important;
+    }
+
+    .expand-icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      line-height: 24px;
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+      color: #001a4d;
+    }
+
+    .year-row.expanded .expand-icon {
+      transform: rotate(90deg);
+    }
+
+    .month-row {
+      display: none;
+      background: #fafbfc;
+    }
+
+    .month-row.visible {
+      display: table-row;
+    }
+
+    .month-row td {
+      padding: 0.875rem 1.5rem !important;
+      padding-left: 4rem !important;
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    /* Pie chart styling */
+    #principal-interest-chart {
+      max-width: 280px !important;
+      margin: 0 auto !important;
+    }
+    
+
+
+
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .slide-in-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+    }
+    
+    .gradient-overlay {
+      background: linear-gradient(135deg, rgba(0, 26, 77, 0.95) 0%, rgba(0, 40, 100, 0.9) 100%);
+    }
+    
+    .section-padding {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+    
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+    
+    .badge-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: .7;
+      }
+    }
+    
+    .secondary-cta {
+      color: #ffffff;
+      border-color: #ffffff;
+      background: transparent;
+    }
+    
+    .secondary-cta-final {
+      color: #ffffff;
+      border-color: #ffffff;
+      background: transparent;
+    }
+    
+    .icon-wrapper svg {
+      color: #001a4d;
+    }
+    
+    .section-badge {
+      background: #e0e7ff;
+      color: #001a4d;
+    }
+    
+    .popular-badge {
+      background: #84cc16;
+      color: #ffffff;
+    }
+    
+    .verified-badge {
+      background: #001a4d;
+      color: #ffffff;
+    }
+    
+    .offer-badge {
+      background: #84cc16;
+      color: #ffffff;
+    }
+    
+    .expires-badge {
+      background: rgba(0, 26, 77, 0.1);
+      color: #001a4d;
+    }
+    
+    .tag-badge {
+      background: #e0e7ff;
+      color: #001a4d;
+    }
+    
+    .hero-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #001a4d;
+    }
+    
+    .icon-circle {
+      background: #84cc16;
+      color: #ffffff;
+    }
+    
+    .progress-bar {
+      background: rgba(30, 58, 138, 0.1);
+    }
+    
+    .progress-fill {
+      background: #84cc16;
+    }
+    
+    .stat-card {
+      background: rgba(0, 26, 77, 0.05);
+      color: #001a4d;
+    }
+    
+    .step-number {
+      background: #84cc16;
+      color: #ffffff;
+    }
+    
+    .icon-box {
+      background: #e0e7ff;
+      color: #001a4d;
+    }
+    
+    .feature-box {
+      background: rgba(0, 26, 77, 0.02);
+    }
+    
+    .example-box {
+      background: #f0f4ff;
+    }
+    
+    .emi-highlight {
+      color: #84cc16;
+    }
+    
+    .usecase-item {
+      background: rgba(0, 26, 77, 0.02);
+    }
+    
+    .usecase-item svg {
+      color: #84cc16;
+    }
+    
+    .types-section {
+      background: #f8fafc;
+    }
+    
+    .discount-banner {
+      background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
+      color: #ffffff;
+    }
+    
+    .offer-header {
+      background: rgba(0, 26, 77, 0.02);
+    }
+    
+    .promo-banner {
+      background: linear-gradient(135deg, #001a4d 0%, #003d7a 100%);
+      color: #ffffff;
+    }
+    
+    .subscribe-input {
+      background: #ffffff;
+      color: #001a4d;
+      border: 2px solid transparent;
+    }
+    
+    .subscribe-input::placeholder {
+      color: rgba(0, 26, 77, 0.5);
+    }
+    
+    .subscribe-input:focus {
+      border-color: #84cc16;
+    }
+    
+
+    
+    .divider {
+      border-bottom: 2px solid #e0e7ff;
+    }
+    
+    .cta-section {
+      position: relative;
+      background: #001a4d;
+    }
+
+
+
+
+/* 
+    ===========================================
+    FAQ SECTION
+    ===========================================
+    Expandable accordion for FAQs
+    */
+    .faq-container {
+      margin-top: 3rem;
+    }
+    
+    .faq-item {
+      background: white;
+      margin-bottom: 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 26, 77, 0.08);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .faq-item:hover {
+      box-shadow: 0 8px 30px rgba(0, 26, 77, 0.12);
+      border-color: rgba(0, 26, 77, 0.1);
+    }
+    
+    .faq-question {
+      padding: 1.75rem 2rem;
+      background: linear-gradient(135deg, #001a4d 0%, #003d82 100%);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      gap: 1rem;
+    }
+    
+    .faq-question:hover {
+      background: linear-gradient(135deg, #003d82 0%, #001a4d 100%);
+    }
+    
+    .faq-icon {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+      padding: 0 2rem;
+      background: linear-gradient(to bottom, #f8fafb 0%, #ffffff 100%);
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 800px;
+      padding: 2rem;
+    }
+    
+    .faq-answer p {
+      color: #2d3748;
+      line-height: 1.8;
+      font-size: 1.15rem;
+    }
+ 
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    padding: 50px 20px;
+  }
+}
+
+
+/*& ================== PARTNERS AUTO SLIDER ================== */
+.partners-auto-slider {
+  background: #f8f9fa;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.partners-title {
+  font-size: 40px;
+  color: #082362;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.logos-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.logos-track {
+  display: flex;
+  gap: 50px;
+  white-space: nowrap;
+  animation: scrollLeft 25s linear infinite;
+}
+
+.logos-track img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(0);
+  transition: 0.3s ease;
+}
+
+.logos-track img:hover {
+  transform: scale(1.1);
+}
+
+/* Infinite Scrolling Animation */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-220%);
+  }
+}
+/* Address spacing */
+.address {
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    padding: 50px 20px;
+  }
+}
+
+/*&===================== CTA Section ===========================================*/
+      .cta {
+        padding: 4rem 2rem;
+         background: linear-gradient(
+          135deg,
+          var(--gradient-start) 0%,
+          #081a38 100%
+        ); 
+       
+        background-size: cover;
+      
+        
+        color: var(--bg);
+        text-align: center;
+      }
+
+      .cta-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+      }
+
+      .cta-button {
+        /* background: var(--white); */
+        background: #bed600;
+        color: #082362;
+        padding: 1rem 3rem;
+        border: none;
+        border-radius: 40px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+
+      /*& ===================== CONTACT SECTION ===================== */
+.contact-section{
+  background:#052b52;
+  padding:70px 20px;
+  color:#fff;
+  /* font-family:"Poppins", sans-serif; */
+}
+
+.contact-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.contact-left{
+  flex:1;
+  min-width:300px;
+}
+
+.contact-subtitle{
+  color:#feb704;
+  font-weight:600;
+  margin-bottom:12px;
+  letter-spacing:2px;
+}
+
+.contact-title{
+  font-size:38px;
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:10px;
+}
+
+.contact-subtitle2{
+  font-size:20px;
+  font-weight:600;
+  color:#d0e2ff;
+  margin-bottom:18px;
+}
+
+.contact-desc{
+  font-size:16px;
+  line-height:1.7;
+  color:#d9e6ff;
+  max-width:550px;
+  margin-bottom:25px;
+}
+
+.social-icons{
+  display:flex;
+  gap:15px;
+}
+
+.social-icons a{
+  width:40px;
+  height:40px;
+  background:#0d3b6b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  background:#feb704;
+  color:#06295d;
+}
+
+/* RIGHT SIDE */
+.contact-right{
+  flex:1;
+  min-width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-box{
+  display:flex;
+  gap:18px;
+  background:#0d3a66;
+  padding:20px;
+  border-radius:10px;
+  align-items:center;
+  transition:0.3s;
+}
+
+.contact-box:hover{
+  transform:translateX(6px);
+  background:#114a87;
+}
+
+.icon-wrapper{
+  background:#fff;
+  width:55px;
+  height:55px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  color:#003474;
+  font-weight:700;
+}
+
+.contact-box h4{
+  margin:0;
+  font-size:18px;
+  font-weight:600;
+}
+
+.contact-box p{
+  margin:2px 0 0;
+  color:#d5e3ff;
+}
+
+/* Responsive */
+@media(max-width:800px){
+  .contact-container{
+    flex-direction:column;
+    text-align:left;
+  }
+  .contact-title{
+    font-size:28px;
+  }
+}
+
+
+
+
+/* &===================   footer section ============================================== */
+/* ================= FOOTER (FINAL – SINGLE SOURCE OF TRUTH) ================= */
+
+.footer-main {
+  background: #001a4d;
+  color: #ffffff;
+  padding: 70px 40px 60px;
+  font-size: 14px;
+}
+
+/* Shared grid */
+.footer-row {
+  display: grid;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+/* Top row: About | Legal | Contact */
+.footer-top {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 40px;
+}
+
+/* Bottom row: Quick Links | Loans | Cards + Insurance */
+.footer-bottom {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Columns */
+.footer-col h3 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 14px;
+
+}
+
+.footer-col p {
+  line-height: 1.7;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 9px;
+}
+
+.footer-col ul li a {
+  color: #dbe4ff;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #bed600;
+}
+
+/* Cards + Insurance stacked spacing */
+.stacked-title {
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    padding: 50px 20px;
+  }
+}
+
+/* 
+===========================================
+MEDIA QUERIES FOR CALCULATOR SECTION
+===========================================
+*/
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .calculator-inputs {
+    padding: 2rem;
+  }
+  
+  .calculator-results {
+    padding: 2rem;
+  }
+  
+  .schedule-section {
+    margin-top: 2rem;
+    padding: 2rem;
+  }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  .calculator-inputs {
+    padding: 1.5rem;
+  }
+  
+  .input-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .input-group label {
+    font-size: 0.85rem;
+  }
+  
+  .input-controls {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .input-group input[type="number"] {
+    width: 100%;
+  }
+  
+  .calculator-results {
+    padding: 1.5rem;
+  }
+  
+  .result-item {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .result-label {
+    font-size: 0.85rem;
+  }
+  
+  .result-value {
+    font-size: 2rem;
+  }
+  
+  .breakdown {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .schedule-section {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+  }
+  
+  .schedule-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .schedule-header h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0;
+  }
+  
+  .download-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.85rem;
+  }
+  
+  .view-toggle {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  .view-toggle-btn {
+    flex: 1;
+    font-size: 0.8rem;
+    padding: 0.6rem 1rem;
+  }
+  
+  .schedule-table {
+    font-size: 0.75rem;
+  }
+  
+  .schedule-table th {
+    padding: 0.75rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .schedule-table td {
+    padding: 0.75rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .calculator-inputs {
+    padding: 1.25rem;
+  }
+  
+  .input-group {
+    margin-bottom: 1.25rem;
+  }
+  
+  .input-group label {
+    font-size: 0.8rem;
+  }
+  
+  .value-display {
+    font-size: 0.7rem;
+  }
+  
+  .calculator-results {
+    padding: 1.25rem;
+  }
+  
+  .result-item {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .result-label {
+    font-size: 0.75rem;
+  }
+  
+  .result-value {
+    font-size: 1.75rem;
+  }
+  
+  .breakdown-item {
+    padding: 1rem;
+  }
+  
+  .breakdown-value {
+    font-size: 1.35rem;
+  }
+  
+  #pie-chart-container {
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .schedule-section {
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  
+  .schedule-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .download-btn {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.75rem;
+  }
+  
+  .view-toggle-btn {
+    font-size: 0.7rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .schedule-table {
+    font-size: 0.65rem;
+  }
+  
+  .schedule-table th {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.65rem;
+  }
+  
+  .schedule-table td {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* Extra Small (max-width: 360px) */
+@media (max-width: 360px) {
+  .calculator-inputs {
+    padding: 1rem;
+  }
+  
+  .input-group {
+    margin-bottom: 1rem;
+  }
+  
+  .calculator-results {
+    padding: 1rem;
+  }
+  
+  .result-value {
+    font-size: 1.5rem;
+  }
+  
+  .schedule-section {
+    padding: 1rem;
+  }
+  
+  .schedule-header h3 {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 65px;
+    padding: 0 12px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .company-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .company-logo {
+    height: 38px;
+    margin-left: 0;
+  }
+
+  .company-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .company-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #082362;
+  }
+
+  .company-tagline {
+    font-size: 16px;
+    font-weight: 500;
+    color: #d4a017;
+  }
+
+
+  /* Hide desktop-only info */
+  .top-bar .info {
+    display: none;
+  }
+}
+
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full smooth-scroll">
+  <div id="app-wrapper" class="w-full h-full">
+
+    
+    <!--& ================= TOP BAR ================= -->
+    <div class="top-bar">
+      <div class="company-name">
+        <img
+          src="./Images/SUM8 Logo.png"
+          alt="SUM8 Services Logo"
+          class="company-logo"
+        />
+
+        <div class="company-text">
+          <span class="company-title">SUM8 Services</span>
+          <span class="company-tagline">Ashtamaya – The Sum of Trust</span>
+        </div>
+          <!-- Always visible on mobile -->
+      </div>
+      <div class="info">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"
+            />
+          </svg>
+          <span>BMR Enclave, Kudlugate, Bangalore, Karnataka,IN</span>
+        </div>
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+            />
+          </svg>
+          <span>admin@sum8.in</span>
+        </div>
+      </div>
+    </div>
+    <!-- MOBILE TOP BAR (SEPARATE) -->
+<div class="mobile-top-bar">
+  <button class="hamburger-menu" id="hamburgerBtn">≡</button>
+</div>
+
+    <!--& ================= NAVIGATION ================= -->
+    <nav id="mainNav">
+      <ul>
+        <li><a href="./index.html">Home</a></li>        
+        <!-- 🔽 Added Loans dropdown menu -->
+        <li class="dropdown">
+          <a href="#">Loans</a>
+          <ul class="dropdown-menu">
+            <li><a href="PersonalLoan.html">Personal Loan</a></li>
+            <li><a href="BusinessLoan.html">Business Loan</a></li>
+            <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+            <li><a href="HomeLoan.html">Home Loan</a></li>
+            <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+            <li><a href="LAPLoan.html">Loan Against Property</a></li>
+          </ul>
+        </li>
+
+        <!-- Drop down for  Cards-->
+        <li class="dropdown">
+          <a href="#CARDS">Cards</a>
+          <ul class="dropdown-menu">
+            <li><a href="CreditCard.html">Credit card</a></li>
+            <li><a href="DebitCard.html">Debit card</a></li>
+          </ul>
+        </li>
+        <!-- Drop down for  Insurance-->
+        <li class="dropdown">
+          <a href="#INSURANCE">Insurance</a>
+          <ul class="dropdown-menu">
+            <li><a href="Health Insurance">Health Insurance</a></li>
+            <li><a href="Car Insurance">Car Insurance</a></li>
+            <li><a href="Life Insurance">Life Insurance</a></li>
+
+          </ul>
+        </li>
+        
+        <li><a href="#overview">What is EMI?</a></li>
+        <li><a href="#types">Types of EMI Options</a></li>
+        <li><a href="#offers">EMI Offers & Deals</a></li>
+        <li><a href="#calculator">Calculate EMI</a></li>
+        <li><a href="#cta-section">Get Started</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Hero Section -->
+   <section class="hero-section relative overflow-hidden">
+    <div class="gradient-overlay absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-32">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="text-white fade-in-up">
+       <div class="inline-flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2 mb-6 backdrop-blur-sm"><span class="w-2 h-2 bg-green-400 rounded-full badge-pulse"></span> <span class="text-sm font-medium">Trusted by 10M+ Customers</span>
+       </div>
+       <h2 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6 leading-tight">Flexible EMI Solutions for Every Need</h2>
+       <p id="hero-subtitle" class="text-xl mb-8 opacity-90">Transform your purchases into easy monthly installments. Zero documentation, instant approval, and competitive rates.</p>
+       <div class="flex flex-wrap gap-4"><button id="cta-primary" class="cta-button px-8 py-4 rounded-xl font-bold text-lg shadow-2xl transition-all transform hover:scale-105">Explore EMI Options</button> <button class="secondary-cta px-8 py-4 rounded-xl font-bold text-lg border-2 transition-all hover:bg-white hover:bg-opacity-10">Learn More</button>
+       </div>
+       <div class="grid grid-cols-3 gap-6 mt-12">
+        <div class="text-center">
+         <div class="text-3xl font-bold mb-1">
+          0%
+         </div>
+         <div class="text-sm opacity-80">
+          Processing Fee
+         </div>
+        </div>
+        <div class="text-center border-l border-r border-white border-opacity-30">
+         <div class="text-3xl font-bold mb-1">
+          24/7
+         </div>
+         <div class="text-sm opacity-80">
+          Support
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl font-bold mb-1">
+          100%
+         </div>
+         <div class="text-sm opacity-80">
+          Digital
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="hidden md:block fade-in">
+       <div class="hero-card rounded-3xl p-8 shadow-2xl backdrop-blur-md">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="icon-circle p-3 rounded-full">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div>
+          <div class="font-bold text-lg">
+           Instant Approval
+          </div>
+          <div class="text-sm opacity-70">
+           Get approved in 2 minutes
+          </div>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="flex justify-between items-center"><span class="text-sm">Credit Limit</span> <span class="font-bold">₹5,00,000</span>
+         </div>
+         <div class="progress-bar h-2 rounded-full overflow-hidden">
+          <div class="progress-fill h-full rounded-full" style="width: 60%"></div>
+         </div>
+         <div class="flex justify-between text-xs opacity-70"><span>₹3,00,000 Used</span> <span>₹2,00,000 Available</span>
+         </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-6">
+         <div class="stat-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold mb-1">
+           6-24
+          </div>
+          <div class="text-xs opacity-70">
+           Months Tenure
+          </div>
+         </div>
+         <div class="stat-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold mb-1">
+           8.5%
+          </div>
+          <div class="text-xs opacity-70">
+           Interest Rate
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- EMI Overview Section -->
+   <section id="overview" class="section-padding">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in-up">
+      <div class="inline-block section-badge px-4 py-2 rounded-full text-sm font-semibold mb-4">
+       Understanding EMI
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">What is EMI &amp; How Does It Work?</h2>
+      <p class="text-lg max-w-3xl mx-auto opacity-80">Equated Monthly Installment (EMI) is a fixed payment made by borrowers to lenders on a specified date each month, enabling affordable purchases through structured repayment.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="overview-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="icon-wrapper mb-6">
+        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3">Fixed Monthly Payments</h3>
+       <p class="opacity-80">Pay the same amount every month throughout the loan tenure, making budgeting simple and predictable.</p>
+      </div>
+      <div class="overview-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="icon-wrapper mb-6">
+        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3">Principal + Interest</h3>
+       <p class="opacity-80">Each EMI consists of both principal and interest components, with interest reducing over time as principal decreases.</p>
+      </div>
+      <div class="overview-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="icon-wrapper mb-6">
+        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3">Instant Affordability</h3>
+       <p class="opacity-80">Purchase high-value items immediately while spreading the cost over months or years without upfront payment burden.</p>
+      </div>
+     </div>
+     <div class="work-process-card rounded-3xl p-8 md:p-12">
+      <h3 class="text-3xl font-bold mb-8 text-center">How EMI Works: Step-by-Step</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+       <div class="process-step text-center">
+        <div class="step-number mx-auto w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+         1
+        </div>
+        <h4 class="font-bold mb-2">Choose Product</h4>
+        <p class="text-sm opacity-80">Select item and EMI tenure at checkout</p>
+       </div>
+       <div class="process-step text-center">
+        <div class="step-number mx-auto w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+         2
+        </div>
+        <h4 class="font-bold mb-2">Quick Approval</h4>
+        <p class="text-sm opacity-80">Instant credit check &amp; approval in minutes</p>
+       </div>
+       <div class="process-step text-center">
+        <div class="step-number mx-auto w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+         3
+        </div>
+        <h4 class="font-bold mb-2">Get Product</h4>
+        <p class="text-sm opacity-80">Receive your purchase immediately</p>
+       </div>
+       <div class="process-step text-center">
+        <div class="step-number mx-auto w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+         4
+        </div>
+        <h4 class="font-bold mb-2">Pay Monthly</h4>
+        <p class="text-sm opacity-80">Fixed EMI auto-debited each month</p>
+       </div>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 mt-12">
+      <div class="usecase-card rounded-2xl p-8">
+       <h4 class="text-2xl font-bold mb-4">Real-World Example</h4>
+       <div class="example-box rounded-xl p-6 mb-4">
+        <div class="flex justify-between mb-2"><span class="font-semibold">Product:</span> <span>₹60,000 Laptop</span>
+        </div>
+        <div class="flex justify-between mb-2"><span class="font-semibold">Tenure:</span> <span>12 Months</span>
+        </div>
+        <div class="flex justify-between mb-2"><span class="font-semibold">Interest Rate:</span> <span>10% p.a.</span>
+        </div>
+        <div class="divider my-3"></div>
+        <div class="flex justify-between text-lg"><span class="font-bold">Monthly EMI:</span> <span class="font-bold emi-highlight">₹5,268</span>
+        </div>
+       </div>
+       <p class="text-sm opacity-80">Instead of paying ₹60,000 upfront, pay just ₹5,268 per month for 12 months. Total payable: ₹63,216 (including ₹3,216 interest).</p>
+      </div>
+      <div class="usecase-card rounded-2xl p-8">
+       <h4 class="text-2xl font-bold mb-4">Popular Use Cases</h4>
+       <div class="space-y-3">
+        <div class="usecase-item flex items-start gap-3 p-3 rounded-lg">
+         <svg class="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+         <div>
+          <div class="font-semibold">
+           Electronics &amp; Gadgets
+          </div>
+          <div class="text-sm opacity-70">
+           Smartphones, laptops, TVs, appliances
+          </div>
+         </div>
+        </div>
+        <div class="usecase-item flex items-start gap-3 p-3 rounded-lg">
+         <svg class="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+         <div>
+          <div class="font-semibold">
+           Home &amp; Furniture
+          </div>
+          <div class="text-sm opacity-70">
+           Sofas, beds, kitchen appliances, décor
+          </div>
+         </div>
+        </div>
+        <div class="usecase-item flex items-start gap-3 p-3 rounded-lg">
+         <svg class="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+         <div>
+          <div class="font-semibold">
+           Travel &amp; Experiences
+          </div>
+          <div class="text-sm opacity-70">
+           Holiday packages, flight tickets, hotels
+          </div>
+         </div>
+        </div>
+        <div class="usecase-item flex items-start gap-3 p-3 rounded-lg">
+         <svg class="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+         <div>
+          <div class="font-semibold">
+           Education &amp; Healthcare
+          </div>
+          <div class="text-sm opacity-70">
+           Course fees, medical procedures, insurance
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   
+   <!-- Types of EMI Section -->
+   <section id="types" class="section-padding types-section">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in-up">
+      <div class="inline-block section-badge px-4 py-2 rounded-full text-sm font-semibold mb-4">
+       Explore Options
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Types of EMI Options</h2>
+      <p class="text-lg max-w-3xl mx-auto opacity-80">Choose the EMI plan that best fits your financial needs and lifestyle. Each option offers unique benefits tailored to different purchase scenarios.</p>
+     </div>
+     <div class="space-y-6"><!-- No-Cost EMI -->
+      <div class="type-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="flex flex-col md:flex-row gap-6">
+        <div class="type-icon flex-shrink-0">
+         <div class="icon-box rounded-2xl p-6 w-20 h-20 flex items-center justify-center">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-start justify-between mb-3">
+          <div>
+           <h3 class="text-2xl font-bold mb-2">No-Cost EMI</h3>
+           <div class="popular-badge inline-block px-3 py-1 rounded-full text-xs font-semibold">
+            Most Popular
+           </div>
+          </div>
+          <div class="text-right">
+           <div class="text-3xl font-bold emi-highlight">
+            0%
+           </div>
+           <div class="text-sm opacity-70">
+            Interest
+           </div>
+          </div>
+         </div>
+         <p class="mb-4 opacity-90">Pay the exact product price in installments with zero interest. The interest is absorbed by the merchant or manufacturer as a promotional offer, making it truly cost-free for customers.</p>
+         <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Zero Interest
+           </div>
+           <div class="text-sm opacity-70">
+            No hidden charges
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ 3-12 Months
+           </div>
+           <div class="text-sm opacity-70">
+            Flexible tenure
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Instant Approval
+           </div>
+           <div class="text-sm opacity-70">
+            No documentation
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center gap-4"><span class="text-sm font-semibold">Best For:</span>
+          <div class="flex flex-wrap gap-2"><span class="tag-badge px-3 py-1 rounded-full text-xs">Electronics</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Fashion</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Home Appliances</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Standard EMI -->
+      <div class="type-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="flex flex-col md:flex-row gap-6">
+        <div class="type-icon flex-shrink-0">
+         <div class="icon-box rounded-2xl p-6 w-20 h-20 flex items-center justify-center">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-start justify-between mb-3">
+          <div>
+           <h3 class="text-2xl font-bold mb-2">Standard EMI</h3>
+          </div>
+          <div class="text-right">
+           <div class="text-3xl font-bold emi-highlight">
+            8-18%
+           </div>
+           <div class="text-sm opacity-70">
+            Interest p.a.
+           </div>
+          </div>
+         </div>
+         <p class="mb-4 opacity-90">Traditional EMI with interest charges applied by the lender. Suitable for larger purchases where interest costs are acceptable in exchange for immediate affordability and longer repayment periods.</p>
+         <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Up to 60 Months
+           </div>
+           <div class="text-sm opacity-70">
+            Long tenure options
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ High Limits
+           </div>
+           <div class="text-sm opacity-70">
+            ₹10L+ credit
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Prepayment
+           </div>
+           <div class="text-sm opacity-70">
+            Close early, save interest
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center gap-4"><span class="text-sm font-semibold">Best For:</span>
+          <div class="flex flex-wrap gap-2"><span class="tag-badge px-3 py-1 rounded-full text-xs">Home Renovation</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Medical</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Education</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Card-based EMI -->
+      <div class="type-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="flex flex-col md:flex-row gap-6">
+        <div class="type-icon flex-shrink-0">
+         <div class="icon-box rounded-2xl p-6 w-20 h-20 flex items-center justify-center">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-start justify-between mb-3">
+          <div>
+           <h3 class="text-2xl font-bold mb-2">Card-based EMI</h3>
+          </div>
+          <div class="text-right">
+           <div class="text-3xl font-bold emi-highlight">
+            12-24
+           </div>
+           <div class="text-sm opacity-70">
+            Months
+           </div>
+          </div>
+         </div>
+         <p class="mb-4 opacity-90">Convert existing credit card purchases into EMI post-transaction. Offered by banks on eligible credit cards, allowing you to manage cash flow by splitting large purchases made on your card.</p>
+         <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Post-Purchase
+           </div>
+           <div class="text-sm opacity-70">
+            Convert after buying
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Bank Offers
+           </div>
+           <div class="text-sm opacity-70">
+            Special bank rates
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Reward Points
+           </div>
+           <div class="text-sm opacity-70">
+            Earn on purchases
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center gap-4"><span class="text-sm font-semibold">Best For:</span>
+          <div class="flex flex-wrap gap-2"><span class="tag-badge px-3 py-1 rounded-full text-xs">Travel Bookings</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Online Shopping</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Premium Products</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Consumer Durable EMI -->
+      <div class="type-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="flex flex-col md:flex-row gap-6">
+        <div class="type-icon flex-shrink-0">
+         <div class="icon-box rounded-2xl p-6 w-20 h-20 flex items-center justify-center">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-start justify-between mb-3">
+          <div>
+           <h3 class="text-2xl font-bold mb-2">Consumer Durable EMI</h3>
+          </div>
+          <div class="text-right">
+           <div class="text-3xl font-bold emi-highlight">
+            ₹5K+
+           </div>
+           <div class="text-sm opacity-70">
+            Min. Amount
+           </div>
+          </div>
+         </div>
+         <p class="mb-4 opacity-90">Specialized EMI for consumer electronics and appliances. Offered at retail stores with quick approvals, minimal documentation, and competitive rates specifically for durable goods purchases.</p>
+         <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ In-Store Approval
+           </div>
+           <div class="text-sm opacity-70">
+            5-minute process
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Minimal Docs
+           </div>
+           <div class="text-sm opacity-70">
+            Just Aadhaar &amp; PAN
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Store Warranty
+           </div>
+           <div class="text-sm opacity-70">
+            Extended coverage
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center gap-4"><span class="text-sm font-semibold">Best For:</span>
+          <div class="flex flex-wrap gap-2"><span class="tag-badge px-3 py-1 rounded-full text-xs">TVs &amp; Audio</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Refrigerators</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Washing Machines</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Loan EMI -->
+      <div class="type-card card-hover rounded-2xl p-8 shadow-lg">
+       <div class="flex flex-col md:flex-row gap-6">
+        <div class="type-icon flex-shrink-0">
+         <div class="icon-box rounded-2xl p-6 w-20 h-20 flex items-center justify-center">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <div class="flex items-start justify-between mb-3">
+          <div>
+           <h3 class="text-2xl font-bold mb-2">Loan EMI</h3>
+           <div class="verified-badge inline-block px-3 py-1 rounded-full text-xs font-semibold">
+            Bank Verified
+           </div>
+          </div>
+          <div class="text-right">
+           <div class="text-3xl font-bold emi-highlight">
+            ₹50L+
+           </div>
+           <div class="text-sm opacity-70">
+            Max. Amount
+           </div>
+          </div>
+         </div>
+         <p class="mb-4 opacity-90">Comprehensive loan products for major life purchases like homes, vehicles, and business needs. Structured repayment plans with competitive interest rates and tax benefits on eligible loans.</p>
+         <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Up to 30 Years
+           </div>
+           <div class="text-sm opacity-70">
+            Long-term financing
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Tax Benefits
+           </div>
+           <div class="text-sm opacity-70">
+            Save on taxes
+           </div>
+          </div>
+          <div class="feature-box rounded-lg p-3">
+           <div class="font-semibold mb-1">
+            ✓ Collateral-based
+           </div>
+           <div class="text-sm opacity-70">
+            Lower interest rates
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center gap-4"><span class="text-sm font-semibold">Best For:</span>
+          <div class="flex flex-wrap gap-2"><span class="tag-badge px-3 py-1 rounded-full text-xs">Home Loans</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Car Loans</span> <span class="tag-badge px-3 py-1 rounded-full text-xs">Business Loans</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- EMI Offers Section -->
+   <section id="offers" class="section-padding">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in-up">
+      <div class="inline-block section-badge px-4 py-2 rounded-full text-sm font-semibold mb-4">
+       Limited Time
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Active EMI Offers &amp; Deals</h2>
+      <p class="text-lg max-w-3xl mx-auto opacity-80">Exclusive promotional offers available now. Save more with special EMI rates, cashback, and festive season discounts.</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"><!-- Offer 1 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          FESTIVE OFFER
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          Valid till Dec 31
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Zero-Cost EMI on Electronics</h3>
+        <p class="text-sm opacity-80">Pay in 6 months with 0% interest</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          0%
+         </div>
+         <div class="text-sm">
+          Interest Rate
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Applicable on orders above ₹15,000</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Valid on Laptops, Phones, Tablets</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>No processing fees or hidden charges</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">View Products</button>
+       </div>
+      </div><!-- Offer 2 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          BANK OFFER
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          Valid till Jan 15
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">HDFC Card Cashback</h3>
+        <p class="text-sm opacity-80">Get 10% cashback up to ₹2,000</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          10%
+         </div>
+         <div class="text-sm">
+          Instant Cashback
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Valid on HDFC Credit &amp; Debit Cards</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Minimum purchase ₹20,000</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Combine with EMI for extra savings</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">Apply Now</button>
+       </div>
+      </div><!-- Offer 3 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          SPECIAL RATE
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          Limited Period
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Home Appliances Deal</h3>
+        <p class="text-sm opacity-80">6.99% p.a. on 18-month EMI</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          6.99%
+         </div>
+         <div class="text-sm">
+          Interest Rate p.a.
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>AC, Refrigerator, Washing Machine</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Free installation &amp; warranty</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Exchange bonus up to ₹5,000</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">Shop Now</button>
+       </div>
+      </div><!-- Offer 4 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          NEW USER
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          First Purchase
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Welcome Bonus</h3>
+        <p class="text-sm opacity-80">₹500 off on your first EMI</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          ₹500
+         </div>
+         <div class="text-sm">
+          Instant Discount
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Valid for new customers only</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Minimum purchase ₹10,000</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Auto-applied at checkout</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">Sign Up Free</button>
+       </div>
+      </div><!-- Offer 5 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          TRAVEL DEAL
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          Holiday Season
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Travel EMI Special</h3>
+        <p class="text-sm opacity-80">Book now, pay in 12 months</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          ₹3,000
+         </div>
+         <div class="text-sm">
+          Travel Voucher
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Flights, Hotels, Holiday Packages</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Flexible cancellation available</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Book domestic &amp; international</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">Book Travel</button>
+       </div>
+      </div><!-- Offer 6 -->
+      <div class="offer-card card-hover rounded-2xl overflow-hidden shadow-lg">
+       <div class="offer-header p-6">
+        <div class="flex justify-between items-start mb-3">
+         <div class="offer-badge px-3 py-1 rounded-full text-xs font-bold">
+          PREMIUM
+         </div>
+         <div class="expires-badge px-3 py-1 rounded-full text-xs">
+          Exclusive
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Premium Members</h3>
+        <p class="text-sm opacity-80">Extra 5% off + Priority approval</p>
+       </div>
+       <div class="offer-body p-6">
+        <div class="discount-banner mb-4 rounded-xl p-4 text-center">
+         <div class="text-4xl font-bold mb-1">
+          5%
+         </div>
+         <div class="text-sm">
+          Additional Discount
+         </div>
+        </div>
+        <ul class="space-y-2 mb-4 text-sm">
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Stacks with all other offers</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Instant EMI approval within 30 sec</span></li>
+         <li class="flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg><span>Dedicated support &amp; rewards</span></li>
+        </ul><button class="offer-cta w-full py-3 rounded-lg font-semibold transition-all">Upgrade Now</button>
+       </div>
+      </div>
+     </div>
+     <div class="promo-banner rounded-2xl p-8 text-center">
+      <h3 class="text-2xl font-bold mb-3">Stay Updated on Latest Offers</h3>
+      <p class="mb-6 opacity-80">Subscribe to our newsletter and never miss exclusive EMI deals and promotions</p>
+      <form class="max-w-md mx-auto flex gap-3"><input type="email" placeholder="Enter your email" class="subscribe-input flex-1 px-6 py-3 rounded-lg focus:outline-none focus:ring-2" required> <button type="submit" class="subscribe-btn px-8 py-3 rounded-lg font-semibold transition-all">Subscribe</button>
+    </section>
+    
+    
+    <!-- 
+        ===========================================
+        EMI CALCULATOR SECTION
+        ===========================================
+      -->
+    <section id="calculator" class="section-padding">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in-up">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Calculate Your EMI</h2>
+      <p class="text-lg max-w-3xl mx-auto opacity-80">Adjust the loan parameters using sliders or enter exact values manually. Get instant results with a detailed payment schedule showing month-by-month breakdown including dates.</p>
+     </div>
+     <div class="calculator-container"><!-- Left: Input Controls -->
+      <div class="calculator-inputs"><!-- Loan Amount -->
+       <div class="input-group"><label for="loan-amount">Loan Amount (₹)</label>
+        <div class="input-controls"><input type="range" id="loan-amount" min="10000" max="10000000" step="10000" value="2500000" aria-label="Loan amount slider"> <input type="number" id="loan-amount-input" min="10000" max="10000000" step="10000" value="2500000" aria-label="Loan amount input">
+        </div>
+        <div class="value-display"><span>₹10K</span> <span class="current-value" id="loan-amount-value">₹25,00,000</span> <span>₹1Cr</span>
+        </div>
+       </div><!-- Interest Rate -->
+       <div class="input-group"><label for="interest-rate">Annual Interest Rate (%)</label>
+        <div class="input-controls"><input type="range" id="interest-rate" min="1" max="30" step="0.1" value="9.5" aria-label="Interest rate slider"> <input type="number" id="interest-rate-input" min="1" max="30" step="0.1" value="9.5" aria-label="Interest rate input">
+        </div>
+        <div class="value-display"><span>1%</span> <span class="current-value" id="interest-rate-value">9.5%</span> <span>30%</span>
+        </div>
+       </div><!-- Loan Tenure -->
+       <div class="input-group"><label>Loan Tenure</label>
+        <div class="tenure-type-toggle">
+         <button class="tenure-type-btn active" data-type="months" id="tenure-months-btn">Months</button>
+         <button class="tenure-type-btn" data-type="years" id="tenure-years-btn">Years</button>
+        </div>
+        <div class="input-controls"><input type="range" id="loan-tenure" min="6" max="360" step="6" value="240" aria-label="Loan tenure slider"> <input type="number" id="loan-tenure-input" min="6" max="360" step="6" value="240" aria-label="Loan tenure input">
+        </div>
+        <div class="value-display"><span id="tenure-min-label">6 months</span> <span class="current-value" id="loan-tenure-value">240 months (20 years)</span> <span id="tenure-max-label">360 months (30 years)</span>
+        </div>
+       </div>
+       <button class="calculate-btn" id="calculate-btn" style="width: 100%; padding: 1rem; margin-top: 2rem; background: linear-gradient(135deg, #001a4d 0%, #003d82 100%); color: white; font-weight: 700; font-size: 1rem; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(0, 26, 77, 0.3);">Calculate EMI</button>
+      </div><!-- Right: Results Display -->
+      <div class="calculator-results">
+       <div id="pie-chart-container" style="margin-bottom: 2.5rem; position: relative; z-index: 1; display: none;">
+        <canvas id="principal-interest-chart" style="max-width: 300px; margin: 0 auto;"></canvas>
+       </div>
+       <div class="result-item">
+        <div class="result-label">
+         Monthly EMI Payment
+        </div>
+        <div class="result-value" id="emi-result">
+         ₹23,196
+        </div>
+       </div>
+       <div class="breakdown">
+        <div class="breakdown-item">
+         <div class="result-label">
+          Principal Amount
+         </div>
+         <div class="breakdown-value" id="principal-result">
+          ₹25,00,000
+         </div>
+        </div>
+        <div class="breakdown-item">
+         <div class="result-label">
+          Total Interest
+         </div>
+         <div class="breakdown-value" id="interest-result">
+          ₹30,67,040
+         </div>
+        </div>
+       </div>
+       <div class="result-item" style="margin-top: 1.5rem; margin-bottom: 0;">
+        <div class="result-label">
+         Total Payment (Principal + Interest)
+        </div>
+        <div class="result-value" id="total-result">
+         ₹55,67,040
+        </div>
+       </div>
+      </div>
+     </div><!-- 
+          ===========================================
+          PAYMENT SCHEDULE TABLE
+          ===========================================
+        -->
+     <div class="schedule-section">
+      <div class="schedule-header">
+       <h3>📅 Detailed Payment Schedule</h3>
+       <div class="download-buttons"><button class="download-btn pdf" id="download-pdf" aria-label="Download schedule as PDF"> <span>📄</span> Download PDF </button> <button class="download-btn excel" id="download-excel" aria-label="Download schedule as Excel"> <span>📊</span> Download Excel </button>
+       </div>
+      </div>
+      <div class="view-toggle" style="margin-bottom: 1.5rem;">
+       <button class="view-toggle-btn active" id="view-yearly-btn" data-view="yearly">Yearly Summary</button>
+       <button class="view-toggle-btn" id="view-monthly-btn" data-view="monthly">Monthly Details</button>
+      </div>
+      <div class="table-wrapper">
+       <table class="schedule-table">
+        <thead>
+         <tr>
+          <th style="width: 50px;"></th>
+          <th>Payment No. / Month</th>
+          <th>Payment Date</th>
+          <th>EMI Amount</th>
+          <th>Principal Paid</th>
+          <th>Interest Paid</th>
+          <th>Outstanding Balance</th>
+         </tr>
+        </thead>
+        <tbody id="schedule-body"><!-- JavaScript will populate table rows here -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+
+
+ <!-- CTA Section -->
+   
+  <section id="cta-section" class="cta-section section-padding">
+    <div class="max-w-4xl mx-auto px-6 text-center text-white">
+     <div class="gradient-overlay absolute inset-0 rounded-3xl"></div>
+     <div class="relative">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Get Started?</h2>
+      <p class="text-xl mb-8 opacity-90">Join millions of satisfied customers who trust us for their EMI needs. Apply now and get instant approval.</p>
+      <div class="flex flex-wrap justify-center gap-4"><button class="final-cta px-10 py-4 rounded-xl font-bold text-lg shadow-2xl transition-all transform hover:scale-105">Apply for EMI</button> <button class="secondary-cta-final px-10 py-4 rounded-xl font-bold text-lg border-2 transition-all">Contact Support</button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+       <div>
+        <div class="text-3xl font-bold mb-1">
+         10M+
+        </div>
+        <div class="text-sm opacity-80">
+         Active Users
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold mb-1">
+         ₹5000Cr+
+        </div>
+        <div class="text-sm opacity-80">
+         Disbursed
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold mb-1">
+         50K+
+        </div>
+        <div class="text-sm opacity-80">
+         Merchants
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold mb-1">
+         4.8★
+        </div>
+        <div class="text-sm opacity-80">
+         Rating
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   
+   <br>
+   <br>
+   <!-- 
+        ===========================================
+        FAQ SECTION
+        ===========================================
+      -->
+    <section id="faq" class="section">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in-up">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions (FAQ)</h2>
+      <p class="section-description">Find answers to the most common questions about EMI calculations, loan types, repayment strategies, and financial planning.</p>
+     </div>
+     <div class="faq-container"><!-- FAQ 1 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>What is EMI and how is it calculated?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>EMI</strong> (Equated Monthly Installment) is a fixed payment you make monthly to repay a loan, comprising both principal and interest.</p>
+        <p><strong>Formula:</strong> EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1]</p>
+        <ul style="margin: 1rem 0 0 1.5rem;">
+        <li>P = Principal (loan amount)</li>
+        <li>r = Monthly interest rate (annual ÷ 12 ÷ 100)</li>
+        <li>n = Loan tenure in months</li>
+        </ul>
+        <p style="margin-top: 1rem;">Interest is higher in early EMIs and decreases over time, while principal repayment increases.</p>
+       </div>
+      </div><!-- FAQ 2 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>Fixed vs Floating Interest Rates - Which is Better?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Fixed Rate:</strong> EMI remains constant throughout the loan tenure. Better if you expect rates to rise or want payment certainty. Typically 1-2% higher than floating rates.</p>
+        <p><strong>Floating Rate:</strong> EMI changes with market conditions and RBI rate changes. Better for long-term loans (15+ years) as small rate reductions save significantly. Risk: EMI can increase.</p>
+        <p><strong>Recommendation:</strong> Choose fixed for peace of mind, floating for long-term loans where you can absorb EMI fluctuations.</p>
+       </div>
+      </div><!-- FAQ 3 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>Can I Prepay My Loan? What About Penalties?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Floating Home Loans:</strong> Zero prepayment penalty (RBI mandate). You can prepay anytime.</p>
+        <p><strong>Fixed-Rate & Personal Loans:</strong> Prepayment penalty of 2-5% of outstanding amount may apply.</p>
+        <p><strong>Reduce EMI or Tenure?</strong> Always choose to reduce tenure—it saves significantly more on interest. Example: ₹2 lakh prepayment on ₹25L loan can save ₹8-10L in interest if tenure reduces by 4-5 years.</p>
+       </div>
+      </div><!-- FAQ 4 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>What Happens if I Miss an EMI Payment?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <ul style="margin: 0;">
+        <li><strong>Late charges:</strong> ₹500-₹1,500 per missed EMI</li>
+        <li><strong>Penal interest:</strong> 1-2% extra per month on overdue amount</li>
+        <li><strong>Credit score drop:</strong> 50-100 points even for 30-day delay</li>
+        <li><strong>After 90 days:</strong> Loan becomes NPA (Non-Performing Asset)</li>
+        <li><strong>After 180 days:</strong> Banks may initiate recovery/legal action</li>
+        <li><strong>Credit report:</strong> Default stays for 7 years, affecting future loans</li>
+        </ul>
+        <p style="margin-top: 1rem;"><strong>Solution:</strong> Contact your lender immediately. Most banks offer moratorium or restructuring options.</p>
+       </div>
+      </div><!-- FAQ 5 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>What EMI to Income Ratio is Safe?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Ideal EMI Ratio (FOIR):</strong></p>
+        <ul style="margin: 0.5rem 0;">
+        <li>30-35% of income = Comfortable (✓ Recommended)</li>
+        <li>40-45% of income = Manageable but tight</li>
+        <li>Above 50% = Risky and stressful</li>
+        </ul>
+        <p><strong>Example:</strong> If you earn ₹80,000/month, max EMI should be ₹28,000-32,000</p>
+        <p><strong>Thumb Rule:</strong> Borrow no more than 3-4x annual income for home loans. Always maintain 6-12 months emergency fund before taking loans.</p>
+       </div>
+      </div><!-- FAQ 6 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>What Documents Are Needed for a Loan?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>For Everyone:</strong> PAN Card (mandatory), Aadhaar, Address proof, Passport/Voter ID</p>
+        <p><strong>Salaried:</strong> Last 3-6 months' salary slips, Form 16 (2 years), Bank statements (6-12 months), Job letter</p>
+        <p><strong>Self-Employed:</strong> ITR (2-3 years), Audited financials, Bank statements (12-24 months), GST certificate</p>
+        <p><strong>Home Loan:</strong> Property documents, Sale agreement, NOC from builder, Property tax receipts</p>
+        <p><strong>Car/Bike Loan:</strong> Invoice from dealer, Insurance quotation</p>
+        <p><strong>Tip:</strong> Many banks now accept digital KYC via Aadhaar e-verification and DigiLocker, reducing documentation time.</p>
+       </div>
+      </div><!-- FAQ 7 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>How Does CIBIL Score Affect Loans?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Score Ranges (300-900):</strong></p>
+        <ul style="margin: 0.5rem 0;">
+        <li>750-900: Instant approval, lowest rates, high loan amount</li>
+        <li>700-749: Good approval chances, standard rates</li>
+        <li>650-699: Moderate chances, 1-2% higher rates, lower loan amount</li>
+        <li>Below 650: Very difficult, high rates, may need collateral</li>
+        </ul>
+        <p><strong>What Hurts Your Score:</strong> Late payments (-50-100 points), high credit card usage (>30%), too many loan applications</p>
+        <p><strong>Improve Your Score:</strong> Pay all EMIs on time, keep credit utilization below 30%, maintain old cards active. Takes 6-12 months.</p>
+        <p><strong>Check Free:</strong> www.cibil.com, paisabazaar.com, or your bank's app</p>
+       </div>
+      </div><!-- FAQ 8 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>Flat Rate vs Reducing Balance - Which is Better?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Reducing Balance (Standard in India):</strong> Interest calculated on outstanding principal only. Decreases with each payment.</p>
+        <p><strong>Flat Rate (Outdated):</strong> Interest calculated on original principal throughout loan tenure. Much more expensive.</p>
+        <p><strong>Example Comparison (₹10L loan, 5 years, 10% rate):</strong></p>
+        <ul style="margin: 0.5rem 0;">
+        <li>Reducing: EMI ₹21,247 | Total Interest ₹2,74,820</li>
+        <li>Flat: EMI ₹20,833 | Total Interest ₹5,00,000</li>
+        </ul>
+        <p><strong>Key:</strong> 10% flat = ~18-19% reducing balance. Always ask your bank which method they use. All major banks now use only reducing balance (RBI mandate).</p>
+       </div>
+      </div><!-- FAQ 9 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>What Tax Benefits Can I Get on Loans?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Home Loan:</strong> Section 80C (₹1.5L principal deduction) + Section 24(b) (₹2L interest deduction per year for self-occupied)</p>
+        <p><strong>Education Loan:</strong> Section 80E (entire interest deductible, no limit, 8 years max)</p>
+        <p><strong>Business Loan:</strong> Entire interest is fully tax-deductible as business expense</p>
+        <p><strong>Personal/Car/Credit Card Loans:</strong> NO tax benefits for personal use. Deductible only if used for business purposes.</p>
+        <p><strong>Tax Saving Example:</strong> ₹20L home loan at 9% saves ₹35,000-50,000 annually in taxes for high-income earners through combined 80C + 24(b) deductions.</p>
+        <p><strong>Pro Tip:</strong> Keep all loan statements and interest certificates. Consult a CA to maximize benefits based on your situation.</p>
+       </div>
+      </div><!-- FAQ 10 -->
+      <div class="faq-item">
+       <div class="faq-question"><span>Should I Take Loan Insurance?</span> <span class="faq-icon">▼</span>
+       </div>
+       <div class="faq-answer">
+        <p><strong>Mandatory Insurance:</strong> Property insurance (home loans) + Vehicle insurance (car/bike loans) only</p>
+        <p><strong>Optional (Despite Lender Pressure):</strong> Loan protection insurance, EMI protection plans are NOT mandatory. RBI rules allow you to refuse.</p>
+        <p><strong>Problem with Loan Insurance:</strong> Expensive (0.5-1% of loan amount yearly), many exclusions, declining cover, poor claim settlement</p>
+        <p><strong>Better Alternative:</strong> Buy a term life insurance policy (10-15x annual income) instead</p>
+        <ul style="margin: 0.5rem 0;">
+        <li>₹1 Crore cover: ₹12,000-15,000/year (vs ₹40,000-50,000 for loan insurance)</li>
+        <li>Covers all financial obligations, not just one loan</li>
+        <li>Family gets full amount, can use freely</li>
+        </ul>
+        <p><strong>Recommendation:</strong> Skip loan insurance if you have adequate term + health insurance. If forced, you can cancel within 15 days for full refund.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    </div>
+    </section>
+
+
+
+<section class="partners-auto-slider" style="border-top: 1px solid #bed600; padding: 40px 0; margin-top: 40px; margin-bottom: 4px;">
+      <h3 class="partners-title">Our Trusted Banking Partners</h3>     
+<div class="logos-slider">
+  <div class="logos-track">
+
+    <!-- First loop -->
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+    <!-- Duplicate for infinite scroll -->
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+    <img src="./Bank Logo/Kotak.svg" alt="Kotak Bank" />
+    <img src="./Bank Logo/ICICI.svg" alt="ICICI Bank" />
+    <img src="./Bank Logo/AXIS.svg" alt="Axis Bank" />
+    <img src="./Bank Logo/HDFC.svg" alt="HDFC Bank" />
+    <img src="./Bank Logo/Adityabirla.svg" alt="Aditya Birla Capital" />
+    <img src="./Bank Logo/Finnable.png" alt="Finnable" />
+    <img src="./Bank Logo/Induslnd.svg" alt="IndusInd Bank" />
+    <img src="./Bank Logo/Bajaj Finserv.svg" alt="Bajaj Finserv" />
+    <img src="./Bank Logo/HSBC_BIG.svg" alt="HSBC Bank" />
+    <img src="./Bank Logo/IDFC First Bank.svg" alt="IDFC First Bank" />
+    <img src="./Bank Logo/incred.svg" alt="InCred" />
+    <img src="./Bank Logo/POONAWALLA.NS_BIG.svg" alt="Poonawalla Fincorp" />
+    <img src="./Bank Logo/SHRIRAMFIN.NS_BIG.svg" alt="Shriram Finance" />
+    <img src="./Bank Logo/tata-capital-logo-svg_logoshape.com.svg" alt="Tata Capital" />
+    <img src="./Bank Logo/utkarsh-logo1.874da36eddee2a3c6de8.png" alt="Utkarsh Small Finance Bank" />
+
+  </div>
+</div>
+
+    </section>
+
+
+
+        <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-left">
+          <p class="contact-subtitle">— CONTACT US —</p>
+          <h2 class="contact-title">
+            Don’t Bother Yourself with Loan Queries!
+          </h2>
+          <h3 class="contact-subtitle2">
+            Talk to our experts for any assistance.
+          </h3>
+
+          <p class="contact-desc">
+            SUM8 Services provides reliable loan advisory & financial
+            assistance. Reach out to us anytime for queries related to Personal
+            Loans, Business Loans, or Instant Credit solutions.
+          </p>
+
+          <div class="social-icons">
+            <a><i class="fa-brands fa-facebook-f"></i></a>
+            <a><i class="fa-brands fa-twitter"></i></a>
+            <a><i class="fa-brands fa-instagram"></i></a>
+            <a><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-box">
+            <div class="icon-wrapper">📞</div>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+91 9345678900</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>admin@sum8.in</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>BMR Enclave, Kudlugate, Bangalore, Karnataka</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="icon-wrapper">🕒</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 10 AM – 7 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ <!--& ================= FOOTER ================= -->
+<footer class="footer-main">
+
+  <!-- TOP ROW -->
+  <div class="footer-row footer-top">
+    <div class="footer-col">
+    <h3>About Us</h3>
+      <p>
+        We are a leading NBFC providing quick and hassle-free personal loans
+        with the best interest rates in the market. Our mission is to make
+        finance accessible to everyone.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Fair Practice Code</a></li>
+        <li><a href="#">Grievance Redressal</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p><strong>Email:</strong> admin@sum8.in</p>
+      <p><strong>Hours:</strong> Mon–Sat, 9AM – 6PM</p>
+      <p>
+        46/2 BMR Enclave, Krishna Reddy Industrial Area,<br>
+        Garvebhavipalya, Near Nandi Toyota Showroom,<br>
+        Hosur Road, Bengaluru, Karnataka – 560068
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="footer-row footer-bottom">
+    
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#calculator">EMI Calculator</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Loans -->
+    <div class="footer-col">
+      <h3>Loans</h3>
+      <ul>
+        <li><a href="PersonalLoan.html">Personal Loan</a></li>
+        <li><a href="BusinessLoan.html">Business Loan</a></li>
+        <li><a href="SmallLoan.html">Microfinance / Small Loans</a></li>
+        <li><a href="HomeLoan.html">Home Loan</a></li>
+        <li><a href="VehicleLoan.html">Vehicle Loan</a></li>
+        <li><a href="LAPLoan.html">Loan Against Property</a></li>
+      </ul>
+    </div>
+
+    <!-- Cards + Insurance (SAME COLUMN) -->
+    <div class="footer-col">
+      <h3>Cards</h3>
+      <ul>
+        <li><a href="CreditCard.html">Credit Card</a></li>
+        <li><a href="DebitCard.html">Debit Card</a></li>
+      </ul>
+
+      <h3 class="stacked-title">Insurance</h3>
+      <ul>
+        <li><a href="#">Health Insurance</a></li>
+        <li><a href="#">Car Insurance</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+<div style="border-top: 1px solid #fff; width:100%;text-align:center;font-size:14px;color:#fff;background:#001a4d;padding:12px 0 8px 0;letter-spacing:0.5px;">© 2025 Sum8 All rights reserved</div>
+
+  
+  <script>
+ /* =========================================================
+   1. STICKY NAVBAR (After Top Bar)
+========================================================= */
+function initStickyNavbar() {
+  const nav = document.getElementById("mainNav");
+  const topBar = document.querySelector(".top-bar");
+
+  if (!nav || !topBar) return;
+
+  const topBarHeight = topBar.offsetHeight;
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY >= topBarHeight) {
+      nav.classList.add("sticky-nav");
+      document.body.style.paddingTop = nav.offsetHeight + "px";
+    } else {
+      nav.classList.remove("sticky-nav");
+      document.body.style.paddingTop = "0";
+    }
+  });
+}
+
+/* 
+    ============================================
+    GLOBAL VARIABLES - DOM Element References
+    ============================================
+    */
+    
+    // Slider input elements
+    const loanAmountSlider = document.getElementById('loan-amount');
+    const interestRateSlider = document.getElementById('interest-rate');
+    const loanTenureSlider = document.getElementById('loan-tenure');
+    
+    // Number input elements
+    const loanAmountInput = document.getElementById('loan-amount-input');
+    const interestRateInput = document.getElementById('interest-rate-input');
+    const loanTenureInput = document.getElementById('loan-tenure-input');
+    
+    // Display elements for current values
+    const loanAmountValue = document.getElementById('loan-amount-value');
+    const interestRateValue = document.getElementById('interest-rate-value');
+    const loanTenureValue = document.getElementById('loan-tenure-value');
+    
+    // Result display elements
+    const emiResult = document.getElementById('emi-result');
+    const principalResult = document.getElementById('principal-result');
+    const interestResult = document.getElementById('interest-result');
+    const totalResult = document.getElementById('total-result');
+    const scheduleBody = document.getElementById('schedule-body');
+    
+    // Global variable to store schedule data for export
+    let scheduleData = [];
+    
+    /* 
+    ============================================
+    UTILITY FUNCTIONS
+    ============================================
+    */
+    
+    /**
+     * Formats a number as Indian currency with RS/- symbol
+     * @param {number} amount - The amount to format
+     * @returns {string} Formatted currency string (e.g., "RS/- 25,00,000")
+     */
+    function formatCurrency(amount) {
+      return 'Rs/- ' + Math.round(amount).toLocaleString('en-IN');
+    }
+    
+    /**
+     * Formats tenure in months to readable string with years
+     * @param {number} months - Number of months
+     * @returns {string} Formatted string (e.g., "240 months (20 years)")
+     */
+    function formatTenure(months) {
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+      
+      if (years === 0) {
+        return `${months} months`;
+      } else if (remainingMonths === 0) {
+        return `${months} months (${years} ${years === 1 ? 'year' : 'years'})`;
+      } else {
+        return `${months} months (${years} ${years === 1 ? 'year' : 'years'} ${remainingMonths} months)`;
+      }
+    }
+    
+    /**
+     * Gets current month and year, then calculates future payment date
+     * @param {number} monthsAhead - Number of months from now
+     * @returns {string} Formatted date string (e.g., "Jan 2025")
+     */
+    function getPaymentDate(monthsAhead) {
+      const currentDate = new Date();
+      const futureDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + monthsAhead, 1);
+      
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      
+      return monthNames[futureDate.getMonth()] + " " + futureDate.getFullYear();
+    }
+    
+    /* 
+    ============================================
+    EMI CALCULATION FUNCTIONS
+    ============================================
+    */
+    
+    /**
+     * Calculates monthly EMI using standard formula
+     * Formula: EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1]
+     * @param {number} principal - Loan amount in rupees
+     * @param {number} annualRate - Annual interest rate in percentage
+     * @param {number} tenureMonths - Loan tenure in months
+     * @returns {number} Monthly EMI amount
+     */
+    function calculateEMI(principal, annualRate, tenureMonths) {
+      // Convert annual rate to monthly decimal rate
+      const monthlyRate = annualRate / 12 / 100;
+      
+      // Handle edge case of zero interest rate
+      if (monthlyRate === 0) {
+        return principal / tenureMonths;
+      }
+      
+      // Calculate (1 + r)^n
+      const powerFactor = Math.pow(1 + monthlyRate, tenureMonths);
+      
+      // Apply EMI formula
+      const emi = (principal * monthlyRate * powerFactor) / (powerFactor - 1);
+      
+      return emi;
+    }
+    
+    /**
+     * Generates complete payment schedule with dates
+     * @param {number} principal - Loan amount
+     * @param {number} annualRate - Annual interest rate
+     * @param {number} tenureMonths - Loan tenure in months
+     * @param {number} emi - Monthly EMI amount
+     * @returns {Array} Array of payment schedule objects
+     */
+    function generateSchedule(principal, annualRate, tenureMonths, emi) {
+      const schedule = [];
+      let balance = principal;
+      const monthlyRate = annualRate / 12 / 100;
+      
+      // Generate schedule for each month
+      for (let month = 1; month <= tenureMonths; month++) {
+        // Calculate interest on remaining balance
+        const interestAmount = balance * monthlyRate;
+        
+        // Principal paid is EMI minus interest
+        const principalAmount = emi - interestAmount;
+        
+        // Update remaining balance
+        balance = balance - principalAmount;
+        
+        // Prevent negative balance due to rounding
+        if (balance < 0) balance = 0;
+        
+        // Get payment date for this month
+        const paymentDate = getPaymentDate(month);
+        
+        // Store month's payment details
+        schedule.push({
+          month: month,
+          date: paymentDate,
+          emi: emi,
+          principal: principalAmount,
+          interest: interestAmount,
+          balance: balance
+        });
+      }
+      
+      return schedule;
+    }
+    
+    /* 
+    ============================================
+    UI UPDATE FUNCTIONS
+    ============================================
+    */
+    
+    /**
+     * Main calculation function - updates all displays
+     * Called whenever any input value changes
+     */
+    function calculateAndUpdate() {
+      // Get current values from inputs
+      const principal = parseFloat(loanAmountSlider.value);
+      const annualRate = parseFloat(interestRateSlider.value);
+      let tenure = parseFloat(loanTenureSlider.value);
+      
+      // Convert years to months if in years mode
+      const tenureTypeBtn = document.querySelector('.tenure-type-btn.active');
+      const isYearsMode = tenureTypeBtn?.dataset.type === 'years';
+      if (isYearsMode) {
+        tenure = Math.round(tenure * 12);
+      } else {
+        tenure = Math.round(tenure);
+      }
+      
+      // Calculate EMI
+      const emi = calculateEMI(principal, annualRate, tenure);
+      
+      // Calculate total payment and interest
+      const totalAmount = emi * tenure;
+      const totalInterest = totalAmount - principal;
+      
+      // Update result displays
+      emiResult.textContent = formatCurrency(emi);
+      principalResult.textContent = formatCurrency(principal);
+      interestResult.textContent = formatCurrency(totalInterest);
+      totalResult.textContent = formatCurrency(totalAmount);
+      
+      // Generate and display payment schedule
+      scheduleData = generateSchedule(principal, annualRate, tenure, emi);
+      updateScheduleTable();
+      
+      // Update pie chart
+      updatePieChart(principal, totalInterest);
+    }
+    
+    /**
+     * Updates the payment schedule table in DOM
+     * Populates table with grouped year view or monthly detail view
+     */
+    function updateScheduleTable() {
+      // Clear existing table rows
+      scheduleBody.innerHTML = '';
+      
+      // Check which view is active
+      const viewMode = document.querySelector('.view-toggle-btn.active')?.dataset.view || 'yearly';
+      
+      if (viewMode === 'yearly') {
+        // Group schedule by year
+        const yearlyData = groupScheduleByYear(scheduleData);
+        populateYearlyView(yearlyData);
+      } else {
+        // Show all months in detail
+        populateMonthlyView(scheduleData);
+      }
+    }
+
+    /**
+     * Groups schedule data by year
+     * @param {Array} schedule - The payment schedule array
+     * @returns {Array} Array of yearly summaries
+     */
+    function groupScheduleByYear(schedule) {
+      const yearlyGroups = {};
+      
+      schedule.forEach(payment => {
+        const dateStr = payment.date;
+        const year = dateStr.split(' ')[1]; // Extract year from "Jan 2025" format
+        
+        if (!yearlyGroups[year]) {
+          yearlyGroups[year] = {
+            year: year,
+            startMonth: payment.month,
+            endMonth: payment.month,
+            totalEMI: 0,
+            totalPrincipal: 0,
+            totalInterest: 0,
+            endBalance: payment.balance,
+            months: []
+          };
+        }
+        
+        yearlyGroups[year].endMonth = payment.month;
+        yearlyGroups[year].totalEMI += payment.emi;
+        yearlyGroups[year].totalPrincipal += payment.principal;
+        yearlyGroups[year].totalInterest += payment.interest;
+        yearlyGroups[year].endBalance = payment.balance;
+        yearlyGroups[year].months.push(payment);
+      });
+      
+      return Object.values(yearlyGroups);
+    }
+
+    /**
+     * Populates table with yearly summary view
+     * @param {Array} yearlyData - The yearly grouped data
+     */
+    function populateYearlyView(yearlyData) {
+      yearlyData.forEach((yearData, index) => {
+        // Year header row
+        const yearRow = document.createElement('tr');
+        yearRow.className = 'year-row';
+        yearRow.dataset.year = yearData.year;
+        yearRow.dataset.yearIndex = index;
+        
+        yearRow.innerHTML = `
+          <td><span class="expand-icon">▶</span></td>
+          <td><strong>Year ${yearData.year}</strong> (Months ${yearData.startMonth}-${yearData.endMonth})</td>
+          <td>-</td>
+          <td>${formatCurrency(yearData.totalEMI)}</td>
+          <td>${formatCurrency(yearData.totalPrincipal)}</td>
+          <td>${formatCurrency(yearData.totalInterest)}</td>
+          <td>${formatCurrency(yearData.endBalance)}</td>
+        `;
+        
+        scheduleBody.appendChild(yearRow);
+        
+        // Add month rows (hidden by default)
+        yearData.months.forEach(monthData => {
+          const monthRow = document.createElement('tr');
+          monthRow.className = 'month-row';
+          monthRow.dataset.yearIndex = index;
+          
+          monthRow.innerHTML = `
+            <td></td>
+            <td>Payment ${monthData.month}</td>
+            <td>${monthData.date}</td>
+            <td>${formatCurrency(monthData.emi)}</td>
+            <td>${formatCurrency(monthData.principal)}</td>
+            <td>${formatCurrency(monthData.interest)}</td>
+            <td>${formatCurrency(monthData.balance)}</td>
+          `;
+          
+          scheduleBody.appendChild(monthRow);
+        });
+      });
+      
+      // Add click handlers to year rows
+      document.querySelectorAll('.year-row').forEach(yearRow => {
+        yearRow.addEventListener('click', function() {
+          const yearIndex = this.dataset.yearIndex;
+          this.classList.toggle('expanded');
+          
+          // Toggle visibility of associated month rows
+          document.querySelectorAll(`.month-row[data-year-index="${yearIndex}"]`).forEach(monthRow => {
+            monthRow.classList.toggle('visible');
+          });
+        });
+      });
+    }
+
+    /**
+     * Populates table with monthly detail view
+     * @param {Array} schedule - The payment schedule array
+     */
+    function populateMonthlyView(schedule) {
+      schedule.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = 'month-row visible';
+        tr.innerHTML = `
+          <td></td>
+          <td>Payment ${row.month}</td>
+          <td>${row.date}</td>
+          <td>${formatCurrency(row.emi)}</td>
+          <td>${formatCurrency(row.principal)}</td>
+          <td>${formatCurrency(row.interest)}</td>
+          <td>${formatCurrency(row.balance)}</td>
+        `;
+        scheduleBody.appendChild(tr);
+      });
+    }
+
+    /**
+     * Updates and renders the pie chart
+     * @param {number} principal - Total principal amount
+     * @param {number} interest - Total interest amount
+     */
+    function updatePieChart(principal, interest) {
+      const ctx = document.getElementById('principal-interest-chart');
+      const chartContainer = document.getElementById('pie-chart-container');
+      
+      // Show the pie chart container
+      chartContainer.style.display = 'block';
+      
+      // Destroy existing chart if it exists
+      if (window.pieChartInstance) {
+        window.pieChartInstance.destroy();
+      }
+      
+      // Create new pie chart
+      window.pieChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Principal Amount', 'Total Interest'],
+          datasets: [{
+            data: [principal, interest],
+            backgroundColor: [
+              '#1e40af',
+              '#16a34a'
+            ],
+            borderColor: [
+              '#ffffff',
+              '#ffffff'
+            ],
+            borderWidth: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          animation: {
+            duration: 800,
+            easing: 'easeInOutQuart',
+            animateRotate: true,
+            animateScale: false
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: {
+                  size: 14,
+                  weight: '700'
+                },
+                padding: 25,
+                color: '#ffffff',
+                usePointStyle: true,
+                boxWidth: 15,
+                boxHeight: 15
+              },
+              fullSize: true,
+              align: 'center'
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0, 0, 0, 0.9)',
+              titleFont: {
+                size: 14,
+                weight: 'bold'
+              },
+              bodyFont: {
+                size: 13
+              },
+              padding: 12,
+              cornerRadius: 8,
+              displayColors: true,
+              callbacks: {
+                label: function(context) {
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const percentage = Math.round((context.parsed / total) * 100);
+                  return context.label + ': ' + formatCurrency(context.parsed) + ' (' + percentage + '%)';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    /**
+     * Updates loan amount display value
+     */
+    function updateLoanAmountDisplay() {
+      loanAmountValue.textContent = formatCurrency(parseFloat(loanAmountSlider.value));
+    }
+    
+    /**
+     * Updates interest rate display value
+     */
+    function updateInterestRateDisplay() {
+      interestRateValue.textContent = parseFloat(interestRateSlider.value).toFixed(1) + '%';
+    }
+    
+    /**
+     * Updates tenure display value
+     */
+    function updateTenureDisplay() {
+      const tenureTypeBtn = document.querySelector('.tenure-type-btn.active');
+      const isYearsMode = tenureTypeBtn?.dataset.type === 'years';
+      const value = parseFloat(loanTenureSlider.value);
+      
+      if (isYearsMode) {
+        loanTenureValue.textContent = value + ' years (' + Math.round(value * 12) + ' months)';
+      } else {
+        loanTenureValue.textContent = formatTenure(Math.round(value));
+      }
+    }
+    
+    /* 
+    ============================================
+    SYNCHRONIZATION FUNCTIONS
+    ============================================
+    Keeps sliders and number inputs in sync
+    */
+    
+    /**
+     * Syncs loan amount: slider -> number input
+     */
+    function syncLoanAmountToInput() {
+      loanAmountInput.value = loanAmountSlider.value;
+      updateLoanAmountDisplay();
+      calculateAndUpdate();
+    }
+    
+    /**
+     * Syncs loan amount: number input -> slider
+     */
+    function syncLoanAmountToSlider() {
+      const value = parseFloat(loanAmountInput.value);
+      if (!isNaN(value) && value >= 10000 && value <= 10000000) {
+        loanAmountSlider.value = value;
+        updateLoanAmountDisplay();
+        calculateAndUpdate();
+      }
+    }
+    
+    /**
+     * Syncs interest rate: slider -> number input
+     */
+    function syncInterestRateToInput() {
+      interestRateInput.value = interestRateSlider.value;
+      updateInterestRateDisplay();
+      calculateAndUpdate();
+    }
+    
+    /**
+     * Syncs interest rate: number input -> slider
+     */
+    function syncInterestRateToSlider() {
+      const value = parseFloat(interestRateInput.value);
+      if (!isNaN(value) && value >= 1 && value <= 30) {
+        interestRateSlider.value = value;
+        updateInterestRateDisplay();
+        calculateAndUpdate();
+      }
+    }
+    
+    /**
+     * Syncs tenure: slider -> number input
+     */
+    function syncTenureToInput() {
+      const value = loanTenureSlider.value;
+      const tenureTypeBtn = document.querySelector('.tenure-type-btn.active');
+      const isYearsMode = tenureTypeBtn?.dataset.type === 'years';
+      
+      if (isYearsMode) {
+        loanTenureInput.value = value;
+      } else {
+        loanTenureInput.value = value;
+      }
+      updateTenureDisplay();
+      calculateAndUpdate();
+    }
+    
+    /**
+     * Syncs tenure: number input -> slider
+     */
+    function syncTenureToSlider() {
+      const value = parseFloat(loanTenureInput.value);
+      const tenureTypeBtn = document.querySelector('.tenure-type-btn.active');
+      const isYearsMode = tenureTypeBtn?.dataset.type === 'years';
+      const minVal = isYearsMode ? 0.5 : 6;
+      const maxVal = isYearsMode ? 30 : 360;
+      
+      if (!isNaN(value) && value >= minVal && value <= maxVal) {
+        loanTenureSlider.value = value;
+        updateTenureDisplay();
+        calculateAndUpdate();
+      }
+    }
+    
+    /* 
+    ============================================
+    EVENT LISTENERS
+    ============================================
+    */
+    
+    // Loan amount slider and input
+    loanAmountSlider.addEventListener('input', syncLoanAmountToInput);
+    loanAmountInput.addEventListener('input', syncLoanAmountToSlider);
+    
+    // Interest rate slider and input
+    interestRateSlider.addEventListener('input', syncInterestRateToInput);
+    interestRateInput.addEventListener('input', syncInterestRateToSlider);
+    
+    // Tenure slider and input
+    loanTenureSlider.addEventListener('input', syncTenureToInput);
+    loanTenureInput.addEventListener('input', syncTenureToSlider);
+    
+    // Calculate button click handler
+    document.getElementById('calculate-btn')?.addEventListener('click', function() {
+      calculateAndUpdate();
+    });
+    
+    /**
+     * Switches tenure input between months and years
+     * @param {string} type - Either 'months' or 'years'
+     */
+    function switchTenureType(type) {
+      const currentMonths = parseInt(loanTenureSlider.value);
+      const isMonths = type === 'months';
+      
+      if (isMonths) {
+        // Switching to months
+        loanTenureSlider.min = '6';
+        loanTenureSlider.max = '360';
+        loanTenureSlider.step = '6';
+        loanTenureInput.min = '6';
+        loanTenureInput.max = '360';
+        loanTenureInput.step = '6';
+        loanTenureSlider.value = currentMonths;
+        loanTenureInput.value = currentMonths;
+        document.getElementById('tenure-min-label').textContent = '6 months';
+        document.getElementById('tenure-max-label').textContent = '360 months (30 years)';
+      } else {
+        // Switching to years
+        loanTenureSlider.min = '0.5';
+        loanTenureSlider.max = '30';
+        loanTenureSlider.step = '0.5';
+        loanTenureInput.min = '0.5';
+        loanTenureInput.max = '30';
+        loanTenureInput.step = '0.5';
+        const currentYears = (currentMonths / 12).toFixed(1);
+        loanTenureSlider.value = currentYears;
+        loanTenureInput.value = currentYears;
+        document.getElementById('tenure-min-label').textContent = '6 months (0.5 years)';
+        document.getElementById('tenure-max-label').textContent = '30 years';
+      }
+      
+      updateTenureDisplay();
+    }
+
+    /**
+     * Handles tenure type button clicks
+     */
+    document.getElementById('tenure-months-btn')?.addEventListener('click', function() {
+      if (!this.classList.contains('active')) {
+        document.querySelectorAll('.tenure-type-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        switchTenureType('months');
+      }
+    });
+
+    document.getElementById('tenure-years-btn')?.addEventListener('click', function() {
+      if (!this.classList.contains('active')) {
+        document.querySelectorAll('.tenure-type-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        switchTenureType('years');
+      }
+    });
+
+    /**
+     * Handles view toggle button clicks for schedule
+     */
+    document.getElementById('view-yearly-btn')?.addEventListener('click', function() {
+      if (!this.classList.contains('active')) {
+        document.querySelectorAll('.view-toggle-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        updateScheduleTable();
+      }
+    });
+
+    document.getElementById('view-monthly-btn')?.addEventListener('click', function() {
+      if (!this.classList.contains('active')) {
+        document.querySelectorAll('.view-toggle-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        updateScheduleTable();
+      }
+    });
+    
+    /* 
+    ============================================
+    PDF EXPORT FUNCTIONALITY
+    ============================================
+    */
+    
+    /**
+     * Generates and downloads payment schedule as PDF
+     * Uses jsPDF library loaded via CDN
+     */
+    document.getElementById('download-pdf').addEventListener('click', function() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      function clean(text) {
+  return String(text).replace(/₹/g, "Rs.");
+}
+
+      
+      // Get current loan parameters
+      const principal = parseFloat(loanAmountSlider.value);
+      const rate = parseFloat(interestRateSlider.value);
+      const tenure = parseInt(loanTenureSlider.value);
+      const emi = calculateEMI(principal, rate, tenure);
+      const totalPayment = emi * tenure;
+      const totalInterest = totalPayment - principal;
+      
+      // Add title
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.setTextColor(0, 26, 77);
+      doc.text('EMI Payment Schedule', 14, 15);
+      
+      // Add loan summary section
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(0, 26, 77);
+      doc.text('Loan Summary:', 14, 28);
+      
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(0, 0, 0);
+      const summaryData = [
+        `Loan Amount: ${formatCurrency(principal)}`,
+        `Interest Rate: ${rate}% per annum`,
+        `Loan Tenure: ${formatTenure(tenure)}`,
+        `Monthly EMI: ${formatCurrency(emi)}`,
+        `Total Interest: ${formatCurrency(totalInterest)}`,
+        `Total Payment: ${formatCurrency(totalPayment)}`
+      ];
+      
+      let summaryY = 35;
+      summaryData.forEach(text => {
+        doc.text(text, 14, summaryY);
+        summaryY += 5;
+      });
+      
+      // Prepare table data
+      const tableData = scheduleData.map(row => [
+        `${row.month}`,
+        row.date,
+        formatCurrency(row.emi),
+        formatCurrency(row.principal),
+        formatCurrency(row.interest),
+        formatCurrency(row.balance)
+      ]);
+      
+      // Add total row
+      const totalEMI = emi * scheduleData.length;
+      tableData.push([
+        'TOTAL',
+        '',
+        formatCurrency(totalEMI),
+        formatCurrency(principal),
+        formatCurrency(totalInterest),
+        formatCurrency(0)
+      ]);
+      
+      // Add table using autoTable plugin with responsive styling
+      doc.autoTable({
+        head: [['Payment No.', 'Date', 'EMI', 'Principal', 'Interest', 'Balance']],
+        body: tableData,
+        startY: summaryY + 5,
+        headStyles: {
+          fillColor: [0, 26, 77],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 8,
+          cellPadding: 3,
+          halign: 'center',
+          valign: 'middle'
+        },
+        bodyStyles: {
+          fontSize: 8,
+          cellPadding: 2.5,
+          halign: 'right',
+          valign: 'middle'
+        },
+        columnStyles: {
+          0: { halign: 'center' },
+          1: { halign: 'center' }
+        },
+        alternateRowStyles: {
+          fillColor: [248, 250, 251]
+        },
+        didDrawCell: function(data) {
+          // Style the total row
+          if (data.row.section === 'body' && data.row.index === tableData.length - 1) {
+            data.cell.styles.fillColor = [0, 26, 77];
+            data.cell.styles.textColor = [255, 255, 255];
+            data.cell.styles.fontStyle = 'bold';
+            data.cell.styles.fontSize = 8;
+          }
+        },
+        margin: { top: 10, right: 10, bottom: 10, left: 10 },
+        didDrawPage: function(data) {
+          // Add page number
+          const pageSize = doc.internal.pageSize;
+          const pageHeight = pageSize.getHeight();
+          const pageWidth = pageSize.getWidth();
+          const pageNumber = doc.internal.getNumberOfPages();
+          
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7);
+          doc.setTextColor(150, 150, 150);
+          doc.text(
+            'Page ' + pageNumber,
+            pageWidth / 2,
+            pageHeight - 5,
+            { align: 'center' }
+          );
+        }
+      });
+      
+      // Save PDF file
+      doc.save('Sum8_Services_EMI.pdf');
+    });
+    
+    /* 
+    ============================================
+    EXCEL EXPORT FUNCTIONALITY
+    ============================================
+    */
+    
+    /**
+     * Generates and downloads payment schedule as Excel
+     * Uses SheetJS (xlsx) library loaded via CDN
+     */
+    document.getElementById('download-excel').addEventListener('click', function() {
+      // Get current loan parameters
+      const principal = parseFloat(loanAmountSlider.value);
+      const rate = parseFloat(interestRateSlider.value);
+      const tenure = parseInt(loanTenureSlider.value);
+      const emi = calculateEMI(principal, rate, tenure);
+      const totalPayment = emi * tenure;
+      const totalInterest = totalPayment - principal;
+      
+      // Prepare summary and schedule data
+      const excelData = [
+        ['EMI Payment Schedule - India'],
+        [''],
+        ['Loan Summary'],
+        ['Loan Amount', formatCurrency(principal)],
+        ['Interest Rate', `${rate}% per annum`],
+        ['Loan Tenure', formatTenure(tenure)],
+        ['Monthly EMI', formatCurrency(emi)],
+        ['Total Principal', formatCurrency(principal)],
+        ['Total Interest', formatCurrency(totalInterest)],
+        ['Total Payment', formatCurrency(totalPayment)],
+        [''],
+        ['Detailed Payment Schedule'],
+        ['Payment No.', 'Payment Date', 'EMI Amount', 'Principal Paid', 'Interest Paid', 'Outstanding Balance']
+      ];
+      
+      // Add schedule rows
+      scheduleData.forEach(row => {
+        excelData.push([
+          `Payment ${row.month}`,
+          row.date,
+          formatCurrency(row.emi),
+          formatCurrency(row.principal),
+          formatCurrency(row.interest),
+          formatCurrency(row.balance)
+        ]);
+      });
+      
+      // Create worksheet from data
+      const ws = XLSX.utils.aoa_to_sheet(excelData);
+      
+      // Set column widths for better readability
+      ws['!cols'] = [
+        { wch: 18 },
+        { wch: 16 },
+        { wch: 16 },
+        { wch: 16 },
+        { wch: 16 },
+        { wch: 20 }
+      ];
+      
+      // Create workbook and add worksheet
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'EMI Schedule');
+      
+      // Generate and download Excel file
+      XLSX.writeFile(wb, 'Sum8_Services_EMI.xlsx');
+    });
+    
+
+
+    // Default configuration
+    const defaultConfig = {
+      site_title: "EMI Solutions",
+      site_tagline: "Smart Payment Solutions",
+      hero_title: "Flexible EMI Solutions for Every Need",
+      hero_subtitle: "Transform your purchases into easy monthly installments. Zero documentation, instant approval, and competitive rates.",
+      cta_primary: "Explore EMI Options",
+      footer_text: "© 2024 EMI Solutions. All rights reserved. | Regulated by RBI | ISO 27001 Certified",
+      background_color: "#f0f4ff",
+      nav_color: "#001a4d",
+      card_color: "#ffffff",
+      text_color: "#001a4d",
+      primary_action_color: "#84cc16"
+    };
+
+    let config = { ...defaultConfig };
+
+    // Format currency
+    function formatCurrency(amount) {
+      const formatted = Math.round(amount).toLocaleString('en-IN');
+      return 'Rs/- ' + formatted;
+    }
+
+
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hamburger menu toggle for mobile (with accessible state)
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mainNav = document.getElementById('mainNav');
+
+      if (hamburgerBtn && mainNav) {
+        hamburgerBtn.setAttribute('aria-controls', 'mainNav');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent bubbling
+          const opened = mainNav.classList.toggle('mobile-open');
+          hamburgerBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+          // position menu below the top bar so it does not overlay
+          const topBar = document.querySelector('.top-bar');
+          const topHeight = topBar ? topBar.offsetHeight : 0;
+          if (opened) {
+            mainNav.style.position = 'fixed';
+            mainNav.style.top = topHeight + 'px';
+            mainNav.style.left = '0';
+            mainNav.style.right = '0';
+            mainNav.style.zIndex = '999';
+          } else {
+            // remove inline positioning so CSS can control layout
+            mainNav.style.position = '';
+            mainNav.style.top = '';
+            mainNav.style.left = '';
+            mainNav.style.right = '';
+            mainNav.style.zIndex = '';
+          }
+        });
+      }
+
+      // Helpful util
+      function isMobileView() { return window.innerWidth <= 1300; }
+
+      // Initialize dropdowns for accessibility and toggle behavior
+      mainNav.querySelectorAll('li.dropdown').forEach((li, idx) => {
+        const toggle = li.querySelector(':scope > a');
+        const menu = li.querySelector(':scope > .dropdown-menu');
+        if (!toggle || !menu) return;
+
+        // ensure the menu has an id and link it via aria-controls
+        if (!menu.id) menu.id = `dropdown-menu-${idx}`;
+        toggle.setAttribute('role', 'button');
+        toggle.setAttribute('aria-controls', menu.id);
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+
+        // add caret element (visual) if missing
+        if (!toggle.querySelector('.caret')) {
+          const caret = document.createElement('span');
+          caret.className = 'caret';
+          caret.setAttribute('aria-hidden', 'true');
+          caret.textContent = '▾';
+          toggle.appendChild(caret);
+        }
+
+        // Toggle handler
+        toggle.addEventListener('click', function(evt) {
+          if (!isMobileView() || !mainNav.classList.contains('mobile-open')) return; // desktop hover handles it
+          evt.preventDefault();
+          evt.stopPropagation();
+
+          const willOpen = !li.classList.contains('open');
+          // toggle current
+          li.classList.toggle('open', willOpen);
+          toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          menu.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+
+          // close others
+          mainNav.querySelectorAll('li.dropdown').forEach(other => {
+            if (other !== li) {
+              other.classList.remove('open');
+              const otherToggle = other.querySelector(':scope > a');
+              const otherMenu = other.querySelector(':scope > .dropdown-menu');
+              if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+              if (otherMenu) otherMenu.setAttribute('aria-hidden', 'true');
+            }
+          });
+        });
+      });
+
+      // Close mobile menu for normal links and submenu item clicks
+      const navLinks = mainNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const inDropdownMenu = !!link.closest('.dropdown-menu');
+          const isToggle = !!link.closest('li.dropdown') && !inDropdownMenu;
+          // If it's a dropdown toggle (not a submenu item), don't close here
+          if (isToggle) return;
+          if (isMobileView()) {
+            mainNav.classList.remove('mobile-open');
+            if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+            // close dropdowns
+            mainNav.querySelectorAll('li.dropdown').forEach(d => {
+              d.classList.remove('open');
+              const b = d.querySelector(':scope > a');
+              const m = d.querySelector(':scope > .dropdown-menu');
+              if (b) b.setAttribute('aria-expanded', 'false');
+              if (m) m.setAttribute('aria-hidden', 'true');
+            });
+          }
+        });
+      });
+
+      // Close dropdowns when clicking outside (mobile)
+      document.addEventListener('click', (e) => {
+        if (!mainNav.contains(e.target) && isMobileView()) {
+          mainNav.classList.remove('mobile-open');
+          if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+          mainNav.querySelectorAll('li.dropdown').forEach(d => {
+            d.classList.remove('open');
+            const b = d.querySelector(':scope > a');
+            const m = d.querySelector(':scope > .dropdown-menu');
+            if (b) b.setAttribute('aria-expanded', 'false');
+            if (m) m.setAttribute('aria-hidden', 'true');
+          });
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          mainNav.classList.remove('mobile-open');
+          if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+          mainNav.querySelectorAll('li.dropdown').forEach(d => {
+            d.classList.remove('open');
+            const b = d.querySelector(':scope > a');
+            const m = d.querySelector(':scope > .dropdown-menu');
+            if (b) b.setAttribute('aria-expanded', 'false');
+            if (m) m.setAttribute('aria-hidden', 'true');
+          });
+        }
+      });
+
+      // Update menu top position on resize when open
+      window.addEventListener('resize', () => {
+        if (mainNav.classList.contains('mobile-open')) {
+          const topBar = document.querySelector('.top-bar');
+          const topHeight = topBar ? topBar.offsetHeight : 0;
+          mainNav.style.top = topHeight + 'px';
+        }
+      });
+
+      // Mobile dropdown CSS (smooth animation, larger tap targets)
+      const style = document.createElement('style');
+      style.innerHTML = `
+        @media (max-width: 1300px) {
+          nav .dropdown > .dropdown-menu { 
+            position: static !important;
+            width: 100% !important;
+            box-sizing: border-box;
+            max-height: 0; 
+            opacity: 0; 
+            overflow: hidden; 
+            transition: max-height 280ms ease, opacity 180ms ease, padding 200ms ease;
+            background: #003474;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0 0;
+            display: block;
+          }
+          nav li.dropdown.open > .dropdown-menu { 
+            position: static !important;
+            width: 100% !important;
+            max-height: 1200px; 
+            opacity: 1; 
+            padding: 8px 0 12px 0;
+          }
+          nav .dropdown.open > a { background: #00214d; }
+          nav .dropdown.open .dropdown-menu li a { color: #fff; padding: 12px 24px; display:block; }
+          nav ul li.dropdown > a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 15px 20px; }
+          nav ul li.dropdown > a .caret { transition: transform 0.25s ease; margin-left: 8px; font-size: 0.95em; }
+          nav ul li.dropdown.open > a .caret { transform: rotate(180deg); }
+          nav.mobile-open { display:flex; flex-direction:column; }
+          nav.mobile-open ul { width:100%; }
+          nav.mobile-open ul li { width:100%; }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Set #app-wrapper padding-top dynamically so hero isn't pushed down incorrectly
+      const appWrapper = document.getElementById('app-wrapper');
+      function updateWrapperPadding() {
+        const topBar = document.querySelector('.top-bar');
+        const navEl = document.getElementById('mainNav');
+        const topH = topBar ? topBar.offsetHeight : 0;
+        // If nav is fixed/visible on top of content, include its height. On mobile nav may be hidden initially.
+        const navH = (navEl && window.getComputedStyle(navEl).display !== 'none') ? navEl.offsetHeight : 0;
+        // Only add padding when topBar or nav are present and viewport <= 1300
+        if (appWrapper) {
+          if (window.innerWidth <= 1300) {
+            appWrapper.style.paddingTop = (topH + navH) + 'px';
+          } else {
+            appWrapper.style.paddingTop = '';
+          }
+        }
+      }
+      // Run on load and resize
+      updateWrapperPadding();
+      window.addEventListener('resize', updateWrapperPadding);
+
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+
+
+
+/* 
+    ============================================
+    FAQ ACCORDION FUNCTIONALITY
+    ============================================
+    */
+    
+    /**
+     * Handles FAQ expand/collapse functionality
+     */
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        
+        // Close all other FAQ items
+        document.querySelectorAll('.faq-item').forEach(item => {
+          if (item !== faqItem) {
+            item.classList.remove('active');
+          }
+        });
+        
+        // Toggle current FAQ item
+        faqItem.classList.toggle('active');
+      });
+    });
+    
+    // Element SDK Implementation
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      const fontSize = config.font_size || defaultConfig.font_size || 16;
+      
+      // Apply background
+      document.getElementById('app-wrapper').style.background = config.background_color || defaultConfig.background_color;
+      
+      // Apply nav color
+      const navBar = document.querySelector('.nav-bar');
+      navBar.style.background = config.nav_color || defaultConfig.nav_color;
+      navBar.style.color = '#ffffff';
+      
+      // Apply card colors
+      document.querySelectorAll('.overview-card, .type-card, .offer-card, .calculator-card-main, .work-process-card, .usecase-card').forEach(card => {
+        card.style.background = config.card_color || defaultConfig.card_color;
+      });
+      
+      // Apply text color
+      const textColor = config.text_color || defaultConfig.text_color;
+      document.querySelectorAll('h2, h3, h4, h5, p, span, div, label, li').forEach(el => {
+        if (!el.closest('.hero-section, .cta-section, footer')) {
+          el.style.color = textColor;
+        }
+      });
+      
+      // Apply primary action color
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      document.querySelectorAll('.cta-button, .offer-cta, .subscribe-btn, .calc-cta-button, .final-cta').forEach(btn => {
+        btn.style.background = primaryColor;
+        btn.style.color = '#ffffff';
+      });
+      
+      // Apply font
+      if (customFont) {
+        document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      }
+      
+      // Apply font size
+      document.body.style.fontSize = `${fontSize}px`;
+      
+      // Update text content
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('site-tagline').textContent = config.site_tagline || defaultConfig.site_tagline;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('cta-primary').textContent = config.cta_primary || defaultConfig.cta_primary;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.nav_color || defaultConfig.nav_color,
+              set: (value) => {
+                config.nav_color = value;
+                window.elementSdk.setConfig({ nav_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size || 16,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['site_tagline', config.site_tagline || defaultConfig.site_tagline],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['cta_primary', config.cta_primary || defaultConfig.cta_primary],
+          ['footer_text', config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b47253e91ef3c01',t:'MTc2NjgyMDk3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
